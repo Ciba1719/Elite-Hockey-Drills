@@ -3,6 +3,7 @@
 // recorded per program, and the sole proactive sender of the "your program" email.
 import { getStore } from '@netlify/blobs';
 import { hmacHex, timingSafeEqual, makeToken, sendAccessEmail, getProgram, programById, recordPurchase } from '../lib/paywall.mjs';
+import { fulfilGift } from '../lib/gift.mjs';
 
 export const config = { path: '/api/webhook' };
 
@@ -25,6 +26,18 @@ export default async (req) => {
 
   if (event.type === 'checkout.session.completed') {
     const s = event.data.object;
+    // A gift (a year of the app, /gift page) is not a program purchase: make its code(s),
+    // email the buyer, and stop here. Never a 500: Stripe would call again.
+    if (s.metadata?.kind === 'gift') {
+      if (s.payment_status === 'paid') {
+        try {
+          await fulfilGift({ session: s, store: getStore({ name: 'gifts', consistency: 'strong' }) });
+        } catch (e) {
+          console.error('gift fulfil failed:', e.message);
+        }
+      }
+      return new Response('ok', { status: 200 });
+    }
     if (s.payment_status === 'paid') {
       const email = (s.customer_details?.email || '').trim().toLowerCase();
       if (email) {
