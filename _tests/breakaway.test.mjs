@@ -1,0 +1,162 @@
+// node --test _tests/breakaway.test.mjs — BREAKAWAY: price, payment page, thanks page, program
+// access, gift codes, webhook. Stripe and Resend are fakes; storage is a Map.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { T, LANGS, PRICE, XMAS_END, priceNow, seal, unseal, normCode, newCode, recordBreakaway, ownsBreakaway, mailHtml, mailText } from '../netlify/lib/breakaway.mjs';
+import { makeToken, COOKIE_NAME } from '../netlify/lib/paywall.mjs';
+import { makeHandler as checkout } from '../netlify/functions/breakaway-checkout.mjs';
+import { makeHandler as thanks } from '../netlify/functions/breakaway-thanks.mjs';
+import { makeHandler as program } from '../netlify/functions/breakaway-program.mjs';
+import { makeHandler as gift } from '../netlify/functions/breakaway-gift.mjs';
+
+const ENV = { COOKIE_SECRET: 'test-secret', STRIPE_SECRET_KEY: 'sk_test' };
+const mem = () => {
+  const m = new Map();
+  return {
+    map: m,
+    get: async (k, o) => { const v = m.get(k); if (v == null) return null; return o?.type === 'json' ? JSON.parse(v) : v; },
+    setJSON: async (k, v) => { m.set(k, JSON.stringify(v)); },
+    set: async (k, v) => { m.set(k, v); },
+  };
+};
+const req = (url, init = {}) => new Request(`https://elitehockeydrills.com${url}`, init);
+
+test('every language has every English key', () => {
+  const keys = Object.keys(T.en);
+  for (const l of LANGS) for (const k of keys) assert.ok(T[l][k] !== undefined && T[l][k] !== '', `${l}.${k}`);
+});
+
+test('Christmas price until 31 Dec (Toronto), then the regular price', () => {
+  assert.equal(priceNow('en', Date.parse('2026-12-31T23:00:00-05:00')).amount, 4900);
+  assert.equal(priceNow('en', XMAS_END).amount, 6900);
+  assert.equal(priceNow('cs', Date.parse('2026-12-10')).amount, PRICE.cs.xmas);
+  assert.equal(priceNow('cs', Date.parse('2026-12-10')).cur, 'czk');
+  assert.equal(priceNow('xx', Date.parse('2026-12-10')).cur, 'usd');
+});
+
+test('seal and unseal round-trip; wrong key fails', async () => {
+  const text = '<!doctype html><p>Ä ř ы 🎄</p>'.repeat(5000);
+  const s = await seal('k1', text);
+  assert.equal(await unseal('k1', s), text);
+  await assert.rejects(unseal('k2', s));
+});
+
+test('gift codes: format and normalising what people type', () => {
+  const c = newCode();
+  assert.match(c, /^BRK-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+  assert.equal(normCode(c.toLowerCase().replace(/-/g, ' ')), c);
+  assert.equal(normCode('brk7kq2m9xd'), 'BRK-7KQ2-M9XD');
+  assert.equal(normCode('nope'), '');
+});
+
+test('payment page: right currency, price, language and metadata', async () => {
+  let sent;
+  const h = checkout({ env: ENV, now: () => Date.parse('2026-12-15'), stripeImpl: async (_k, _m, _p, params) => { sent = params; return { url: 'https://checkout.stripe.com/x' }; } });
+  const r = await h(req('/api/breakaway-checkout?lang=sv&src=ig_bio'));
+  assert.equal(r.status, 303);
+  assert.equal(r.headers.get('location'), 'https://checkout.stripe.com/x');
+  assert.equal(sent['line_items[0][price_data][currency]'], 'sek');
+  assert.equal(sent['line_items[0][price_data][unit_amount]'], '54900');
+  assert.equal(sent.locale, 'sv');
+  assert.equal(sent['metadata[kind]'], 'breakaway');
+  assert.equal(sent['metadata[src]'], 'ig_bio');
+  assert.match(sent.success_url, /\/breakaway\/thanks\?session_id=\{CHECKOUT_SESSION_ID\}$/);
+  const after = checkout({ env: ENV, now: () => Date.parse('2027-01-02'), stripeImpl: async (_k, _m, _p, params) => { sent = params; return { url: 'u' }; } });
+  await after(req('/api/breakaway-checkout?lang=en'));
+  assert.equal(sent['line_items[0][price_data][unit_amount]'], '6900');
+});
+
+test('payment page error goes back to the sales page, nothing charged', async () => {
+  const h = checkout({ env: ENV, stripeImpl: async () => { throw new Error('boom'); } });
+  const r = await h(req('/api/breakaway-checkout?lang=de'));
+  assert.match(r.headers.get('location'), /\/de\/breakaway\?pay=failed/);
+});
+
+const paid = (o = {}) => ({ id: 'cs_test_1', payment_status: 'paid', amount_total: 4900, currency: 'usd', customer_details: { email: 'Buyer@Example.com' }, metadata: { kind: 'breakaway', lang: 'cs', src: 'ig' }, ...o });
+
+test('thanks page: records buyer once, shows code, sets cookie, GA purchase', async () => {
+  const buyers = mem(), codes = mem();
+  const h = thanks({ env: ENV, stripeImpl: async () => paid(), stores: () => ({ buyers, codes }) });
+  const r = await h(req('/breakaway/thanks?session_id=cs_test_1'));
+  const body = await r.text();
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('set-cookie'), new RegExp(`^${COOKIE_NAME}=`));
+  const rec = JSON.parse(buyers.map.get('buyer:buyer@example.com:breakaway'));
+  assert.equal(rec.lang, 'cs');
+  assert.ok(body.includes(rec.code));
+  assert.ok(body.includes("gtag('event','purchase'"));
+  assert.ok(body.includes('lang=cs'));
+  await h(req('/breakaway/thanks?session_id=cs_test_1'));
+  assert.equal(JSON.parse(buyers.map.get('buyer:buyer@example.com:breakaway')).code, rec.code, 'same code on reload');
+  assert.equal([...codes.map.keys()].length, 1);
+});
+
+test('thanks page: unpaid or other product shows no access', async () => {
+  const buyers = mem(), codes = mem();
+  for (const s of [paid({ payment_status: 'unpaid' }), paid({ metadata: { kind: 'gift' } })]) {
+    const h = thanks({ env: ENV, stripeImpl: async () => s, stores: () => ({ buyers, codes }) });
+    const r = await h(req('/breakaway/thanks?session_id=cs_test_1'));
+    assert.equal(r.headers.get('set-cookie'), null);
+  }
+  assert.equal(buyers.map.size, 0);
+});
+
+test('program: locked without access, opens with link, cookie or gift code', async () => {
+  const buyers = mem(), codes = mem();
+  const sealed = { en: await seal(ENV.COOKIE_SECRET, '<html>EN PROGRAM</html>'), cs: await seal(ENV.COOKIE_SECRET, '<html>CS PROGRAM</html>') };
+  const h = program({ env: ENV, sealed, stores: () => ({ buyers, codes }), stripeImpl: async () => { throw new Error('no'); } });
+  let r = await h(req('/breakaway/program?lang=en'));
+  assert.equal(r.status, 403);
+  const rec = await recordBreakaway({ buyers, codes, email: 'a@b.c', sid: 'cs_1', lang: 'cs' });
+  const tok = await makeToken(ENV.COOKIE_SECRET, 'a@b.c');
+  r = await h(req(`/breakaway/program?lang=cs&t=${tok}`));
+  assert.equal(r.status, 200);
+  assert.equal(await r.text(), '<html>CS PROGRAM</html>');
+  r = await h(req('/breakaway/program?lang=sv', { headers: { cookie: `${COOKIE_NAME}=${tok}` } }));
+  assert.equal(await r.text(), '<html>EN PROGRAM</html>', 'falls back to English when a language is missing');
+  const other = await makeToken(ENV.COOKIE_SECRET, 'x@y.z');
+  r = await h(req(`/breakaway/program?t=${other}`));
+  assert.equal(r.status, 403, 'a token for someone who did not buy does not open it');
+  const gtok = await makeToken(ENV.COOKIE_SECRET, `code:${rec.code}`);
+  r = await h(req('/breakaway/program?lang=cs', { headers: { cookie: `bk_gift=${gtok}` } }));
+  assert.equal(r.status, 200);
+  const fake = await makeToken(ENV.COOKIE_SECRET, 'code:BRK-AAAA-AAAA');
+  r = await h(req('/breakaway/program', { headers: { cookie: `bk_gift=${fake}` } }));
+  assert.equal(r.status, 403);
+});
+
+test('redeem: good code sets the gift cookie and opens the program; bad code does not', async () => {
+  const buyers = mem(), codes = mem();
+  const rec = await recordBreakaway({ buyers, codes, email: 'a@b.c', sid: 'cs_1', lang: 'en' });
+  const h = gift({ env: ENV, codesStore: () => codes });
+  const fd = new FormData(); fd.set('c', rec.code.toLowerCase()); fd.set('l', 'de');
+  let r = await h(req('/redeem-breakaway', { method: 'POST', body: fd }));
+  assert.equal(r.status, 303);
+  assert.match(r.headers.get('location'), /\/breakaway\/program\?lang=de$/);
+  assert.match(r.headers.get('set-cookie'), /^bk_gift=/);
+  const bad = new FormData(); bad.set('c', 'BRK-ZZZZ-ZZZZ');
+  r = await h(req('/redeem-breakaway', { method: 'POST', body: bad }));
+  assert.equal(r.status, 404);
+  r = await h(req(`/breakaway/card?c=${rec.code}&l=fi`));
+  assert.ok((await r.text()).includes(rec.code));
+});
+
+test('email: link and gift code in the buyer language', () => {
+  const h = mailHtml('de', 'https://x/breakaway/program?lang=de&t=1', 'BRK-AAAA-BBBB');
+  assert.ok(h.includes('BRK-AAAA-BBBB') && h.includes('lang=de'));
+  assert.ok(mailText('en', 'L', 'C').includes('L'));
+});
+
+test('seal endpoint: encrypts on POST, GET says which languages open (no content)', async () => {
+  const { makeHandler: sealH } = await import('../netlify/functions/seal.mjs');
+  const h0 = sealH({ env: ENV, sealed: {} });
+  const r = await h0(req('/api/seal', { method: 'POST', body: '<html>SECRET</html>' }));
+  const box = await r.text();
+  assert.equal(await unseal(ENV.COOKIE_SECRET, box), '<html>SECRET</html>');
+  const h = sealH({ env: ENV, sealed: { en: box, cs: 'garbage' } });
+  const st = await (await h(req('/api/seal'))).json();
+  assert.deepEqual(st.en, { ok: true, chars: 19 });
+  assert.equal(st.cs.ok, false);
+  assert.equal(st.ru.why, 'missing');
+  assert.ok(!JSON.stringify(st).includes('SECRET'));
+});

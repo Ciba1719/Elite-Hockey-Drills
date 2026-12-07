@@ -17,6 +17,8 @@ export const PROGRAMS = {
   '15-18':  { name: 'Build & Compete',  age: '15–18', blob: 'program-15-18',  sales: '/program-15-18.html',  priceEnv: 'STRIPE_PRICE_15_18' },
   '19-39':  { name: 'Power & Speed',    age: '19–39', blob: 'program',        sales: '/program-19-39.html',  priceEnv: 'STRIPE_PRICE_19_39' },
   '40plus': { name: 'Strong & Durable', age: '40+',   blob: 'program-40plus', sales: '/program-40-plus.html', priceEnv: 'STRIPE_PRICE_40PLUS' },
+  // BREAKAWAY (Dec 2026): served by /breakaway/program, sold by /api/breakaway-checkout.
+  'breakaway': { name: 'BREAKAWAY', age: '12+', blob: null, sales: '/breakaway', priceEnv: null, route: '/breakaway/program' },
 };
 // Normalize any incoming ?p= value to a known program id (falls back to default).
 export function getProgram(id) { return PROGRAMS[id] ? id : DEFAULT_PROGRAM; }
@@ -25,6 +27,7 @@ export function programById(id) { return PROGRAMS[getProgram(id)]; }
 // the already-live product keeps working until its dedicated $79 price is set.
 export function programPriceId(id) {
   const key = getProgram(id);
+  if (!PROGRAMS[key].priceEnv) return undefined;
   return process.env[PROGRAMS[key].priceEnv] || (key === DEFAULT_PROGRAM ? process.env.STRIPE_PRICE_ID : undefined);
 }
 

@@ -35,3 +35,7 @@ fix-dashboard.mjs
 video-list.*
 *.xlsx
 backups/
+
+# BREAKAWAY (Dec 2026): source of the paid 6-week program. Only the encrypted copy
+# (netlify/private/breakaway-sealed.mjs) is committed.
+_breakaway/

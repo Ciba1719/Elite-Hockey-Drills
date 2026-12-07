@@ -3,6 +3,7 @@
 // cookie, and either drops them straight into their one program or shows a chooser.
 import { getStore } from '@netlify/blobs';
 import { makeToken, cookie, COOKIE_NAME, sendAccessEmail, ownedPrograms, programById } from '../lib/paywall.mjs';
+import { sendBreakawayEmail, programLink } from '../lib/breakaway.mjs';
 
 export const config = { path: ['/api/restore', '/restore'] };
 
@@ -68,6 +69,11 @@ export default async (req) => {
     for (const id of owned) {
       const longToken = await makeToken(process.env.COOKIE_SECRET, email, 60 * 60 * 24 * 365 * 10);
       const pr = programById(id);
+      if (id === 'breakaway') {
+        const rec = await buyers.get(`buyer:${email}:breakaway`, { type: 'json' }).catch(() => null);
+        await sendBreakawayEmail({ to: email, lang: rec?.lang, link: programLink(url.origin, rec?.lang, longToken), code: rec?.code });
+        continue;
+      }
       await sendAccessEmail({ to: email, link: `${url.origin}/program?p=${id}&t=${longToken}`, programName: pr.name, programAge: pr.age });
     }
   } catch (e) {

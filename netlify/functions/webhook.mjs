@@ -4,6 +4,7 @@
 import { getStore } from '@netlify/blobs';
 import { hmacHex, timingSafeEqual, makeToken, sendAccessEmail, getProgram, programById, recordPurchase } from '../lib/paywall.mjs';
 import { fulfilGift } from '../lib/gift.mjs';
+import { recordBreakaway, sendBreakawayEmail, programLink } from '../lib/breakaway.mjs';
 
 export const config = { path: '/api/webhook' };
 
@@ -34,6 +35,23 @@ export default async (req) => {
           await fulfilGift({ session: s, store: getStore({ name: 'gifts', consistency: 'strong' }) });
         } catch (e) {
           console.error('gift fulfil failed:', e.message);
+        }
+      }
+      return new Response('ok', { status: 200 });
+    }
+    // BREAKAWAY (the 6-week Christmas break program): record the buyer + gift code and send
+    // the link in the buyer's language. Never a 500: Stripe would call again.
+    if (s.metadata?.kind === 'breakaway') {
+      const email = (s.customer_details?.email || '').trim().toLowerCase();
+      if (s.payment_status === 'paid' && email) {
+        try {
+          const lang = s.metadata?.lang;
+          const rec = await recordBreakaway({ buyers: getStore('buyers'), codes: getStore({ name: 'breakaway-codes', consistency: 'strong' }), email, sid: s.id, lang });
+          const origin = process.env.SITE_URL || new URL(req.url).origin;
+          const token = await makeToken(process.env.COOKIE_SECRET, email, 60 * 60 * 24 * 365 * 10);
+          await sendBreakawayEmail({ to: email, lang: rec.lang, link: programLink(origin, rec.lang, token), code: rec.code });
+        } catch (e) {
+          console.error('breakaway fulfil failed:', e.message);
         }
       }
       return new Response('ok', { status: 200 });

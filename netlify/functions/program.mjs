@@ -31,6 +31,11 @@ export default async (req) => {
   const url = new URL(req.url);
   const id = getProgram(url.searchParams.get('p'));
   const prog = programById(id);
+  if (prog.route) {
+    const q = new URLSearchParams();
+    for (const k of ['t', 'lang', 'session_id']) if (url.searchParams.get(k)) q.set(k, url.searchParams.get(k));
+    return Response.redirect(`${url.origin}${prog.route}${q.toString() ? `?${q}` : ''}`, 302);
+  }
   const buyers = getStore('buyers');
 
   // 1) Returning buyer with a valid cookie — serve only if they own THIS program.
