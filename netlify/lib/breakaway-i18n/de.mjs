@@ -17,8 +17,8 @@ export default {
   countdownLast: 'Der Weihnachtspreis endet heute',
   giftLine: 'Als Weihnachtsgeschenk? Dazu gibt es eine Geschenkkarte mit Code zum Ausdrucken.',
   proofH: 'Test an Tag 1. Retest an Tag 42.',
-  proofP: 'Zahlen lügen nicht. Vier Tests, die du zu Hause machen kannst, zweimal genau gleich:',
-  tests: ['Standweitsprung', 'Lateral Bound, jedes Bein', '10-m-Sprint', '30 Sekunden Skater Hops'],
+  proofP: 'Zahlen lügen nicht. Vier einfache Tests, an Tag 1 und Tag 42 genau gleich:',
+  tests: ['Standweitsprung', '10-m-Sprint', 'Hängen an der Stange', 'Wandsitzen'],
   gapH: 'Jeden Dezember passiert dasselbe.',
   gap: [
     'Zwei Wochen kein Training. Die Spieler essen, schlafen und scrollen. Im Januar kommen sie schwer und langsam zurück und laufen der ganzen zweiten Saisonhälfte hinterher.',
@@ -57,7 +57,7 @@ export default {
   faqH: 'Fragen',
   faq: [
     { q: 'Für wen ist es?', a: 'Für Eishockeyspieler ab 12 Jahren, vom Nachwuchs bis zur Erwachsenenliga. Dein Level wählst du im Programm: 12–14, 15–18 oder 19+. Jünger als 12? Dann ist das hier zu hart. Die App hat ein Programm für 9 bis 11 Jahre.' },
-    { q: 'Was brauche ich?', a: 'Platz am Boden, eine Wand, ein Widerstandsband und zwei Kurzhanteln (ein Rucksack mit Büchern geht auch). 10 m Platz für Sprints hilft, und für jeden Sprint gibt es einen Ersatz, falls du ihn nicht hast.' },
+    { q: 'Was brauche ich?', a: 'Platz am Boden, eine Wand, ein Widerstandsband und zwei Kurzhanteln (ein Rucksack mit Büchern geht auch). 10 m Platz für Sprints hilft, und für jeden Sprint gibt es einen Ersatz, falls du ihn nicht hast. Für einen Test brauchst du eine Klimmzugstange: eine auf dem Spielplatz oder im Gym reicht.' },
     { q: 'Kann ich nach Weihnachten anfangen?', a: 'Ja, an jedem Tag. Die Wochen 1–2 wirken am besten, wenn du wenig Eiszeit hast: in den Ferien, in einer spielfreien Woche oder in der Sommerpause.' },
     { q: 'Ich habe jede Woche Spiele. Funktioniert es trotzdem?', a: 'Ja. Die Wochen 3–6 sind für die Saison gebaut, mit klaren Regeln für Spieltage. Am Tag vor einem Spiel machst du nie „Der Wechsel“.' },
     { q: 'Wie lange habe ich Zugriff?', a: 'Für immer. Du bekommst per E-Mail einen Link, der auf jedem Gerät funktioniert.' },

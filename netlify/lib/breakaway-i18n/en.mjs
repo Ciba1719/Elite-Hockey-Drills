@@ -16,8 +16,8 @@ export default {
   countdownLast: 'Christmas price ends tonight',
   giftLine: 'Giving it for Christmas? You get a gift card with a code to print.',
   proofH: 'Test on Day 1. Retest on Day 42.',
-  proofP: 'The numbers do not lie. Four tests you can do at home, the same way twice:',
-  tests: ['Broad jump', 'Lateral bound, each leg', '10 m sprint', '30-second skater hops'],
+  proofP: 'The numbers do not lie. Four simple tests, done the same way on Day 1 and Day 42:',
+  tests: ['Broad jump', '10 m sprint', 'Bar hang', 'Wall sit'],
   gapH: 'Every December the same thing happens.',
   gap: [
     'Practice stops for two weeks. Players eat, sleep and scroll. They come back in January heavy and slow, and spend the second half of the season catching up.',
@@ -56,7 +56,7 @@ export default {
   faqH: 'Questions',
   faq: [
     { q: 'Who is it for?', a: 'Hockey players aged 12 and up, from youth teams to adult leagues. Choose your level inside: 12–14, 15–18 or 19+. Younger than 12? This one is too hard. The app has a program for ages 9–11.' },
-    { q: 'What do I need?', a: 'Floor space, a wall, a resistance band and a pair of dumbbells (a backpack with books works). 10 m of space for sprints helps, and every sprint has a swap if you do not have it.' },
+    { q: 'What do I need?', a: 'Floor space, a wall, a resistance band and a pair of dumbbells (a backpack with books works). 10 m of space for sprints helps, and every sprint has a swap if you do not have it. For one test you need a pull-up bar: a playground or gym bar works.' },
     { q: 'Can I start after Christmas?', a: 'Yes, any day. Weeks 1–2 work best when you have less ice: a holiday, a bye week or the off-season.' },
     { q: 'I play games every week. Does it still work?', a: 'Yes. Weeks 3–6 are built for the season, with clear rules for game days. The day before a game you never do The Shift.' },
     { q: 'How long do I have it?', a: 'Forever. You get a link by email that works on every device.' },

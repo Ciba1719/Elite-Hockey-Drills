@@ -16,8 +16,8 @@ export default {
   countdownLast: 'Vánoční cena končí dnes v noci',
   giftLine: 'Dáváte ho pod stromeček? Dostanete dárkovou kartu s kódem k vytištění.',
   proofH: 'Test v Den 1. Přeměření v Den 42.',
-  proofP: 'Čísla nelžou. Čtyři testy, které zvládnete doma. Dvakrát, pokaždé úplně stejně:',
-  tests: ['Skok z místa', 'Laterální odraz, každá noha', 'Sprint na 10 m', 'Bruslařské skoky 30 sekund'],
+  proofP: 'Čísla nelžou. Čtyři jednoduché testy, 1. a 42. den pokaždé úplně stejně:',
+  tests: ['Skok z místa', 'Sprint na 10 m', 'Vis na hrazdě', 'Sed u zdi'],
   gapH: 'Každý prosinec se děje totéž.',
   gap: [
     'Tréninky se na dva týdny zastaví. Hráči jedí, spí a koukají do mobilu. V lednu se vrátí těžcí a pomalí a celou druhou půlku sezóny to dohánějí.',
@@ -56,7 +56,7 @@ export default {
   faqH: 'Otázky',
   faq: [
     { q: 'Pro koho to je?', a: 'Pro hokejisty od 12 let, od mládežnických týmů po ligy dospělých. Úroveň si vyberete uvnitř: 12–14, 15–18 nebo 19+. Mladší než 12 let? Na to je tenhle program moc těžký. Aplikace má program pro 9–11 let.' },
-    { q: 'Co potřebuji?', a: 'Místo na podlaze, zeď, odporovou gumu a pár jednoruček (stačí batoh s knihami). Hodí se 10 m místa na sprinty, a když ho nemáte, každý sprint má náhradu.' },
+    { q: 'Co potřebuji?', a: 'Místo na podlaze, zeď, odporovou gumu a pár jednoruček (stačí batoh s knihami). Hodí se 10 m místa na sprinty, a když ho nemáte, každý sprint má náhradu. Na jeden test potřebujete hrazdu: stačí hrazda na hřišti nebo v posilovně.' },
     { q: 'Můžu začít až po Vánocích?', a: 'Ano, kterýkoli den. Týdny 1–2 fungují nejlíp, když máte méně ledu: svátky, týden bez zápasů nebo mimo sezónu.' },
     { q: 'Hraju zápasy každý týden. Funguje to i tak?', a: 'Ano. Týdny 3–6 jsou postavené pro sezónu, s jasnými pravidly pro dny zápasů. Den před zápasem nikdy trénink Střídání.' },
     { q: 'Jak dlouho ho budu mít?', a: 'Navždy. E-mailem dostanete odkaz, který funguje na každém zařízení.' },

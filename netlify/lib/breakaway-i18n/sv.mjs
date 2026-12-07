@@ -16,8 +16,8 @@ export default {
   countdownLast: 'Julpriset slutar i kväll',
   giftLine: 'Ska du ge bort det i julklapp? Du får ett presentkort med en kod att skriva ut.',
   proofH: 'Test Dag 1. Omtest Dag 42.',
-  proofP: 'Siffrorna ljuger inte. Fyra tester du kan göra hemma, på samma sätt två gånger:',
-  tests: ['Stående längdhopp', 'Sidohopp, varje ben', '10 m sprint', 'Skridskohopp i 30 sekunder'],
+  proofP: 'Siffrorna ljuger inte. Fyra enkla tester, på samma sätt dag 1 och dag 42:',
+  tests: ['Stående längdhopp', '10 m sprint', 'Häng i stång', 'Jägarvila'],
   gapH: 'Varje december händer samma sak.',
   gap: [
     'Träningen stannar i två veckor. Spelarna äter, sover och scrollar. De kommer tillbaka i januari tunga och långsamma, och lägger andra halvan av säsongen på att komma ikapp.',
@@ -56,7 +56,7 @@ export default {
   faqH: 'Frågor',
   faq: [
     { q: 'Vem är det för?', a: 'Hockeyspelare från 12 år och uppåt, från ungdomslag till korpen. Välj din nivå inne i programmet: 12–14, 15–18 eller 19+. Yngre än 12? Det här är för tufft. Appen har ett program för 9–11 år.' },
-    { q: 'Vad behöver jag?', a: 'Golvyta, en vägg, ett gummiband och ett par hantlar (en ryggsäck med böcker funkar). 10 m yta för sprinter hjälper, och varje sprint har ett alternativ om du inte har det.' },
+    { q: 'Vad behöver jag?', a: 'Golvyta, en vägg, ett gummiband och ett par hantlar (en ryggsäck med böcker funkar). 10 m yta för sprinter hjälper, och varje sprint har ett alternativ om du inte har det. Till ett test behövs en räckhävsstång: en på en lekplats eller ett gym funkar.' },
     { q: 'Kan jag börja efter jul?', a: 'Ja, vilken dag som helst. Vecka 1–2 funkar bäst när du har mindre istid: ett lov, en vecka utan matcher eller säsongsuppehållet.' },
     { q: 'Jag spelar matcher varje vecka. Funkar det ändå?', a: 'Ja. Vecka 3–6 är byggda för säsongen, med tydliga regler för matchdagar. Dagen före match kör du aldrig Bytet.' },
     { q: 'Hur länge har jag det?', a: 'För alltid. Du får en länk via e-post som funkar på alla enheter.' },

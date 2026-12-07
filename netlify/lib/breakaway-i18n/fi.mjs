@@ -16,8 +16,8 @@ export default {
   countdownLast: 'Jouluhinta päättyy tänä iltana',
   giftLine: 'Annatko sen joululahjaksi? Saat tulostettavan lahjakortin, jossa on koodi.',
   proofH: 'Testi Päivänä 1. Uusintatesti Päivänä 42.',
-  proofP: 'Luvut eivät valehtele. Neljä testiä, jotka teet kotona, kahdesti samalla tavalla:',
-  tests: ['Vauhditon pituus', 'Sivuloikka, kummallakin jalalla', '10 m sprintti', 'Luistelijahypyt, 30 sekuntia'],
+  proofP: 'Luvut eivät valehtele. Neljä yksinkertaista testiä, päivänä 1 ja päivänä 42 samalla tavalla:',
+  tests: ['Vauhditon pituus', '10 m sprintti', 'Riipunta tangossa', 'Seinäistunta'],
   gapH: 'Joka joulukuu käy samoin.',
   gap: [
     'Treenit loppuvat kahdeksi viikoksi. Pelaajat syövät, nukkuvat ja selaavat puhelinta. Tammikuussa he palaavat raskaina ja hitaina, ja koko kauden toinen puolisko menee kiinniottamiseen.',
@@ -56,7 +56,7 @@ export default {
   faqH: 'Kysymyksiä',
   faq: [
     { q: 'Kenelle se on?', a: 'Jääkiekkoilijoille 12-vuotiaista ylöspäin, juniorijoukkueista aikuisten harrastesarjoihin. Valitse tasosi ohjelmassa: 12–14, 15–18 tai 19+. Alle 12-vuotias? Tämä on liian kova. Sovelluksessa on ohjelma 9–11-vuotiaille.' },
-    { q: 'Mitä tarvitsen?', a: 'Lattiatilaa, seinän, vastuskuminauhan ja parin käsipainoja (reppu täynnä kirjoja käy). 10 m tilaa sprinteille auttaa, ja jokaiselle sprintille on vaihtoehto, jos tilaa ei ole.' },
+    { q: 'Mitä tarvitsen?', a: 'Lattiatilaa, seinän, vastuskuminauhan ja parin käsipainoja (reppu täynnä kirjoja käy). 10 m tilaa sprinteille auttaa, ja jokaiselle sprintille on vaihtoehto, jos tilaa ei ole. Yhteen testiin tarvitset leuanvetotangon: leikkikentän tai salin tanko käy.' },
     { q: 'Voinko aloittaa joulun jälkeen?', a: 'Kyllä, minä päivänä tahansa. Viikot 1–2 toimivat parhaiten, kun jäätä on vähemmän: loma, pelitauko tai kesä.' },
     { q: 'Pelaan joka viikko. Toimiiko se silti?', a: 'Kyllä. Viikot 3–6 on rakennettu kauden keskelle, ja pelipäiville on selkeät säännöt. Pelin edellisenä päivänä et koskaan tee Vaihtoa.' },
     { q: 'Kuinka kauan ohjelma on käytössäni?', a: 'Ikuisesti. Saat sähköpostiin linkin, joka toimii kaikilla laitteilla.' },
