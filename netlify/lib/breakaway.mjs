@@ -115,13 +115,20 @@ export async function recordBreakaway({ buyers, codes, email, sid, lang }) {
   await buyers.setJSON(key, rec);
   return rec;
 }
+// Where one person's saved progress lives in the "breakaway-state" store: a hash of who they are
+// (the buyer's email in lower case, or `code:<GIFT CODE>`). Used by the saved-progress function
+// and by the weekly emails.
+export async function stateKey(who) {
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`breakaway-state:${who}`)));
+  return `s:${[...d].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+}
 export async function ownsBreakaway(buyers, email) {
   if (!email) return false;
   return !!(await buyers.get(`buyer:${email}:${ID}`).catch(() => null));
 }
 
 // ---------- access email (Resend), in the buyer's language ----------
-const FROM = 'Elite Hockey Drills <access@elitehockeydrills.com>';
+export const FROM = 'Elite Hockey Drills <access@elitehockeydrills.com>';
 export function mailHtml(lang, link, code) {
   const t = T[pickLang(lang)];
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -156,12 +163,14 @@ export async function sendBreakawayEmail({ to, lang, link, code, fetchImpl = fet
 export const programLink = (origin, lang, token) => `${origin}/breakaway/program?lang=${pickLang(lang)}&t=${token}`;
 
 // ---------- small page shell for thanks / card / redeem ----------
-export function shell({ lang, title, body, gtagEvent = '' }) {
+// track: false leaves Google Analytics off the page (for a page whose address carries a personal link).
+export function shell({ lang, title, body, gtagEvent = '', track = true }) {
   const display = lang === 'ru' ? "'Oswald'" : "'Bebas Neue'";
   const fonts = lang === 'ru' ? 'family=Oswald:wght@500;600&family=Inter+Tight:wght@400;600;700;800' : 'family=Bebas+Neue&family=Inter+Tight:wght@400;600;700;800';
-  return `<!doctype html><html lang="${lang}"><head>
+  const ga = track ? `
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JH623WRMN8"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JH623WRMN8');${gtagEvent}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JH623WRMN8');${gtagEvent}</script>` : '';
+  return `<!doctype html><html lang="${lang}"><head>${ga}
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="robots" content="noindex" />
 <meta name="theme-color" content="#070708" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 <title>${esc(title)}</title>

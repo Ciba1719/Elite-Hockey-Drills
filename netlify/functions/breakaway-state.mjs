@@ -4,10 +4,11 @@
 // So a player's level, first day, done sessions and test numbers follow their access to any
 // phone or computer, and survive a cleared browser. Training numbers only. The page merges
 // what it has with what is stored (each value carries the time it was last changed), then sends
-// the result; this function only checks the shape and keeps it.
+// the result; this function only checks the shape and keeps it. The weekly emails
+// (breakaway-coach.mjs) read the same record: first day, done sessions, time zone.
 import { getStore } from '@netlify/blobs';
 import { verifyToken, parseCookies, COOKIE_NAME } from '../lib/paywall.mjs';
-import { ownsBreakaway, codeIsGood, OWNER_CODE_SHA256 } from '../lib/breakaway.mjs';
+import { ownsBreakaway, codeIsGood, stateKey, OWNER_CODE_SHA256 } from '../lib/breakaway.mjs';
 
 export const config = { path: '/api/breakaway-state' };
 const GIFT_COOKIE = 'bk_gift';
@@ -26,6 +27,8 @@ export function clean(x, now = Date.now()) {
   if (!isObj(x)) return o;
   if ([1, 2, 3].includes(x.level)) o.level = x.level;
   if (typeof x.start === 'string' && DAY.test(x.start)) o.start = x.start;
+  // minutes east of UTC on the device that saved last: the weekly emails use it to arrive in the morning
+  if (Number.isInteger(x.tz) && x.tz >= -720 && x.tz <= 840) o.tz = x.tz;
   if (isObj(x.done)) for (const [k, v] of Object.entries(x.done)) if (SES.test(k)) o.done[k] = !!v;
   if (isObj(x.doneAt)) for (const [k, v] of Object.entries(x.doneAt)) if (SES.test(k) && typeof v === 'string' && DAY.test(v)) o.doneAt[k] = v;
   if (isObj(x.tests)) for (const [k, v] of Object.entries(x.tests)) {
@@ -36,11 +39,6 @@ export function clean(x, now = Date.now()) {
   }
   if (isObj(x.ts)) for (const [k, v] of Object.entries(x.ts)) if (STAMP.test(k) && Number.isFinite(v) && v > 0 && v < now + 864e5) o.ts[k] = Math.round(v);
   return o;
-}
-
-async function keyFor(who) {
-  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`breakaway-state:${who}`)));
-  return `s:${[...d].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
 }
 
 export function makeHandler({
@@ -66,7 +64,7 @@ export function makeHandler({
       if (g && String(g.email).startsWith('code:') && (await codeIsGood(codes, String(g.email).slice(5), ownerSha))) who = String(g.email);
     }
     if (!who) return json({ error: 'no access' }, 401);
-    const key = await keyFor(who);
+    const key = await stateKey(who);
 
     if (req.method === 'GET') {
       let saved = null;

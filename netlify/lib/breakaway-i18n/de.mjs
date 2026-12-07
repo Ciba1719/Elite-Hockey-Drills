@@ -38,6 +38,7 @@ export default {
     'Ein Video zu jeder Übung: 57 Übungen',
     'Eine Uhr für jede Pause und jeden Wechsel: Satz abhaken, und die Pause läuft',
     'Dein eigener Kalender: Wähl deinen ersten Tag, sieh das Datum jeder Einheit und trag alle in deinen Handy-Kalender ein',
+    'Eine kurze E-Mail am ersten Tag jeder Woche: deine Einheiten, ihre Termine und wie weit du bist',
     'Deine Testkarte: Tag 1 gegen Tag 42, die Veränderung in %, mit deinem Zugang auf jedem Handy gespeichert',
     '30–55 Minuten pro Einheit, zu Hause: Boden, ein Band, Kurzhanteln. Kein Fitnessstudio.',
     'Auf Deutsch, Englisch, Tschechisch, Schwedisch, Finnisch und Russisch',

@@ -37,6 +37,7 @@ export default {
     'Video ke každému cviku: 57 cviků',
     'Odpočet na každou pauzu i každé střídání: odškrtnete sérii a pauza se začne počítat',
     'Vlastní kalendář: vyberete první den, uvidíte datum každého tréninku a přidáte si je všechny do kalendáře v telefonu',
+    'Krátký e-mail první den každého týdne: vaše tréninky, jejich data a kolik už máte hotovo',
     'Karta testů: Den 1 proti Dni 42, změna v %, uložená k vašemu přístupu na každém telefonu',
     '30–55 minut na trénink, doma: podlaha, guma, jednoručky. Žádná posilovna.',
     'V češtině, angličtině, švédštině, němčině, finštině a ruštině',

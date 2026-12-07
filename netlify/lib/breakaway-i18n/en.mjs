@@ -37,6 +37,7 @@ export default {
     'A video for every exercise: 57 exercises',
     'A clock for every rest and every shift: tick a set and the rest starts counting',
     'Your own calendar: pick your first day, see the date of every session, and add them all to your phone calendar',
+    'A short email on the first day of each week: your sessions, their dates and how far you are',
     'Your test card: Day 1 against Day 42, the change in %, saved with your access on any phone',
     '30–55 minutes a session, at home: floor, a band, dumbbells. No gym.',
     'In English, Czech, Swedish, German, Finnish and Russian',

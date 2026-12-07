@@ -37,6 +37,7 @@ export default {
     'Video jokaisesta liikkeestä: 57 liikettä',
     'Kello jokaiseen lepoon ja jokaiseen vaihtoon: kuittaa sarja, ja lepo alkaa laskea',
     'Oma kalenteri: valitse aloituspäivä, näet jokaisen treenin päivämäärän ja voit lisätä ne kaikki puhelimesi kalenteriin',
+    'Lyhyt sähköposti jokaisen viikon ensimmäisenä päivänä: treenisi, niiden päivämäärät ja kuinka pitkällä olet',
     'Testikorttisi: Päivä 1 vastaan Päivä 42, muutos prosentteina, tallessa käyttöoikeutesi mukana joka puhelimessa',
     '30–55 minuuttia per treeni, kotona: lattia, kuminauha, käsipainot. Ei salia.',
     'Suomeksi, englanniksi, tšekiksi, ruotsiksi, saksaksi ja venäjäksi',

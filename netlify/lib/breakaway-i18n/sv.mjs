@@ -37,6 +37,7 @@ export default {
     'En video till varje övning: 57 övningar',
     'En klocka för varje vila och varje byte: bocka av ett set så börjar vilan räknas',
     'Din egen kalender: välj din första dag, se datumet för varje pass och lägg in alla i mobilens kalender',
+    'Ett kort mejl första dagen varje vecka: dina pass, deras datum och hur långt du har kommit',
     'Ditt testkort: Dag 1 mot Dag 42, skillnaden i %, sparat med din åtkomst på alla telefoner',
     '30–55 minuter per pass, hemma: golv, ett gummiband, hantlar. Inget gym.',
     'På svenska, engelska, tjeckiska, tyska, finska och ryska',
