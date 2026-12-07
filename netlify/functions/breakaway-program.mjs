@@ -4,7 +4,7 @@
 // The page itself is stored encrypted in netlify/private/breakaway-sealed.mjs (public repo).
 import { getStore } from '@netlify/blobs';
 import { stripe, makeToken, verifyToken, parseCookies, cookie, COOKIE_NAME } from '../lib/paywall.mjs';
-import { T, LANGS, pickLang, langFromHeader, esc, shell, unseal, ownsBreakaway, recordBreakaway, salesPath } from '../lib/breakaway.mjs';
+import { T, LANGS, pickLang, langFromHeader, esc, shell, unseal, ownsBreakaway, recordBreakaway, salesPath, codeIsGood, OWNER_CODE_SHA256 } from '../lib/breakaway.mjs';
 import SEALED from '../private/breakaway-sealed.mjs';
 
 export const config = { path: '/breakaway/program' };
@@ -17,6 +17,7 @@ export function makeHandler({
   sealed = SEALED,
   stripeImpl = stripe,
   stores = () => ({ buyers: getStore('buyers'), codes: getStore({ name: 'breakaway-codes', consistency: 'strong' }) }),
+  ownerSha = OWNER_CODE_SHA256,
 } = {}) {
   async function page(lang) {
     const l = sealed[lang] ? lang : 'en';
@@ -58,9 +59,8 @@ export function makeHandler({
     let giftOk = false;
     if (!ok) {
       const g = await verifyToken(env.COOKIE_SECRET, ck[GIFT_COOKIE]);
-      if (g && String(g.email).startsWith('code:')) {
-        const rec = await codes.get(g.email, { type: 'json' }).catch(() => null);
-        if (rec) { ok = true; giftOk = true; }
+      if (g && String(g.email).startsWith('code:') && (await codeIsGood(codes, String(g.email).slice(5), ownerSha))) {
+        ok = true; giftOk = true;
       }
     }
 

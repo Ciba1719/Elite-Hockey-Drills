@@ -4,7 +4,7 @@
 //   POST /redeem-breakaway             checks the code, sets the gift cookie, opens the program
 import { getStore } from '@netlify/blobs';
 import { makeToken } from '../lib/paywall.mjs';
-import { T, pickLang, langFromHeader, esc, shell, normCode } from '../lib/breakaway.mjs';
+import { T, pickLang, langFromHeader, esc, shell, normCode, codeIsGood, OWNER_CODE_SHA256 } from '../lib/breakaway.mjs';
 
 export const config = { path: ['/breakaway/card', '/redeem-breakaway'] };
 const YEAR = 60 * 60 * 24 * 365;
@@ -49,7 +49,7 @@ ${err ? `<div class="err">${esc(err)}</div>` : ''}
   return shell({ lang, title: t.rTitle, body });
 }
 
-export function makeHandler({ env = process.env, codesStore = () => getStore({ name: 'breakaway-codes', consistency: 'strong' }) } = {}) {
+export function makeHandler({ env = process.env, codesStore = () => getStore({ name: 'breakaway-codes', consistency: 'strong' }), ownerSha = OWNER_CODE_SHA256 } = {}) {
   return async (req) => {
     const url = new URL(req.url);
     if (url.pathname === '/breakaway/card') {
@@ -66,8 +66,7 @@ export function makeHandler({ env = process.env, codesStore = () => getStore({ n
     try { f = await req.formData(); } catch { f = new FormData(); }
     const lang = pickLang(f.get('l') || langFromHeader(req));
     const code = normCode(f.get('c'));
-    const rec = code ? await codesStore().get(`code:${code}`, { type: 'json' }).catch(() => null) : null;
-    if (!rec) return html(form(lang, String(f.get('c') || ''), T[lang].rBad), 404);
+    if (!(await codeIsGood(codesStore(), code, ownerSha))) return html(form(lang, String(f.get('c') || ''), T[lang].rBad), 404);
     const token = await makeToken(env.COOKIE_SECRET, `code:${code}`, YEAR * 2);
     return new Response(null, {
       status: 303,

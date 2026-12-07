@@ -90,6 +90,20 @@ export const normCode = (s) => {
   const body = c.startsWith('BRK') ? c.slice(3) : c;
   return body.length === 8 ? `BRK-${body.slice(0, 4)}-${body.slice(4)}` : '';
 };
+// The owner's own code: works like a gift code, on any device, never sold. The repo is public,
+// so only its SHA-256 is here; the code itself is in _breakaway/owner-code.txt (private folder).
+export const OWNER_CODE_SHA256 = '7f80446ffeee80cd5f9993e1aa0a11f5069be3843780e6cf371e90faa3228420';
+export async function isOwnerCode(code, sha = OWNER_CODE_SHA256) {
+  if (!code || !sha) return false;
+  const d = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)));
+  return [...d].map((b) => b.toString(16).padStart(2, '0')).join('') === sha;
+}
+// A gift code is good if it was sold (codes store) or it is the owner's code.
+export async function codeIsGood(codes, code, ownerSha = OWNER_CODE_SHA256) {
+  if (!code) return false;
+  if (await isOwnerCode(code, ownerSha)) return true;
+  return !!(await codes.get(`code:${code}`, { type: 'json' }).catch(() => null));
+}
 // Records the purchase once and returns the buyer record (with its gift code).
 export async function recordBreakaway({ buyers, codes, email, sid, lang }) {
   const key = `buyer:${email}:${ID}`;

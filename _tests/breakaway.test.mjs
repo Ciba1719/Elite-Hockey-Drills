@@ -141,6 +141,27 @@ test('redeem: good code sets the gift cookie and opens the program; bad code doe
   assert.ok((await r.text()).includes(rec.code));
 });
 
+test("owner's code: opens the program on any device without a sale; only its hash is in the code", async () => {
+  const { createHash } = await import('node:crypto');
+  const OWN = 'BRK-OWNR-TEST';
+  const sha = createHash('sha256').update(OWN).digest('hex');
+  const buyers = mem(), codes = mem();
+  const g = gift({ env: ENV, codesStore: () => codes, ownerSha: sha });
+  const fd = new FormData(); fd.set('c', 'brk ownr test'); fd.set('l', 'en');
+  let r = await g(req('/redeem-breakaway', { method: 'POST', body: fd }));
+  assert.equal(r.status, 303);
+  const ck = r.headers.get('set-cookie').split(';')[0];
+  const sealed = { en: await seal(ENV.COOKIE_SECRET, '<html>EN PROGRAM</html>') };
+  const p = program({ env: ENV, sealed, stores: () => ({ buyers, codes }), ownerSha: sha });
+  r = await p(req('/breakaway/program?lang=en', { headers: { cookie: ck } }));
+  assert.equal(r.status, 200);
+  assert.equal(codes.map.size, 0, 'nothing written to the gift-code store');
+  assert.ok(!(await import('node:fs')).readFileSync(new URL('../netlify/lib/breakaway.mjs', import.meta.url), 'utf8').match(/BRK-[A-Z0-9]{4}-[A-Z0-9]{4}/), 'no plain code in the public code');
+  const other = gift({ env: ENV, codesStore: () => codes });
+  r = await other(req('/redeem-breakaway', { method: 'POST', body: fd }));
+  assert.equal(r.status, 404, 'a code that only matches a different hash does not open it');
+});
+
 test('email: link and gift code in the buyer language', () => {
   const h = mailHtml('de', 'https://x/breakaway/program?lang=de&t=1', 'BRK-AAAA-BBBB');
   assert.ok(h.includes('BRK-AAAA-BBBB') && h.includes('lang=de'));
