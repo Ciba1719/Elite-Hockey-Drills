@@ -21,6 +21,7 @@ const YEAR = 60 * 60 * 24 * 365;
 const GAP = 20 * 3600 * 1000; // never two emails to one buyer within 20 hours
 const MAX_SENDS = 40; // per run
 const BUDGET = 22000; // ms; the function may run for 30 s
+const READ_BUDGET = 12000; // ms of that for finding who is due
 const SITE = 'https://elitehockeydrills.com';
 
 async function short(s) {
@@ -56,22 +57,45 @@ export function makeRun({
     out.buyers = keys.length;
     const origin = env.SITE_URL || SITE;
 
-    for (const key of keys) {
-      if (out.sent >= MAX_SENDS || Date.now() - t0 > BUDGET) { out.note = 'stopped early, the rest next hour'; break; }
-      const email = key.slice('buyer:'.length, -tail.length);
+    // 1. who is due right now: reads only, eight buyers at a time. The list starts at a different
+    //    buyer every hour, so if time ever runs out, nobody is always last.
+    keys.sort();
+    const turn = keys.length ? Math.floor(now / 3600e3) % keys.length : 0;
+    const order = keys.slice(turn).concat(keys.slice(0, turn));
+    const late = () => Date.now() - t0 > READ_BUDGET;
+    const todo = [];
+    let next = 0;
+    let unread = 0;
+    await Promise.all(Array.from({ length: Math.min(8, order.length) }, async () => {
+      while (next < order.length) {
+        const key = order[next];
+        next += 1;
+        if (late()) { unread += 1; continue; }
+        const email = key.slice('buyer:'.length, -tail.length);
+        try {
+          const rec = await buyers.get(key, { type: 'json' });
+          if (!rec || !email.includes('@')) continue;
+          const lang = pickLang(rec.lang);
+          const [own, gift] = await Promise.all([
+            state.get(await stateKey(email.toLowerCase()), { type: 'json' }),
+            rec.code ? state.get(await stateKey(`code:${rec.code}`), { type: 'json' }) : null,
+          ]);
+          const main = mainState(own, gift);
+          const item = main && due(main.s, lang, now);
+          if (item) todo.push({ email, lang, main, item });
+        } catch (e) {
+          out.ok = false; out.errors += 1;
+          console.error('[breakaway-coach] read', e.message);
+        }
+      }
+    }));
+    out.due = todo.length;
+    if (unread) out.note = `${unread} buyers not looked at this hour`;
+
+    // 2. send, one after another
+    for (const { email, lang, main, item } of todo) {
+      if (out.sent >= MAX_SENDS || Date.now() - t0 > BUDGET) { out.note = 'not everything sent this hour, the rest next hour'; break; }
       try {
-        const rec = await buyers.get(key, { type: 'json' });
-        if (!rec || !email.includes('@')) continue;
-        const lang = pickLang(rec.lang);
-        const [own, gift] = await Promise.all([
-          state.get(await stateKey(email.toLowerCase()), { type: 'json' }),
-          rec.code ? state.get(await stateKey(`code:${rec.code}`), { type: 'json' }) : null,
-        ]);
-        const main = mainState(own, gift);
-        if (!main) continue;
-        const item = due(main.s, lang, now);
-        if (!item) continue;
-        out.due += 1;
         if (await coach.get(`off:${email}`)) continue;
 
         const logKey = `sent:${email}`;

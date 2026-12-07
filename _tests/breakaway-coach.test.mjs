@@ -373,3 +373,25 @@ test('saved progress keeps the device time zone, and only a sane one', () => {
   assert.equal(clean({ tz: 0 }).tz, 0);
   for (const bad of [900, -721, 1.5, '60', null, NaN]) assert.equal('tz' in clean({ tz: bad }), false, String(bad));
 });
+
+test('the hourly sender: many buyers due in the same hour all get theirs, once, over the next hours', async () => {
+  const buyers = mem(); const codes = mem(); const stateStore = mem(); const coach = mem();
+  const N = 130;
+  for (let i = 0; i < N; i += 1) {
+    const email = `p${String(i).padStart(3, '0')}@example.test`;
+    await recordBreakaway({ buyers, codes, email, sid: `cs_${i}`, lang: LANGS[i % LANGS.length] });
+    await stateStore.setJSON(await stateKey(email), st({ tz: 0 }));
+  }
+  const got = [];
+  const run = makeRun({ env: ENV, stores: () => ({ buyers, state: stateStore, coach }), fetchImpl: async (u, init) => { got.push(JSON.parse(init.body).to[0]); return new Response('{}', { status: 200 }); }, pause: 0 });
+  const now = at('2026-12-19T08:00:00Z');
+  const first = await run(now);
+  assert.equal(first.buyers, N);
+  assert.equal(first.due, N);
+  assert.equal(first.sent, 40, 'at most 40 in one hour');
+  assert.match(first.note, /the rest next hour/);
+  for (let h = 1; h <= 4; h += 1) await run(now + h * 3600e3);
+  assert.equal(got.length, N);
+  assert.equal(new Set(got).size, N, 'nobody twice');
+  assert.equal((await run(now + 5 * 3600e3)).sent, 0);
+});
