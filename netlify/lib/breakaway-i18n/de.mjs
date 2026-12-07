@@ -38,7 +38,7 @@ export default {
     'Ein Video zu jeder Übung: 57 Übungen',
     'Dein eigener Kalender: Wähl deinen ersten Tag und sieh das Datum jeder Einheit',
     'Deine Testkarte: Tag 1 gegen Tag 42, die Veränderung in %',
-    '35–55 Minuten pro Einheit, zu Hause: Boden, ein Band, Kurzhanteln. Kein Fitnessstudio.',
+    '30–55 Minuten pro Einheit, zu Hause: Boden, ein Band, Kurzhanteln. Kein Fitnessstudio.',
     'Auf Deutsch, Englisch, Tschechisch, Schwedisch, Finnisch und Russisch',
   ],
   insideH: 'Ein Blick hinein',

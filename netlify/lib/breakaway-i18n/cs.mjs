@@ -37,7 +37,7 @@ export default {
     'Video ke každému cviku: 57 cviků',
     'Vlastní kalendář: vyberete první den a uvidíte datum každého tréninku',
     'Karta testů: Den 1 proti Dni 42, změna v %',
-    '35–55 minut na trénink, doma: podlaha, guma, jednoručky. Žádná posilovna.',
+    '30–55 minut na trénink, doma: podlaha, guma, jednoručky. Žádná posilovna.',
     'V češtině, angličtině, švédštině, němčině, finštině a ruštině',
   ],
   insideH: 'Nahlédněte dovnitř',

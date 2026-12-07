@@ -37,7 +37,7 @@ export default {
     'Video jokaisesta liikkeestä: 57 liikettä',
     'Oma kalenteri: valitse aloituspäivä ja näet jokaisen treenin päivämäärän',
     'Testikorttisi: Päivä 1 vastaan Päivä 42, muutos prosentteina',
-    '35–55 minuuttia per treeni, kotona: lattia, kuminauha, käsipainot. Ei salia.',
+    '30–55 minuuttia per treeni, kotona: lattia, kuminauha, käsipainot. Ei salia.',
     'Suomeksi, englanniksi, tšekiksi, ruotsiksi, saksaksi ja venäjäksi',
   ],
   insideH: 'Kurkista sisään',

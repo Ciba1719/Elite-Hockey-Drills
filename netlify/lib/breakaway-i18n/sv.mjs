@@ -37,7 +37,7 @@ export default {
     'En video till varje övning: 57 övningar',
     'Din egen kalender: välj din första dag och se datumet för varje pass',
     'Ditt testkort: Dag 1 mot Dag 42, skillnaden i %',
-    '35–55 minuter per pass, hemma: golv, ett gummiband, hantlar. Inget gym.',
+    '30–55 minuter per pass, hemma: golv, ett gummiband, hantlar. Inget gym.',
     'På svenska, engelska, tjeckiska, tyska, finska och ryska',
   ],
   insideH: 'Titta in',

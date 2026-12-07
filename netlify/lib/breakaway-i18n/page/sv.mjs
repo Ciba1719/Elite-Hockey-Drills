@@ -54,7 +54,7 @@ export default {
   k4: 'Titta in',
   inH: 'Vecka 1, Pass 1. Öppna det.',
   inP: 'Det här är det riktiga första passet. Välj nivå, tryck på en övning och se videon.',
-  inMore: 'Låst: 4 övningar till här, 18 pass till, din kalender och ditt testkort.',
+  inMore: 'Låst: {n} övningar till här, 18 pass till, din kalender och ditt testkort.',
   inUnlock: 'Lås upp allt',
 
   k5: 'Beviset',

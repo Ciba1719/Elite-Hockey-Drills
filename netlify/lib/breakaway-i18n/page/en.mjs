@@ -56,7 +56,7 @@ export default {
   k4: 'Look inside',
   inH: 'Week 1, Session 1. Open it.',
   inP: 'This is the real first session. Pick your level, tap an exercise, watch the video.',
-  inMore: 'Locked: 4 more exercises here, 18 more sessions, your calendar and your test card.',
+  inMore: 'Locked: {n} more exercises here, 18 more sessions, your calendar and your test card.',
   inUnlock: 'Unlock all of it',
 
   k5: 'The proof',

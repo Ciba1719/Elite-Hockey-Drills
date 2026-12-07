@@ -63,7 +63,7 @@ export function page(lang) {
   const blocks = [];
   g.s1.open.forEach((e, i) => {
     if (!i || g.s1.open[i - 1].b !== e.b) blocks.push(`<div class="blk">${esc(e.b)}</div>`);
-    blocks.push(`<button class="exr" type="button" data-ex="${i}"><span class="th"><img src="${e.img}" width="480" height="270" loading="lazy" alt="" /></span><span><b>${esc(e.n)}</b><span class="ds" data-dose="${i}">${esc(e.d[1])}</span><span class="nt">${esc(e.note)}</span></span></button>`);
+    blocks.push(`<button class="exr" type="button" data-ex="${i}"><span class="th"><img src="${e.img}" width="480" height="270" loading="lazy" alt="" /></span><span><b>${esc(e.n)}</b><span class="ds" data-dose="${i}">${esc(e.d[1])}</span><span class="nt" data-note="${i}">${esc(e.note[1])}</span></span></button>`);
   });
   const lock = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2M6 10h12v10H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 
@@ -74,7 +74,7 @@ export function page(lang) {
     ses: g.sessions, days: g.days, w: g.w,
     cal: { rest: x.calRest, restP: x.calRestP, retestP: x.calRetestP, plus: x.calPlusTest, late: x.calLate },
     s1: { open: g.s1.open.map((e) => ({ n: e.n, v: e.v, d: e.d, note: e.note })), locked: g.s1.locked },
-    sh: { v: g.shift.v, secs: g.shift.secs, wk1: g.shift.wk1, wk2: g.shift.wk2, moves: x.shMoves, rest: x.shRest, tease: x.shTease,
+    sh: { vs: g.shift.parts.map((q) => q.v), secs: g.shift.secs, wk1: g.shift.wk1, wk2: g.shift.wk2, moves: x.shMoves, rest: x.shRest, tease: x.shTease,
       doneP: x.shDoneP, ready: x.shReady, go: x.shGo, goWord: x.shGoWord, stop: x.shStop, again: x.shAgain },
     tests: g.tests.map((q) => ({ n: q.n, v: q.v, better: q.better })),
     gift: { d: GIFT_DAY[lang], t: x.giftXmas, t1: x.giftXmas1 },
@@ -272,6 +272,7 @@ h2 em{font-style:normal;color:var(--red)}
 .shbox.live .shbtn{background:#1d1d25;box-shadow:none;color:#C8CCD3}
 .shv{position:relative;margin-top:18px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
 .shv video{display:block;width:100%;height:100%;object-fit:cover}
+.shv video[hidden]{display:none}
 .shres{margin-top:16px;padding:18px 16px;border-radius:16px;border:1px solid rgba(226,87,76,.5);background:linear-gradient(135deg,rgba(226,87,76,.16),#0c0c11 72%);text-align:left}
 .shres b{display:block;font-family:var(--disp);font-weight:500;font-size:40px;line-height:1}
 .shres p{margin-top:8px;font-size:16px;color:#E3E5EA}
@@ -497,7 +498,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
     <div class="card shbox rv" id="shbox">
       <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="shring" cx="60" cy="60" r="54"/></svg><div class="in"><div class="num" id="shnum">40</div><div class="mv" id="shmv"></div></div></div>
       <button class="shbtn" id="shbtn" type="button">${esc(x.shGo)}</button>
-      <div class="shv"><video id="shvid" muted playsinline loop preload="none" poster="${g.shift.img}" aria-label="${esc(g.shift.n)}"></video></div>
+      <div class="shv">${g.shift.parts.map((q, i) => `<video data-shv="${i}" muted playsinline loop preload="none" poster="${q.img}" aria-label="${esc(q.n)}"${i ? ' hidden' : ''}></video>`).join('')}</div>
       <div class="shres" id="shres" hidden><b>${esc(x.shDone)}</b><p id="shresp"></p>${buy('shift')}</div>
     </div>
   </div>
@@ -509,11 +510,11 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
   <p class="sub rv">${esc(x.inP)}</p>
   <div class="ins">
     <div class="card sess rv">
-      <div class="sess-h"><small>${esc(g.w.week)} 1 · ${esc(g.w.session)} 1 · ${s1.m} ${esc(g.w.min)}</small><b>${esc(s1.t)}</b><p>${esc(s1.f)}</p></div>
+      <div class="sess-h"><small>${esc(g.w.week)} 1 · ${esc(g.w.session)} 1 · <span id="inmin">${s1.mt[1]}</span> ${esc(g.w.min)}</small><b>${esc(s1.t)}</b><p>${esc(s1.f)}</p></div>
       <div class="pills" id="inlv" role="group" aria-label="${esc(g.w.level)}">${g.levels.map((l, i) => `<button type="button" data-lv="${i}" aria-pressed="${i === 1}">${esc(l.label)}</button>`).join('')}</div>
       ${blocks.join('\n      ')}
       <div id="inlocked">${g.s1.locked[1].map((n) => `<div class="lck">${lock}<span>${esc(n)}</span></div>`).join('')}</div>
-      <div class="lockbox"><p>🔒 ${esc(x.inMore)}</p><a class="btn" data-buy="inside" href="/api/breakaway-checkout?lang=${lang}&amp;src=site"><span>${esc(x.inUnlock)}</span>${arrow}</a></div>
+      <div class="lockbox"><p>🔒 ${esc(x.inMore.replace('{n}', g.s1.locked[1].length))}</p><a class="btn" data-buy="inside" href="/api/breakaway-checkout?lang=${lang}&amp;src=site"><span>${esc(x.inUnlock)}</span>${arrow}</a></div>
     </div>
     <div class="rv"><figure class="phone" data-tilt="-2" style="transform:rotate(-2deg);margin:0 auto"><img src="${phone2}" width="390" height="844" loading="lazy" alt="${esc(t.insideAlt)}" /></figure><p class="insidecap">${esc(t.insideP)}</p></div>
   </div>
@@ -787,8 +788,9 @@ function client(D) {
       var e = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
       if (info && info.r) { html = '<small>' + e(head) + '</small><b>' + e(D.w.retest) + '</b><p>' + e(D.cal.retestP) + '</p>'; det.style.borderLeftColor = '#E8B777'; }
       else if (info) {
-        var s = D.ses[info.s];
-        html = '<small>' + e(head) + '</small><b>' + e(s.t) + '</b><p>' + e(D.w.week + ' ' + info.w + ' · ' + D.w.session + ' ' + info.n + ' · ' + s.m + ' ' + D.w.min) + '<br>' + e(s.f) + (i === 0 ? ' ' + e(D.cal.plus) : '') + '</p>';
+        var s = D.ses[info.s], mm = i === 0 && s.mt ? s.mt : s.m.map(function (r) { return r[(info.w - 1) % 2]; });
+        var lo = Math.min.apply(null, mm), hi = Math.max.apply(null, mm), mins = (lo === hi ? lo : lo + '–' + hi) + ' ' + D.w.min;
+        html = '<small>' + e(head) + '</small><b>' + e(s.t) + '</b><p>' + e(D.w.week + ' ' + info.w + ' · ' + D.w.session + ' ' + info.n + ' · ' + mins) + '<br>' + e(s.f) + (i === 0 ? ' ' + e(D.cal.plus) : '') + '</p>';
         det.style.borderLeftColor = ['#E2574C', '#E8B777', '#5DB4E5'][info.p];
       } else { html = '<small>' + e(head) + '</small><b>' + e(D.cal.rest) + '</b><p>' + e(D.cal.restP) + '</p>'; det.style.borderLeftColor = '#33333f'; }
       det.innerHTML = html;
@@ -816,25 +818,34 @@ function client(D) {
 
   // ----- 03 the shift: one real shift, with a clock -----
   (function () {
-    var box = $('#shbox'), btn = $('#shbtn'), num = $('#shnum'), mv = $('#shmv'), ring = $('#shring'), vid = $('#shvid'), res = $('#shres'), tease = $('#shtease');
+    var box = $('#shbox'), btn = $('#shbtn'), num = $('#shnum'), mv = $('#shmv'), ring = $('#shring'), vids = $$('#shbox [data-shv]'), res = $('#shres'), tease = $('#shtease');
     if (!box) return;
     var lv = 1, run = 0, C = 339.3, AC = null;
     var beep = function (f, d) {
       try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); var o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; o.connect(g); g.connect(AC.destination); var t = AC.currentTime; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.start(t); o.stop(t + d + .03); } catch (e) {}
     };
     var buzz = function (p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
-    function idle() { run = 0; box.classList.remove('live'); num.textContent = D.sh.secs[lv]; mv.textContent = ''; ring.style.strokeDashoffset = 0; btn.textContent = D.sh.go; tease.textContent = fill(D.sh.tease, { s: D.sh.secs[lv], n: D.sh.wk1[lv] }); try { vid.pause(); } catch (e) {} }
+    var hush = function () { vids.forEach(function (v) { try { v.pause(); } catch (e) {} }); };
+    function clip(k) {
+      vids.forEach(function (v, j) {
+        v.hidden = j !== k;
+        if (j !== k) { try { v.pause(); } catch (e) {} return; }
+        try { v.currentTime = 0; } catch (e) {}
+        var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      });
+    }
+    function idle() { run = 0; box.classList.remove('live'); num.textContent = D.sh.secs[lv]; mv.textContent = ''; ring.style.strokeDashoffset = 0; btn.textContent = D.sh.go; tease.textContent = fill(D.sh.tease, { s: D.sh.secs[lv], n: D.sh.wk1[lv] }); hush(); vids.forEach(function (v, j) { v.hidden = j !== 0; }); }
     function done() {
       run = 0; box.classList.remove('live'); num.textContent = '0'; mv.textContent = ''; btn.textContent = D.sh.again; beep(1320, .5); buzz([120, 60, 120, 60, 300]);
       $('#shresp').textContent = fill(D.sh.doneP, { n: D.sh.wk1[lv], n2: D.sh.wk2[lv], rest: D.sh.rest[lv] });
-      res.hidden = false; try { vid.pause(); } catch (e) {}
+      res.hidden = false; hush();
       ev('breakaway_interact', { what: 'shift_done', level: lv, link_source: src });
     }
     function go() {
       var id = ++run, total = D.sh.secs[lv], count = 3, seg = -1;
       res.hidden = true; box.classList.add('live'); btn.textContent = D.sh.stop; mv.textContent = D.sh.ready; num.textContent = count; beep(660, .12);
-      if (!vid.src) vid.src = D.sh.v;
-      var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {});
+      vids.forEach(function (v, k) { if (!v.getAttribute('src')) { v.preload = 'auto'; v.src = D.sh.vs[k]; if (k) v.load(); } });
+      clip(0);
       touch('shift_start');
       var pre = setInterval(function () {
         if (id !== run) { clearInterval(pre); return; }
@@ -847,7 +858,7 @@ function client(D) {
           var el = (t - t0) / 1000, left = total - el;
           if (left <= 0) { ring.style.strokeDashoffset = C; done(); return; }
           var sgm = el < 10 ? 0 : el < 20 ? 1 : 2;
-          if (sgm !== seg) { seg = sgm; mv.textContent = el < .6 ? D.sh.goWord + ' · ' + D.sh.moves[0] : D.sh.moves[sgm]; if (sgm) { beep(880, .2); buzz(120); } }
+          if (sgm !== seg) { seg = sgm; mv.textContent = el < .6 ? D.sh.goWord + ' · ' + D.sh.moves[0] : D.sh.moves[sgm]; if (sgm) { beep(880, .2); buzz(120); clip(sgm); } }
           else if (seg === 0 && el > 1.2 && mv.textContent !== D.sh.moves[0]) mv.textContent = D.sh.moves[0];
           num.textContent = Math.ceil(left); ring.style.strokeDashoffset = (C * el / total).toFixed(1);
           raf(step);
@@ -876,11 +887,13 @@ function client(D) {
     b.addEventListener('click', function () {
       inLv = +b.getAttribute('data-lv'); $$('#inlv button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
       $$('[data-dose]').forEach(function (e) { e.textContent = D.s1.open[+e.getAttribute('data-dose')].d[inLv]; });
+      $$('[data-note]').forEach(function (e) { e.textContent = D.s1.open[+e.getAttribute('data-note')].note[inLv]; });
+      var im = $('#inmin'); if (im) im.textContent = D.ses[0].mt[inLv];
       $$('#inlocked .lck span').forEach(function (e, i) { e.textContent = D.s1.locked[inLv][i]; });
       touch('inside_level');
     });
   });
-  $$('[data-ex]').forEach(function (b) { b.addEventListener('click', function () { var e = D.s1.open[+b.getAttribute('data-ex')]; play(e.n, e.d[inLv], e.note, e.v); }); });
+  $$('[data-ex]').forEach(function (b) { b.addEventListener('click', function () { var e = D.s1.open[+b.getAttribute('data-ex')]; play(e.n, e.d[inLv], e.note[inLv], e.v); }); });
   $$('[data-test]').forEach(function (b) { b.addEventListener('click', function () { var t = D.tests[+b.getAttribute('data-test')]; play(t.n, '', '', t.v); }); });
 
   // ----- 05 the test card counts the change, like the one in the program -----

@@ -37,7 +37,7 @@ export default {
     'A video for every exercise: 57 exercises',
     'Your own calendar: pick your first day and see the date of every session',
     'Your test card: Day 1 against Day 42, the change in %',
-    '35–55 minutes a session, at home: floor, a band, dumbbells. No gym.',
+    '30–55 minutes a session, at home: floor, a band, dumbbells. No gym.',
     'In English, Czech, Swedish, German, Finnish and Russian',
   ],
   insideH: 'Look inside',

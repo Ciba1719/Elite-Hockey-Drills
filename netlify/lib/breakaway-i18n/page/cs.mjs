@@ -54,7 +54,7 @@ export default {
   k4: 'Nahlédněte dovnitř',
   inH: 'Týden 1, Trénink 1. Otevřete si ho.',
   inP: 'Tohle je skutečný první trénink. Vyberte úroveň, klepněte na cvik a pusťte si video.',
-  inMore: 'Zamčeno: další 4 cviky tady, dalších 18 tréninků, váš kalendář a karta testů.',
+  inMore: 'Zamčeno: další {n} cviky tady, dalších 18 tréninků, váš kalendář a karta testů.',
   inUnlock: 'Odemknout všechno',
 
   k5: 'Důkaz',

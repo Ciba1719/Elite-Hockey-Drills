@@ -54,7 +54,7 @@ export default {
   k4: 'Ein Blick hinein',
   inH: 'Woche 1, Einheit 1. Mach sie auf.',
   inP: 'Das ist die echte erste Einheit. Wähl dein Level, tipp auf eine Übung und sieh dir das Video an.',
-  inMore: 'Gesperrt: 4 weitere Übungen hier, 18 weitere Einheiten, dein Kalender und deine Testkarte.',
+  inMore: 'Gesperrt: {n} weitere Übungen hier, 18 weitere Einheiten, dein Kalender und deine Testkarte.',
   inUnlock: 'Alles freischalten',
 
   k5: 'Der Beweis',

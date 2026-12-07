@@ -54,7 +54,7 @@ export default {
   k4: 'Kurkista sisään',
   inH: 'Viikko 1, Treeni 1. Avaa se.',
   inP: 'Tämä on oikea ensimmäinen treeni. Valitse taso, napauta liikettä ja katso video.',
-  inMore: 'Lukittu: 4 liikettä lisää tässä, 18 treeniä lisää, kalenterisi ja testikorttisi.',
+  inMore: 'Lukittu: {n} liikettä lisää tässä, 18 treeniä lisää, kalenterisi ja testikorttisi.',
   inUnlock: 'Avaa kaikki',
 
   k5: 'Todiste',
