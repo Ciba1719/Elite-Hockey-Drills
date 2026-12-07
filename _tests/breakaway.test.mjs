@@ -181,3 +181,58 @@ test('seal endpoint: encrypts on POST, GET says which languages open (no content
   assert.equal(st.ru.why, 'missing');
   assert.ok(!JSON.stringify(st).includes('SECRET'));
 });
+
+// ---- progress that follows the buyer's access, and the calendar file ----
+import { makeHandler as stateFn, clean as cleanState } from '../netlify/functions/breakaway-state.mjs';
+import icsFn, { build as buildIcs } from '../netlify/functions/breakaway-ics.mjs';
+
+test('state: needs access; saves and returns a buyer\'s progress; a gift code has its own', async () => {
+  const buyers = mem(), codes = mem(), state = mem();
+  const h = stateFn({ env: ENV, stores: () => ({ buyers, codes, state }) });
+  let r = await h(req('/api/breakaway-state'));
+  assert.equal(r.status, 401);
+  const stranger = await makeToken(ENV.COOKIE_SECRET, 'x@y.z');
+  r = await h(req('/api/breakaway-state', { headers: { cookie: `${COOKIE_NAME}=${stranger}` } }));
+  assert.equal(r.status, 401, 'a signed cookie for someone who did not buy is not enough');
+
+  const rec = await recordBreakaway({ buyers, codes, email: 'a@b.c', sid: 'cs_1', lang: 'en' });
+  const ck = `${COOKIE_NAME}=${await makeToken(ENV.COOKIE_SECRET, 'a@b.c')}`;
+  r = await h(req('/api/breakaway-state', { headers: { cookie: ck } }));
+  assert.deepEqual(await r.json(), { state: null });
+
+  const now = Date.now();
+  const mine = { level: 2, start: '2026-12-19', done: { w1s0: true }, doneAt: { w1s0: '2026-12-19' }, tests: { broad: { a: '212' } }, ts: { level: now, 'd:w1s0': now, 't:broad.a': now } };
+  r = await h(req('/api/breakaway-state', { method: 'PUT', headers: { cookie: ck, 'content-type': 'application/json' }, body: JSON.stringify(mine) }));
+  assert.equal(r.status, 200);
+  r = await h(req('/api/breakaway-state', { headers: { cookie: ck } }));
+  assert.deepEqual((await r.json()).state, mine);
+  assert.ok(![...state.map.keys()].some((k) => k.includes('a@b.c')), 'the email is not in the storage key');
+
+  r = await h(req('/api/breakaway-state', { method: 'PUT', headers: { cookie: ck, 'content-type': 'text/plain' }, body: '{}' }));
+  assert.equal(r.status, 415);
+  r = await h(req('/api/breakaway-state', { method: 'PUT', headers: { cookie: ck, 'content-type': 'application/json' }, body: 'x'.repeat(20000) }));
+  assert.equal(r.status, 413);
+
+  const gift = `bk_gift=${await makeToken(ENV.COOKIE_SECRET, `code:${rec.code}`)}`;
+  r = await h(req('/api/breakaway-state', { headers: { cookie: gift } }));
+  assert.deepEqual(await r.json(), { state: null }, 'the gift code holder starts empty, not with the buyer\'s numbers');
+});
+
+test('state: only the known fields are kept', () => {
+  const c = cleanState({ level: 9, start: 'tomorrow', done: { w1s0: 1, '<x>': 1 }, doneAt: { w1s0: 'nope' }, tests: { broad: { a: '212.5', b: 'x'.repeat(40), c: 1 }, 'BAD KEY': { a: 1 } }, ts: { level: 5, hack: 5, 'd:w1s0': -1 }, extra: 'x' });
+  assert.deepEqual(c, { level: null, start: '', done: { w1s0: true }, doneAt: {}, tests: { broad: { a: '212.5', b: 'xxxxxxxxxxxx' } }, ts: { level: 5 } });
+});
+
+test('calendar file: 19 sessions and the retest on the right days, in the buyer language', async () => {
+  const ics = buildIcs('2026-12-19', 'en', { stamp: new Date(Date.UTC(2026, 11, 7)) });
+  assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 20);
+  assert.match(ics, /DTSTART;VALUE=DATE:20261219\r\nDTEND;VALUE=DATE:20261220\r\nSUMMARY:BREAKAWAY · Session 1: ACCELERATION \+ LEGS/);
+  assert.match(ics, /DTSTART;VALUE=DATE:20270129\r\nDTEND;VALUE=DATE:20270130\r\nSUMMARY:BREAKAWAY · Retest · Day 42/);
+  for (const line of ics.split('\r\n')) assert.ok(new TextEncoder().encode(line).length <= 75, `line too long: ${line}`);
+  let r = await icsFn(req('/api/breakaway-ics?start=2026-12-19&lang=ru'));
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-type'), /text\/calendar/);
+  assert.match(await r.text(), /BEGIN:VCALENDAR/);
+  r = await icsFn(req('/api/breakaway-ics?start=soon'));
+  assert.equal(r.status, 400);
+});
