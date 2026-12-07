@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LANGS, recordBreakaway, stateKey } from '../netlify/lib/breakaway.mjs';
 import { makeToken, COOKIE_NAME } from '../netlify/lib/paywall.mjs';
-import { C, PLAN, DAYS, RETEST_DAY, STOP_PREFIX, due, mainState, progress, coachMail, weekRows, shortDate, longDate, localNow, tzOf } from '../netlify/lib/breakaway-coach.mjs';
+import { C, PLAN, DAYS, RETEST_DAY, STOP_PREFIX, due, mainState, progress, coachMail, weekRows, shortDate, longDate, localNow, tzOf, pickDue, pickMail } from '../netlify/lib/breakaway-coach.mjs';
 import { makeRun } from '../netlify/functions/breakaway-coach.mjs';
 import { makeHandler as emails } from '../netlify/functions/breakaway-emails.mjs';
 import { makeHandler as program } from '../netlify/functions/breakaway-program.mjs';
@@ -30,9 +30,12 @@ const st = (o = {}) => ({ level: 2, start: '2026-12-19', done: {}, doneAt: {}, t
 const doneKeys = (n) => Object.fromEntries(DAYS.filter((d) => !d.r).slice(0, n).map((d) => [`w${d.w}s${d.n - 1}`, true]));
 
 // One made-up buyer with saved progress, the hourly sender, and a fake Resend that records what it got.
-async function world({ lang = 'en', state = st(), gift = null, email = 'pat@example.test', fail = false } = {}) {
+// bought: when the purchase was recorded (a fixed day, so the first-day reminder never depends on today's date)
+async function world({ lang = 'en', state = st(), gift = null, email = 'pat@example.test', fail = false, bought = Date.parse('2026-12-01T00:00:00Z') } = {}) {
   const buyers = mem(); const codes = mem(); const stateStore = mem(); const coach = mem();
   const rec = await recordBreakaway({ buyers, codes, email, sid: 'cs_x', lang });
+  rec.t = bought;
+  await buyers.setJSON(`buyer:${email}:breakaway`, rec);
   if (state) await stateStore.setJSON(await stateKey(email), state);
   if (gift) await stateStore.setJSON(await stateKey(`code:${rec.code}`), gift);
   const sent = [];
@@ -394,4 +397,52 @@ test('the hourly sender: many buyers due in the same hour all get theirs, once, 
   assert.equal(got.length, N);
   assert.equal(new Set(got).size, N, 'nobody twice');
   assert.equal((await run(now + 5 * 3600e3)).sent, 0);
+});
+
+test('first-day reminder: once, three days after buying, in the morning, with the gift code and a link that opens', async () => {
+  const bought = at('2026-12-10T10:00:00Z');
+  const w = await world({ lang: 'en', state: null, bought });
+  const when = [];
+  for (let h = 0; h < 12 * 24; h += 1) { const o = await w.run(bought + h * 3600e3); if (o.sent) when.push(h); }
+  assert.deepEqual(when, [76], 'three days later, at 08:00 where an English-language buyer most likely is (14:00 UTC)');
+  assert.equal(w.sent.length, 1);
+  const m = w.sent[0];
+  assert.equal(m.body.subject, 'BREAKAWAY: Pick your first day');
+  assert.match(m.key, /^bk-coach\/[0-9a-f]{16}\/pick$/);
+  assert.ok(m.body.html.includes(w.rec.code), 'the gift code is in it');
+  assert.match(m.body.html, /about 55–60 minutes/);
+  assert.match(m.body.html, /It is the only reminder/);
+  assert.match(m.body.headers['List-Unsubscribe'], /\/breakaway\/emails\?l=en&t=/);
+  const link = m.body.html.match(/href="(https:\/\/elitehockeydrills\.com\/breakaway\/program[^"]+)"/)[1].replace(/&amp;/g, '&');
+  const open = await program({ env: ENV, sealed: {}, stores: () => ({ buyers: w.buyers, codes: w.codes }) })(req(link.replace('https://elitehockeydrills.com', '')));
+  assert.notEqual(open.status, 403);
+});
+
+test('first-day reminder: not when a first day is set, they already train, they stopped the emails, or it is too late', async () => {
+  const bought = at('2026-12-10T10:00:00Z');
+  const now = bought + 76 * 3600e3;
+  const rec = { t: bought };
+  assert.equal(pickDue(rec, null, null, 'en', now), true);
+  assert.equal(pickDue(rec, null, null, 'en', now - 5 * 3600e3), false, '71 hours: too early');
+  assert.equal(pickDue(rec, null, null, 'en', now - 3600e3), false, '07:00 where they are');
+  assert.equal(pickDue(rec, null, null, 'en', bought + 10 * 864e5 + 4 * 3600e3), false, 'ten days: too late');
+  assert.equal(pickDue(rec, st({ start: '2027-01-05' }), null, 'en', now), false, 'a first day is set');
+  assert.equal(pickDue(rec, null, st({ start: '2027-01-05' }), 'en', now), false, 'the player with the gift code set one');
+  assert.equal(pickDue(rec, st({ start: '', done: { w1s0: true } }), null, 'en', now), false, 'training without a first day');
+  assert.equal(pickDue(rec, st({ start: '', tests: { broad: { a: '200' } } }), null, 'en', now), false, 'tested without a first day');
+  assert.equal(pickDue(rec, st({ start: '', tz: 60 }), null, 'en', bought + 69 * 3600e3 + 3 * 3600e3), true, 'opened it but picked nothing: their own time zone is used');
+  assert.equal(pickDue({}, null, null, 'en', now), false);
+  const w = await world({ state: null, bought });
+  await w.coach.setJSON('off:pat@example.test', { t: 1 });
+  assert.equal((await w.run(now)).sent, 0, 'stopped');
+});
+
+test('first-day reminder builds in every language', () => {
+  for (const l of LANGS) {
+    const m = pickMail({ lang: l, level: null, code: 'BRK-AAAA-BBBB', link: 'https://x/open', stopLink: 'https://x/stop' });
+    for (const part of [m.subject, m.html, m.text]) assert.ok(!/\{\w+\}|undefined|NaN/.test(part), `${l}`);
+    assert.ok(m.html.includes('BRK-AAAA-BBBB') && m.text.includes('BRK-AAAA-BBBB'), l);
+    assert.ok(m.html.includes('href="https://x/open"') && m.html.includes('href="https://x/stop"'), l);
+    assert.ok(m.subject.startsWith('BREAKAWAY: ') && m.subject.length < 80, l);
+  }
 });

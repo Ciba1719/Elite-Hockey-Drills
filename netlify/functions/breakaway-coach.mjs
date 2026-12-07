@@ -6,14 +6,15 @@
 // 21:00 where the player is, it sends that one email. Once: a record of what was sent is kept in
 // the "breakaway-coach" store (sent:<email>), and nobody gets two emails within 20 hours.
 // Buyers who stopped the emails (off:<email>, set at /breakaway/emails) get none.
-// No first day picked = no emails.
+// No first day picked = none of those; instead ONE reminder, three days after buying, to pick a day
+// (not if they stopped the emails, and not if they already train without a first day).
 //
 // Switch everything off without a deploy: set BREAKAWAY_COACH_OFF=1 on Netlify.
 // Is it alive: https://elitehockeydrills.com/api/breakaway-coach (time of the last run).
 import { getStore } from '@netlify/blobs';
 import { makeToken } from '../lib/paywall.mjs';
 import { ID, pickLang, programLink, stateKey } from '../lib/breakaway.mjs';
-import { mainState, due, coachMail, sendCoachEmail, STOP_PREFIX } from '../lib/breakaway-coach.mjs';
+import { mainState, due, coachMail, sendCoachEmail, pickDue, pickMail, STOP_PREFIX } from '../lib/breakaway-coach.mjs';
 
 export const config = { schedule: '@hourly' };
 
@@ -83,6 +84,7 @@ export function makeRun({
           const main = mainState(own, gift);
           const item = main && due(main.s, lang, now);
           if (item) todo.push({ email, lang, main, item });
+          else if (!main && pickDue(rec, own, gift, lang, now)) todo.push({ email, lang, pick: { level: (own || gift || {}).level, code: rec.code } });
         } catch (e) {
           out.ok = false; out.errors += 1;
           console.error('[breakaway-coach] read', e.message);
@@ -93,7 +95,7 @@ export function makeRun({
     if (unread) out.note = `${unread} buyers not looked at this hour`;
 
     // 2. send, one after another
-    for (const { email, lang, main, item } of todo) {
+    for (const { email, lang, main, item, pick } of todo) {
       if (out.sent >= MAX_SENDS || Date.now() - t0 > BUDGET) { out.note = 'not everything sent this hour, the rest next hour'; break; }
       try {
         if (await coach.get(`off:${email}`)) continue;
@@ -101,7 +103,7 @@ export function makeRun({
         const logKey = `sent:${email}`;
         const log = (await coach.get(logKey, { type: 'json' })) || {};
         if (!log.sent) log.sent = {};
-        const id = `${item.id}@${main.s.start}`;
+        const id = pick ? 'pick' : `${item.id}@${main.s.start}`;
         if (log.sent[id]) continue;
         if (log.last && now - log.last < GAP) continue;
         const before = log.last || 0;
@@ -112,8 +114,8 @@ export function makeRun({
         const stopLink = `${origin}/breakaway/emails?l=${lang}&t=${await makeToken(env.COOKIE_SECRET, STOP_PREFIX + email, YEAR * 10)}`;
         // the buyer's own progress: their forever link. The gift code's progress: a plain link,
         // which opens on the phone where the code was typed (the email says so).
-        const link = main.who === 'gift' ? `${origin}/breakaway/program?lang=${lang}` : programLink(origin, lang, await makeToken(env.COOKIE_SECRET, email, YEAR * 10));
-        const mail = coachMail({ lang, item, state: main.s, who: main.who, link, stopLink });
+        const link = !pick && main.who === 'gift' ? `${origin}/breakaway/program?lang=${lang}` : programLink(origin, lang, await makeToken(env.COOKIE_SECRET, email, YEAR * 10));
+        const mail = pick ? pickMail({ lang, level: pick.level, code: pick.code, link, stopLink }) : coachMail({ lang, item, state: main.s, who: main.who, link, stopLink });
         try {
           await sendCoachEmail({ to: email, mail, stopLink, key: `bk-coach/${await short(email)}/${id}`, fetchImpl, apiKey: env.RESEND_API_KEY });
           out.sent += 1;

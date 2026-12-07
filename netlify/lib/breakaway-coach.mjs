@@ -47,6 +47,7 @@ export const C = {
     giftNote: 'This is about the player who uses your gift code. Forward this email to them: the button opens the program on the phone where the code was typed.',
     btn: 'Open the program',
     why: 'You get this email because you bought BREAKAWAY and the first day was set to {date}. One short email on the first day of each week, and one on retest day.',
+    pick: { s: 'Pick your first day', k: 'One step left', h: 'Pick your first day.', p: 'Your program is ready, but it has no first day yet. Open it, pick your level and the day you start, and every session gets its date. Day 1 is the four tests and Session 1: about {min} minutes.', gift: 'Bought it as a gift? Then there is nothing to do: the player picks the day after typing the gift code {code}.', btn: 'Pick my first day', why: 'You get this email because you bought BREAKAWAY and no first day is picked yet. It is the only reminder.' },
     stop: 'Stop these emails',
     stopTitle: 'BREAKAWAY weekly emails', stopH: 'Stop the weekly emails?',
     stopP: 'One short email on the first day of each week and one on retest day. Your access to the program stays either way.',
@@ -74,6 +75,7 @@ export const C = {
     giftNote: 'Týká se hráče, který používá váš dárkový kód. Přepošlete mu tento e-mail: tlačítko otevře program na telefonu, kde byl kód zadán.',
     btn: 'Otevřít program',
     why: 'Tento e-mail dostáváte, protože jste si koupili BREAKAWAY a první den je nastaven na {date}. Jeden krátký e-mail první den každého týdne a jeden v den přeměření.',
+    pick: { s: 'Vyberte si první den', k: 'Zbývá jeden krok', h: 'Vyberte si první den.', p: 'Váš program je připravený, ale ještě nemá první den. Otevřete ho, vyberte úroveň a den, kdy začnete, a každý trénink dostane své datum. Den 1 jsou čtyři testy a Trénink 1: asi {min} minut.', gift: 'Koupili jste ho jako dárek? Pak nemusíte dělat nic: den si vybere hráč, až zadá dárkový kód {code}.', btn: 'Vybrat první den', why: 'Tento e-mail dostáváte, protože jste si koupili BREAKAWAY a první den zatím není vybraný. Je to jediná připomínka.' },
     stop: 'Tyto e-maily už neposílat',
     stopTitle: 'BREAKAWAY: týdenní e-maily', stopH: 'Zastavit týdenní e-maily?',
     stopP: 'Jeden krátký e-mail první den každého týdne a jeden v den přeměření. Přístup k programu vám zůstává v každém případě.',
@@ -101,6 +103,7 @@ export const C = {
     giftNote: 'Det här gäller spelaren som använder din presentkod. Skicka vidare mejlet: knappen öppnar programmet på telefonen där koden skrevs in.',
     btn: 'Öppna programmet',
     why: 'Du får det här mejlet för att du har köpt BREAKAWAY och första dagen är satt till {date}. Ett kort mejl första dagen varje vecka och ett på omtestdagen.',
+    pick: { s: 'Välj din första dag', k: 'Ett steg kvar', h: 'Välj din första dag.', p: 'Ditt program är klart, men det har ingen första dag än. Öppna det, välj nivå och dagen du startar, så får varje pass sitt datum. Dag 1 är de fyra testerna och Pass 1: ungefär {min} minuter.', gift: 'Köpt det som present? Då behöver du inte göra något: spelaren väljer dag efter att ha skrivit in presentkoden {code}.', btn: 'Välj min första dag', why: 'Du får det här mejlet för att du har köpt BREAKAWAY och ingen första dag är vald än. Det är den enda påminnelsen.' },
     stop: 'Sluta skicka de här mejlen',
     stopTitle: 'BREAKAWAY: veckomejl', stopH: 'Stoppa veckomejlen?',
     stopP: 'Ett kort mejl första dagen varje vecka och ett på omtestdagen. Din åtkomst till programmet finns kvar oavsett.',
@@ -128,6 +131,7 @@ export const C = {
     giftNote: 'Hier geht es um die Person, die deinen Geschenkcode nutzt. Leite diese E-Mail weiter: Der Button öffnet das Programm auf dem Handy, auf dem der Code eingegeben wurde.',
     btn: 'Programm öffnen',
     why: 'Du bekommst diese E-Mail, weil du BREAKAWAY gekauft hast und der erste Tag auf den {date} gesetzt ist. Eine kurze E-Mail am ersten Tag jeder Woche und eine am Retest-Tag.',
+    pick: { s: 'Wähl deinen ersten Tag', k: 'Ein Schritt fehlt noch', h: 'Wähl deinen ersten Tag.', p: 'Dein Programm ist bereit, hat aber noch keinen ersten Tag. Öffne es, wähl dein Level und den Tag, an dem du startest, dann bekommt jede Einheit ihr Datum. Tag 1 sind die vier Tests und Einheit 1: etwa {min} Minuten.', gift: 'Als Geschenk gekauft? Dann musst du nichts tun: Der Spieler wählt den Tag, nachdem er den Geschenkcode {code} eingegeben hat.', btn: 'Ersten Tag wählen', why: 'Du bekommst diese E-Mail, weil du BREAKAWAY gekauft hast und noch kein erster Tag gewählt ist. Es ist die einzige Erinnerung.' },
     stop: 'Diese E-Mails abbestellen',
     stopTitle: 'BREAKAWAY: Wochen-E-Mails', stopH: 'Wochen-E-Mails abbestellen?',
     stopP: 'Eine kurze E-Mail am ersten Tag jeder Woche und eine am Retest-Tag. Dein Zugang zum Programm bleibt in jedem Fall.',
@@ -155,6 +159,7 @@ export const C = {
     giftNote: 'Tämä koskee pelaajaa, joka käyttää lahjakoodiasi. Välitä tämä sähköposti hänelle: painike avaa ohjelman puhelimessa, jossa koodi syötettiin.',
     btn: 'Avaa ohjelma',
     why: 'Saat tämän sähköpostin, koska ostit BREAKAWAYn ja ensimmäiseksi päiväksi on asetettu {date}. Yksi lyhyt sähköposti jokaisen viikon ensimmäisenä päivänä ja yksi uusintatestin päivänä.',
+    pick: { s: 'Valitse aloituspäivä', k: 'Yksi askel jäljellä', h: 'Valitse aloituspäivä.', p: 'Ohjelmasi on valmis, mutta sillä ei ole vielä aloituspäivää. Avaa ohjelma, valitse tasosi ja aloituspäivä, niin jokainen treeni saa päivämääränsä. Päivä 1 on neljä testiä ja Treeni 1: noin {min} minuuttia.', gift: 'Ostitko sen lahjaksi? Silloin sinun ei tarvitse tehdä mitään: pelaaja valitsee päivän syötettyään lahjakoodin {code}.', btn: 'Valitse aloituspäivä', why: 'Saat tämän sähköpostin, koska ostit BREAKAWAYn eikä aloituspäivää ole vielä valittu. Tämä on ainoa muistutus.' },
     stop: 'Lopeta nämä sähköpostit',
     stopTitle: 'BREAKAWAY: viikkoviestit', stopH: 'Lopetetaanko viikkoviestit?',
     stopP: 'Yksi lyhyt sähköposti jokaisen viikon ensimmäisenä päivänä ja yksi uusintatestin päivänä. Pääsysi ohjelmaan säilyy joka tapauksessa.',
@@ -182,6 +187,7 @@ export const C = {
     giftNote: 'Это письмо об игроке, который пользуется вашим подарочным кодом. Перешлите ему это письмо: кнопка откроет программу на телефоне, где был введён код.',
     btn: 'Открыть программу',
     why: 'Вы получили это письмо, потому что купили BREAKAWAY и первым днём выбрано {date}. Одно короткое письмо в первый день каждой недели и одно в день повторного теста.',
+    pick: { s: 'Выберите первый день', k: 'Остался один шаг', h: 'Выберите первый день.', p: 'Ваша программа готова, но у неё пока нет первого дня. Откройте её, выберите уровень и день старта — и у каждой тренировки появится дата. День 1 — это четыре теста и занятие 1: около {min} минут.', gift: 'Купили в подарок? Тогда ничего делать не нужно: игрок сам выберет день, когда введёт подарочный код {code}.', btn: 'Выбрать первый день', why: 'Вы получили это письмо, потому что купили BREAKAWAY, а первый день ещё не выбран. Это единственное напоминание.' },
     stop: 'Больше не присылать эти письма',
     stopTitle: 'BREAKAWAY: еженедельные письма', stopH: 'Отключить еженедельные письма?',
     stopP: 'Одно короткое письмо в первый день каждой недели и одно в день повторного теста. Доступ к программе остаётся у вас в любом случае.',
@@ -272,6 +278,23 @@ export function weekRows(lang, start, week, level, today) {
 
 // ---------- the email ----------
 const F = 'font-family:Arial,Helvetica,sans-serif;';
+// the top and the end every one of these emails shares
+function mailTop(l, kicker, h, p) {
+  return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"></head>
+<body style="margin:0;padding:0;background:#f4f4f5;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:32px 14px;"><tr><td align="center">
+<table role="presentation" width="480" cellpadding="0" cellspacing="0" style="max-width:480px;width:100%;background:#0E0E13;border:1px solid #25252E;border-radius:16px;">
+<tr><td style="padding:28px 32px 0;${F}font-weight:900;letter-spacing:2px;font-size:30px;color:#ECEDEF;">BREAK<span style="color:#E2574C;">AWAY</span></td></tr>
+<tr><td style="padding:18px 32px 0;${F}font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B777;">${esc(kicker)}</td></tr>
+<tr><td style="padding:8px 32px 0;"><h1 style="margin:0 0 12px;${F}font-size:22px;line-height:1.3;color:#ECEDEF;">${esc(h)}</h1>
+<p style="margin:0 0 18px;${F}font-size:15px;line-height:1.6;color:#C8CCD3;">${esc(p)}</p></td></tr>`;
+}
+function mailEnd(l, btn, link, why, stopLink) {
+  return `<tr><td align="center" style="padding:4px 32px 0;"><a href="${esc(link)}" style="display:inline-block;background:#E8B777;color:#1A0F00;text-decoration:none;font-weight:700;font-size:16px;${F}padding:15px 38px;border-radius:100px;">${esc(btn)} &rarr;</a></td></tr>
+<tr><td style="padding:22px 32px 0;${F}font-size:13px;line-height:1.6;color:#9398A2;">${esc(T[l].mailQuestions)}</td></tr>
+<tr><td style="padding:10px 32px 30px;${F}font-size:12px;line-height:1.6;color:#5A5F6B;">${esc(why)}<br><a href="${esc(stopLink)}" style="color:#9398A2;text-decoration:underline;">${esc(C[l].stop)}</a><br>&copy; Elite Hockey Drills</td></tr>
+</table></td></tr></table></body></html>`;
+}
 // item = what due() returned; who = 'buyer' (their own progress) or 'gift' (the gift code's).
 export function coachMail({ lang, item, state, who = 'buyer', link, stopLink }) {
   const l = pickLang(lang);
@@ -304,23 +327,13 @@ export function coachMail({ lang, item, state, who = 'buyer', link, stopLink }) 
   const rowHtml = rows.map((r) => `<tr>
 <td width="92" valign="top" style="padding:9px 0;border-top:1px solid #1B1B22;${F}font-size:13px;line-height:1.4;color:${r.today ? '#E8B777' : '#9398A2'};${r.today ? 'font-weight:700;' : ''}white-space:nowrap;">${esc(r.today ? x.today : shortDate(l, r.date))}</td>
 <td valign="top" style="padding:9px 0 9px 10px;border-top:1px solid #1B1B22;${F}font-size:14px;line-height:1.4;color:#ECEDEF;">${esc(r.label)}${r.min ? `<br><span style="font-size:12px;color:#9398A2;">${esc(r.min)}</span>` : ''}${r.hol ? `<br><span style="font-size:12px;color:#E8B777;">${esc(x.hol)}</span>` : ''}</td></tr>`).join('');
-  const html = `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"></head>
-<body style="margin:0;padding:0;background:#f4f4f5;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:32px 14px;"><tr><td align="center">
-<table role="presentation" width="480" cellpadding="0" cellspacing="0" style="max-width:480px;width:100%;background:#0E0E13;border:1px solid #25252E;border-radius:16px;">
-<tr><td style="padding:28px 32px 0;${F}font-weight:900;letter-spacing:2px;font-size:30px;color:#ECEDEF;">BREAK<span style="color:#E2574C;">AWAY</span></td></tr>
-<tr><td style="padding:18px 32px 0;${F}font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B777;">${esc(kicker)}</td></tr>
-<tr><td style="padding:8px 32px 0;"><h1 style="margin:0 0 12px;${F}font-size:22px;line-height:1.3;color:#ECEDEF;">${esc(m.h)}</h1>
-<p style="margin:0 0 18px;${F}font-size:15px;line-height:1.6;color:#C8CCD3;">${esc(p)}</p></td></tr>
+  const html = `${mailTop(l, kicker, m.h, p)}
 ${who === 'gift' ? `<tr><td style="padding:0 32px 18px;"><div style="background:#15151c;border:1px solid #25252E;border-radius:10px;padding:12px 14px;${F}font-size:13px;line-height:1.55;color:#C8CCD3;">${esc(x.giftNote)}</div></td></tr>` : ''}
 ${rows.length ? `<tr><td style="padding:0 32px 6px;${F}font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9398A2;">${esc(x.thisWeek)}</td></tr>
 <tr><td style="padding:0 32px 16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rowHtml}</table></td></tr>` : ''}
 ${nums.length ? `<tr><td style="padding:0 32px 16px;${F}font-size:14px;line-height:1.6;color:#ECEDEF;"><span style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9398A2;">${esc(x.day1nums)}</span><br>${nums.map(esc).join('<br>')}</td></tr>` : ''}
 ${prog ? `<tr><td style="padding:0 32px 18px;${F}font-size:14px;line-height:1.55;color:#C8CCD3;">${esc(prog)}</td></tr>` : ''}
-<tr><td align="center" style="padding:4px 32px 0;"><a href="${esc(link)}" style="display:inline-block;background:#E8B777;color:#1A0F00;text-decoration:none;font-weight:700;font-size:16px;${F}padding:15px 38px;border-radius:100px;">${esc(btn)} &rarr;</a></td></tr>
-<tr><td style="padding:22px 32px 0;${F}font-size:13px;line-height:1.6;color:#9398A2;">${esc(t.mailQuestions)}</td></tr>
-<tr><td style="padding:10px 32px 30px;${F}font-size:12px;line-height:1.6;color:#5A5F6B;">${esc(why)}<br><a href="${esc(stopLink)}" style="color:#9398A2;text-decoration:underline;">${esc(x.stop)}</a><br>&copy; Elite Hockey Drills</td></tr>
-</table></td></tr></table></body></html>`;
+${mailEnd(l, btn, link, why, stopLink)}`;
 
   const text = [
     kicker.toUpperCase(), '', m.h, '', p, '',
@@ -333,6 +346,32 @@ ${prog ? `<tr><td style="padding:0 32px 18px;${F}font-size:14px;line-height:1.55
   ].filter((v, i, a) => !(v === '' && (i === 0 || a[i - 1] === ''))).join('\n');
 
   return { subject, html, text };
+}
+
+// ---------- the one reminder: bought, but no first day picked ----------
+export const PICK_AFTER = 3 * 864e5; // three days after buying
+export const PICK_UNTIL = 10 * 864e5; // and never later than ten
+// Is this buyer due the reminder right now? rec = the buyer record; own / gift = saved progress (or null).
+export function pickDue(rec, own, gift, lang, now) {
+  if (!rec || !rec.t) return false;
+  const used = (st) => st && (DAY_RE.test(st.start || '') || Object.values(st.done || {}).some(Boolean) || Object.values(st.tests || {}).some((v) => v && (v.a || v.b)));
+  if (used(own) || used(gift)) return false; // a first day is set, or they train without one
+  const age = now - rec.t;
+  if (age < PICK_AFTER || age >= PICK_UNTIL) return false;
+  const { hour } = localNow(now, tzOf(own || gift, lang));
+  return hour >= SEND_FROM && hour < SEND_UNTIL;
+}
+export function pickMail({ lang, level, code, link, stopLink }) {
+  const l = pickLang(lang);
+  const m = C[l].pick;
+  const p = fill(m.p, { min: day1Minutes(l, level) });
+  const gift = code ? fill(m.gift, { code }) : '';
+  const html = `${mailTop(l, m.k, m.h, p)}
+${gift ? `<tr><td style="padding:0 32px 18px;"><div style="background:#15151c;border:1px solid #25252E;border-radius:10px;padding:12px 14px;${F}font-size:13px;line-height:1.55;color:#C8CCD3;">${esc(gift)}</div></td></tr>` : ''}
+${mailEnd(l, m.btn, link, m.why, stopLink)}`;
+  const text = [m.k.toUpperCase(), '', m.h, '', p, '', gift, '', `${m.btn}: ${link}`, '', T[l].mailQuestions, '', m.why, `${C[l].stop}: ${stopLink}`, '', '— Elite Hockey Drills']
+    .filter((v, i, a) => !(v === '' && (i === 0 || a[i - 1] === ''))).join('\n');
+  return { subject: `BREAKAWAY: ${m.s}`, html, text };
 }
 
 // Sends one weekly email through Resend. The same key twice within a day is sent once.
