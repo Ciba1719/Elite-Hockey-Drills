@@ -154,6 +154,12 @@ h1 span{display:block;color:var(--red)}
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13.5px;color:#C8CCD3}
 .trust li:before{content:"✓";color:var(--gold);font-weight:800;margin-right:6px}
 .pnote{margin-top:10px;font-size:13.5px;color:var(--mut)}
+.what{margin-top:16px;max-width:54ch;padding-left:12px;border-left:2px solid var(--gold);font-size:14.5px;line-height:1.45;color:#fff}
+.after{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.after b{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.after ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:af}
+.after li{position:relative;margin-top:9px;padding-left:30px;font-size:14.5px;line-height:1.45;color:#D0D3DA;counter-increment:af}
+.after li:before{content:counter(af);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(232,183,119,.6);color:var(--gold);font-size:11.5px;font-weight:800;line-height:20px;text-align:center}
 .giftline{margin-top:12px;font-size:14px;color:var(--gold)}
 .giftline a{color:var(--gold)}
 .payfail{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(226,87,76,.1);border:1px solid rgba(226,87,76,.35);color:#f0a8a1;font-size:14px}
@@ -431,6 +437,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
       <p class="lead">${esc(t.lead)}</p>
       <div class="payfail" id="payfail" hidden>${esc(t.payErr)}</div>
       ${buy('hero')}
+      <p class="what">${esc(t.what)}</p>
       ${trust}
       ${cd()}
       <p class="pnote" data-xmas>${esc(fill(t.priceUnder, { regular: p.rl }))}</p>
@@ -550,6 +557,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
       ${buy('price')}
       ${trust}
       <p class="pnote">🔒 ${esc(t.secure)}</p>
+      <div class="after"><b>${esc(x.afterH)}</b><ol>${x.after.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div>
     </div>
   </div>
 </div></section>

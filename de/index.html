@@ -634,7 +634,8 @@ section{position:relative}
 .bk-word span{color:#E2574C}
 .bk-h{margin-top:16px;font-size:clamp(28px,4vw,46px);color:#fff}
 .bk-h b{display:block;color:#E2574C;font-weight:400}
-.bk-price{margin-top:16px;color:#CFD2D8;font-size:16px;max-width:52ch}
+.bk-what{margin-top:14px;color:#fff;font-size:16px;line-height:1.5;max-width:52ch}
+.bk-price{margin-top:12px;color:#9DA2AC;font-size:14.5px;max-width:52ch}
 .bk-ctas{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:24px}
 .bk-buy{display:inline-flex;align-items:center;gap:10px;padding:17px 26px;border-radius:999px;background:#E2574C;color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 12px 34px rgba(226,87,76,.38);transition:filter .2s,transform .2s}
 .bk-buy:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -646,14 +647,16 @@ section{position:relative}
 .bk-card{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:18px;padding:22px 24px;border-radius:20px;background:radial-gradient(80% 140% at 0% 0%,rgba(226,87,76,.22),transparent 60%),#0E0E13;border:1px solid rgba(226,87,76,.5);color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
 .bk-card:hover{border-color:#E2574C;transform:translateY(-1px)}
 .bk-card .bk-word{font-size:clamp(44px,7vw,64px)}
+.bk-card .bk-line{margin-top:10px;font-size:14px;line-height:1.45;color:#CFD2D8;max-width:46ch}
 .bk-card .pr{text-align:right}.bk-card .pr b{display:block;font-size:28px;font-weight:800;color:#fff}.bk-card .pr small{display:block;font-size:12px;color:#9DA2AC;max-width:22ch}
 @media(max-width:560px){.bk-card{grid-template-columns:1fr}.bk-card .pr{text-align:left}}
 </style>
 <div class="wrap"><div class="bk-grid">
 <div>
-<div class="bk-kick">🎄 Das 6-Wochen-Programm für die Weihnachtspause · ab 12 Jahren</div>
+<div class="bk-kick">🎄 6 Wochen Off-Ice-Training für die Weihnachtspause · ab 12 Jahren</div>
 <div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div>
 <h2 class="display bk-h">Die anderen machen Pause.<b>Du startest den Alleingang.</b></h2>
+<p class="bk-what">Sechs Wochen Off-Ice-Training für zu Hause: 19 Einheiten mit einem Video zu jeder Übung, Test an Tag 1 und Retest an Tag 42. Es öffnet sich im Browser. Nichts zu installieren.</p>
 <p class="bk-price" data-bk-xmas>Weihnachtspreis bis 31. Dezember. Ab 1. Januar: 69 €.</p>
 <div class="bk-ctas"><a class="bk-buy" href="/api/breakaway-checkout?lang=de&amp;src=home_band" data-place="home_band_buy"><span data-bk-cta>BREAKAWAY starten — 49 €</span> <span aria-hidden="true">&rarr;</span></a><a class="bk-more" href="/de/breakaway?src=home_band" data-place="home_band_more">Ein Blick hinein &rarr;</a></div>
 <p class="bk-gift">Als Weihnachtsgeschenk? Dazu gibt es eine Geschenkkarte mit Code zum Ausdrucken.</p>
@@ -967,7 +970,7 @@ section{position:relative}
       <p class="muted" style="font-size:15px;margin-top:10px;max-width:60ch">Feste 8-wöchige Off-Ice-Blöcke, die du einmal kaufst und für immer behältst. Derselbe Trainer, dieselbe Wissenschaft, ein Programm pro Altersgruppe. Video zu jeder Übung, 30&nbsp;Tage Geld-zurück-Garantie. Die Programme gibt es vorerst auf Englisch.</p>
     </div>
     <!-- BK-CARD start -->
-    <a class="bk-card" href="/de/breakaway?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 Das 6-Wochen-Programm für die Weihnachtspause · ab 12 Jahren</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div></div><div class="pr"><b data-bk-p>49 €</b><small data-bk-xmas>Weihnachtspreis bis 31. Dezember. Ab 1. Januar: 69 €.</small></div></a>
+    <a class="bk-card" href="/de/breakaway?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 6 Wochen Off-Ice-Training für die Weihnachtspause · ab 12 Jahren</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div><div class="bk-line">Sechs Wochen. Schnellere erste drei Schritte, stärkere Kanten, ein Motor fürs dritte Drittel. Test an Tag 1, Retest an Tag 42.</div></div><div class="pr"><b data-bk-p>49 €</b><small data-bk-xmas>Weihnachtspreis bis 31. Dezember. Ab 1. Januar: 69 €.</small></div></a>
     <!-- BK-CARD end -->
     <div class="prog-grid">
       <a class="prog reveal" href="/de/program-9-11.html"><div class="age">9–11<small>Alter</small></div><div class="nm">Fundament<small>Athletische Bewegung · 3×/Woche</small></div><div class="pr"><b>79&nbsp;USD</b><small>einmalig</small></div></a>
@@ -1008,13 +1011,19 @@ section{position:relative}
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">App-Abo oder Programm für 79&nbsp;USD – was passt zu mir?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="faq-a"><div class="faq-a-in">Die App ist das Komplettpaket: persönlich auf dich abgestimmt, kennt deine Spiele, passt sich an, wenn du einen Tag verpasst, trackt deinen Fortschritt und läuft das ganze Jahr. Die Programme für 79&nbsp;USD sind feste 8-Wochen-Blöcke, die du einmal kaufst – gut, wenn du einen fokussierten Block ohne Abo willst (die Programme gibt es vorerst auf Englisch). Wenn du unsicher bist, starte zuerst die Gratiswoche.</div></div>
       </div>
+      <!-- BK-FAQ start -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Gehört BREAKAWAY zur App?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-in">Nein. BREAKAWAY ist ein eigenes 6-Wochen-Programm mit Off-Ice-Training für die Weihnachtspause, ab 12&nbsp;Jahren, auf Deutsch. Du kaufst es einmal und es öffnet sich im Browser, du brauchst also weder die App noch ein Abo. Die App ist dein persönliches Programm fürs ganze Jahr. <a href="/de/breakaway?src=home_faq" data-place="home_faq_breakaway">BREAKAWAY ansehen &rarr;</a></div></div>
+      </div>
+      <!-- BK-FAQ end -->
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Und während der Saison? Ich habe keine Zeit für 4&nbsp;Einheiten pro Woche.<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="faq-a"><div class="faq-a-in">Sag der App, wo du in der Saison stehst, und sie steigt genau dort ein. Während der Saison heißt das zwei oder drei leichtere Einheiten pro Woche, abgestimmt auf die Spieltage, plus kurze Blöcke vor und nach dem Spiel – kein achtwöchiger Aufbau, für den du keine Zeit hast.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Rückerstattung?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-in">Mit der Gratiswoche testest du alles, bevor du einen Cent zahlst, und Abos verwaltest und kündigst du über dein App-Store- oder Google-Play-Konto. Für die einmaligen Programme für 79&nbsp;USD gilt eine 30-tägige Geld-zurück-Garantie – schreib uns eine E-Mail, und wir regeln das.</div></div>
+        <div class="faq-a"><div class="faq-a-in">Mit der Gratiswoche testest du alles, bevor du einen Cent zahlst, und Abos verwaltest und kündigst du über dein App-Store- oder Google-Play-Konto. Für die einmaligen Programme für 79&nbsp;USD und für BREAKAWAY gilt eine 30-tägige Geld-zurück-Garantie – schreib uns eine E-Mail, und wir regeln das.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Gibt es 1:1-Coaching?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>

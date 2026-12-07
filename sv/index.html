@@ -633,7 +633,8 @@ section{position:relative}
 .bk-word span{color:#E2574C}
 .bk-h{margin-top:16px;font-size:clamp(28px,4vw,46px);color:#fff}
 .bk-h b{display:block;color:#E2574C;font-weight:400}
-.bk-price{margin-top:16px;color:#CFD2D8;font-size:16px;max-width:52ch}
+.bk-what{margin-top:14px;color:#fff;font-size:16px;line-height:1.5;max-width:52ch}
+.bk-price{margin-top:12px;color:#9DA2AC;font-size:14.5px;max-width:52ch}
 .bk-ctas{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:24px}
 .bk-buy{display:inline-flex;align-items:center;gap:10px;padding:17px 26px;border-radius:999px;background:#E2574C;color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 12px 34px rgba(226,87,76,.38);transition:filter .2s,transform .2s}
 .bk-buy:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -645,14 +646,16 @@ section{position:relative}
 .bk-card{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:18px;padding:22px 24px;border-radius:20px;background:radial-gradient(80% 140% at 0% 0%,rgba(226,87,76,.22),transparent 60%),#0E0E13;border:1px solid rgba(226,87,76,.5);color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
 .bk-card:hover{border-color:#E2574C;transform:translateY(-1px)}
 .bk-card .bk-word{font-size:clamp(44px,7vw,64px)}
+.bk-card .bk-line{margin-top:10px;font-size:14px;line-height:1.45;color:#CFD2D8;max-width:46ch}
 .bk-card .pr{text-align:right}.bk-card .pr b{display:block;font-size:28px;font-weight:800;color:#fff}.bk-card .pr small{display:block;font-size:12px;color:#9DA2AC;max-width:22ch}
 @media(max-width:560px){.bk-card{grid-template-columns:1fr}.bk-card .pr{text-align:left}}
 </style>
 <div class="wrap"><div class="bk-grid">
 <div>
-<div class="bk-kick">🎄 6-veckorsprogrammet för jullovet · 12+ år</div>
+<div class="bk-kick">🎄 6 veckors barmarksträning för jullovet · 12+ år</div>
 <div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div>
 <h2 class="display bk-h">De har lov.<b>Du har friläge.</b></h2>
+<p class="bk-what">Sex veckors barmarksträning hemma: 19 pass med en video till varje övning, test Dag 1 och omtest Dag 42. Det öppnas i webbläsaren. Inget att installera.</p>
 <p class="bk-price" data-bk-xmas>Julpris till och med 31 december. Från 1 januari: 749 kr.</p>
 <div class="bk-ctas"><a class="bk-buy" href="/api/breakaway-checkout?lang=sv&amp;src=home_band" data-place="home_band_buy"><span data-bk-cta>Starta BREAKAWAY — 549 kr</span> <span aria-hidden="true">&rarr;</span></a><a class="bk-more" href="/sv/breakaway?src=home_band" data-place="home_band_more">Titta in &rarr;</a></div>
 <p class="bk-gift">Ska du ge bort det i julklapp? Du får ett presentkort med en kod att skriva ut.</p>
@@ -966,7 +969,7 @@ section{position:relative}
       <p class="muted" style="font-size:15px;margin-top:10px;max-width:60ch">Fasta 8-veckorsblock med barmarksträning som du köper en gång och behåller för alltid. Samma tränare, samma vetenskap, ett program per åldersgrupp. Video till varje övning, 30&nbsp;dagars pengarna-tillbaka-garanti. Programmen finns än så länge på engelska.</p>
     </div>
     <!-- BK-CARD start -->
-    <a class="bk-card" href="/sv/breakaway?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 6-veckorsprogrammet för jullovet · 12+ år</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div></div><div class="pr"><b data-bk-p>549 kr</b><small data-bk-xmas>Julpris till och med 31 december. Från 1 januari: 749 kr.</small></div></a>
+    <a class="bk-card" href="/sv/breakaway?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 6 veckors barmarksträning för jullovet · 12+ år</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div><div class="bk-line">Sex veckor. Snabbare tre första skär, mer kraft i sidled, en motor för tredje perioden. Test Dag 1, omtest Dag 42.</div></div><div class="pr"><b data-bk-p>549 kr</b><small data-bk-xmas>Julpris till och med 31 december. Från 1 januari: 749 kr.</small></div></a>
     <!-- BK-CARD end -->
     <div class="prog-grid">
       <a class="prog reveal" href="/sv/program-9-11.html"><div class="age">9–11<small>Ålder</small></div><div class="nm">Grunden<small>Atletisk rörelse · 3×/vecka</small></div><div class="pr"><b>79&nbsp;USD</b><small>engångsköp</small></div></a>
@@ -1007,13 +1010,19 @@ section{position:relative}
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Appabonnemang eller program för 79&nbsp;USD – vilket ska jag välja?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="faq-a"><div class="faq-a-in">Appen är helheten: personligt anpassad, har koll på dina matcher, anpassar sig när du missar en dag, följer din utveckling och fortsätter hela året. Programmen för 79&nbsp;USD är fasta 8-veckorsblock som du köper en gång – bra om du vill ha ett fokuserat block utan abonnemang (de finns än så länge på engelska). Är du osäker, börja med gratisveckan.</div></div>
       </div>
+      <!-- BK-FAQ start -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Ingår BREAKAWAY i appen?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-in">Nej. BREAKAWAY är ett eget 6-veckorsprogram med barmarksträning för jullovet, från 12&nbsp;år, på svenska. Du köper det en gång och det öppnas i webbläsaren, så du behöver varken appen eller ett abonnemang. Appen är ditt personliga program för hela året. <a href="/sv/breakaway?src=home_faq" data-place="home_faq_breakaway">Se BREAKAWAY &rarr;</a></div></div>
+      </div>
+      <!-- BK-FAQ end -->
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Och under säsong – jag har inte tid med 4&nbsp;pass i veckan.<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="faq-a"><div class="faq-a-in">Berätta för appen var du är i säsongen så börjar den där. Under säsong betyder det två eller tre lättare pass i veckan som tar hänsyn till matcherna, plus korta moment före och efter match – inte en åtta veckor lång upptrappning som du inte har tid med.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Återbetalning?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-in">Med gratisveckan testar du allt innan du betalar en krona, och abonnemang hanteras och avslutas via ditt konto i App Store eller Google Play. Engångsprogrammen för 79&nbsp;USD har 30&nbsp;dagars pengarna-tillbaka-garanti – mejla så löser vi det.</div></div>
+        <div class="faq-a"><div class="faq-a-in">Med gratisveckan testar du allt innan du betalar en krona, och abonnemang hanteras och avslutas via ditt konto i App Store eller Google Play. Engångsprogrammen för 79&nbsp;USD och BREAKAWAY har 30&nbsp;dagars pengarna-tillbaka-garanti – mejla så löser vi det.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Erbjuder ni personlig träning 1-till-1?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>

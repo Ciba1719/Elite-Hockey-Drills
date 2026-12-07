@@ -77,6 +77,12 @@ h1 span{display:block;color:var(--red)}
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13.5px;color:#C8CCD3}
 .trust li:before{content:"✓";color:var(--gold);font-weight:800;margin-right:6px}
 .pnote{margin-top:10px;font-size:13.5px;color:var(--mut)}
+.what{margin-top:16px;max-width:54ch;padding-left:12px;border-left:2px solid var(--gold);font-size:14.5px;line-height:1.45;color:#fff}
+.after{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.after b{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.after ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:af}
+.after li{position:relative;margin-top:9px;padding-left:30px;font-size:14.5px;line-height:1.45;color:#D0D3DA;counter-increment:af}
+.after li:before{content:counter(af);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(232,183,119,.6);color:var(--gold);font-size:11.5px;font-weight:800;line-height:20px;text-align:center}
 .giftline{margin-top:12px;font-size:14px;color:var(--gold)}
 .giftline a{color:var(--gold)}
 .payfail{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(226,87,76,.1);border:1px solid rgba(226,87,76,.35);color:#f0a8a1;font-size:14px}
@@ -348,12 +354,13 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap hgrid">
     <div>
-      <div class="kicker">🎄 6týdenní program na vánoční pauzu · od 12 let</div>
+      <div class="kicker">🎄 6týdenní suchá příprava na vánoční pauzu · od 12 let</div>
       <div class="logo" aria-hidden="true"><b>BREAK</b><b class="a">AWAY</b></div>
       <h1>Ostatní si dají pauzu. <span>Vy jim ujedete.</span></h1>
       <p class="lead">Vánoční pauza znamená dva týdny bez ledu. Většina hráčů se vrací pomalejší. BREAKAWAY ty dva týdny využije naplno: rychlejší první tři odrazy, silnější hrany a kondice na třetí třetinu. Pak čtyři týdny, kdy se to přetaví v zápasovou rychlost.</p>
       <div class="payfail" id="payfail" hidden>Platební stránka se neotevřela. Nic jsme vám nestrhli. Zkuste to prosím znovu, nebo napište na elitehockeydrills@gmail.com.</div>
       <a class="btn" data-buy="hero" href="/api/breakaway-checkout?lang=cs&amp;src=site"><span data-cta>Začít BREAKAWAY — 1 190 Kč</span><svg class="ar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="what">Trénink mimo led, doma. Program se otevře v prohlížeči na každém telefonu i počítači. Nic neinstalujete.</p>
       <ul class="trust"><li>30denní záruka vrácení peněz</li><li>Jedna platba</li><li>Program vám zůstane</li></ul>
       <div class="cd " data-xmas><div class="cd-t">Vánoční cena končí za</div><div class="cd-g" data-cd><div><b data-u="0">--</b><span>dní</span></div><div><b data-u="1">--</b><span>hod</span></div><div><b data-u="2">--</b><span>min</span></div><div><b data-u="3">--</b><span>s</span></div></div></div>
       <p class="pnote" data-xmas>Vánoční cena do 31. prosince. Od 1. ledna: 1 690 Kč.</p>
@@ -481,6 +488,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
       <a class="btn" data-buy="price" href="/api/breakaway-checkout?lang=cs&amp;src=site"><span data-cta>Začít BREAKAWAY — 1 190 Kč</span><svg class="ar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="trust"><li>30denní záruka vrácení peněz</li><li>Jedna platba</li><li>Program vám zůstane</li></ul>
       <p class="pnote">🔒 Bezpečná platba přes Stripe · Apple Pay a karty</p>
+      <div class="after"><b>Po zaplacení</b><ol><li>Program se hned otevře v prohlížeči. Nic neinstalujete.</li><li>Odkaz dostanete i e-mailem. Funguje na každém telefonu i počítači, napořád.</li><li>Vyberete úroveň a první den. Trénink 1 začíná testem Dne 1.</li></ol></div>
     </div>
   </div>
 </div></section>
@@ -508,7 +516,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
 <section><div class="wrap">
   <div class="k rv"><i>08</i>Otázky</div>
   <h2 class="rv">Otázky</h2>
-  <div class="faq"><details><summary>Pro koho to je?</summary><p>Pro hokejisty od 12 let, od mládežnických týmů po ligy dospělých. Úroveň si vyberete uvnitř: 12–14, 15–18 nebo 19+. Mladší než 12 let? Na to je tenhle program moc těžký. Aplikace má program pro 9–11 let.</p></details><details><summary>Co potřebuji?</summary><p>Místo na podlaze, zeď, odporovou gumu a pár jednoruček (stačí batoh s knihami). Hodí se 10 m místa na sprinty, a když ho nemáte, každý sprint má náhradu. Na jeden test potřebujete hrazdu: stačí hrazda na hřišti nebo v posilovně.</p></details><details><summary>Můžu začít až po Vánocích?</summary><p>Ano, kterýkoli den. Týdny 1–2 fungují nejlíp, když máte méně ledu: svátky, týden bez zápasů nebo mimo sezónu.</p></details><details><summary>Hraju zápasy každý týden. Funguje to i tak?</summary><p>Ano. Týdny 3–6 jsou postavené pro sezónu, s jasnými pravidly pro dny zápasů. Den před zápasem nikdy trénink Střídání.</p></details><details><summary>Jak dlouho ho budu mít?</summary><p>Navždy. E-mailem dostanete odkaz, který funguje na každém zařízení.</p></details><details><summary>Je to stejné jako aplikace?</summary><p>Ne. Aplikace je osobní program na celý rok, který se každý týden mění. BREAKAWAY je jeden 6týdenní blok: začátek, konec a test na startu i v cíli.</p></details><details><summary>Co když mi nesedne?</summary><p>Napište nám do 30 dnů a vrátíme vám peníze.</p></details></div>
+  <div class="faq"><details><summary>Pro koho to je?</summary><p>Pro hokejisty od 12 let, od mládežnických týmů po ligy dospělých. Úroveň si vyberete uvnitř: 12–14, 15–18 nebo 19+. Mladší než 12 let? Na to je tenhle program moc těžký. Aplikace má program pro 9–11 let.</p></details><details><summary>Co potřebuji?</summary><p>Místo na podlaze, zeď, odporovou gumu a pár jednoruček (stačí batoh s knihami). Hodí se 10 m místa na sprinty, a když ho nemáte, každý sprint má náhradu. Na jeden test potřebujete hrazdu: stačí hrazda na hřišti nebo v posilovně.</p></details><details><summary>Jak program dostanu?</summary><p>Hned po zaplacení se program otevře v prohlížeči na telefonu, tabletu nebo počítači. Nic neinstalujete a aplikaci nepotřebujete. Odkaz vám přijde i e-mailem, takže program otevřete na jakémkoli zařízení.</p></details><details><summary>Můžu začít až po Vánocích?</summary><p>Ano, kterýkoli den. Týdny 1–2 fungují nejlíp, když máte méně ledu: svátky, týden bez zápasů nebo mimo sezónu.</p></details><details><summary>Hraju zápasy každý týden. Funguje to i tak?</summary><p>Ano. Týdny 3–6 jsou postavené pro sezónu, s jasnými pravidly pro dny zápasů. Den před zápasem nikdy trénink Střídání.</p></details><details><summary>Jak dlouho ho budu mít?</summary><p>Navždy. E-mailem dostanete odkaz, který funguje na každém zařízení.</p></details><details><summary>Je to stejné jako aplikace?</summary><p>Ne, a aplikaci k tomu nepotřebujete. Aplikace je osobní program na celý rok, který se každý týden mění, a platí se jako předplatné. BREAKAWAY je jeden 6týdenní blok: začátek, konec a test na startu i v cíli. Platíte jednou a otevřete ho v prohlížeči.</p></details><details><summary>Co když mi nesedne?</summary><p>Napište nám do 30 dnů a vrátíme vám peníze.</p></details></div>
   <p class="pnote" style="margin-top:16px"><a href="/cs/app.html?src=breakaway">Elite Hockey Drills app →</a></p>
 </div></section>
 

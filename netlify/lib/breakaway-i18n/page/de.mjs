@@ -7,6 +7,8 @@ export default {
   save: 'Du sparst {save}',
   perSession: 'Das sind etwa {per} pro Einheit.',
   trust: ['30 Tage Geld-zurück-Garantie', 'Eine Zahlung', 'Gehört dir für immer'],
+  afterH: 'Nach dem Bezahlen',
+  after: ['Das Programm öffnet sich sofort im Browser. Nichts zu installieren.', 'Den Link bekommst du auch per E-Mail. Er funktioniert auf jedem Handy und Computer, für immer.', 'Wähl dein Level und deinen ersten Tag. Einheit 1 beginnt mit dem Test von Tag 1.'],
   stats: ['Tage', 'Einheiten', 'Übungen als Video', 'Tests'],
   marquee: ['Schnellere erste drei Schritte', 'Stärkere Kanten', 'Ein Motor fürs dritte Drittel'],
 

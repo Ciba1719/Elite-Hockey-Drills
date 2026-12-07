@@ -26,6 +26,25 @@ test('every language has every English key', () => {
   for (const l of LANGS) for (const k of keys) assert.ok(T[l][k] !== undefined && T[l][k] !== '', `${l}.${k}`);
 });
 
+test('the buyer is told what it is: off-ice, in the browser, what happens after paying', async () => {
+  const fs = await import('node:fs');
+  for (const l of LANGS) {
+    const t = T[l];
+    const x = (await import(`../netlify/lib/breakaway-i18n/page/${l}.mjs`)).default;
+    for (const k of ['what', 'bandWhat', 'payDesc', 'thWeekly']) assert.ok(t[k].length > 30, `${l}.${k}`);
+    assert.equal(t.faq.length, 8, `${l}: eight questions`);
+    assert.equal(x.after.length, 3, `${l}: three steps after paying`);
+    const page = fs.readFileSync(l === 'en' ? 'breakaway.html' : `${l}/breakaway.html`, 'utf8');
+    const home = fs.readFileSync(l === 'en' ? 'index.html' : `${l}/index.html`, 'utf8');
+    const plain = (h) => h.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+    assert.ok(plain(page).includes(t.what), `${l}: the line under the buy button is on the page (rebuild the page)`);
+    assert.ok(plain(page).includes(x.afterH) && plain(page).includes(x.after[0]), `${l}: "after you pay" is on the page`);
+    assert.ok(plain(page).includes(t.faq[2].q) && plain(page).includes(t.faq[6].a), `${l}: the two questions are on the page`);
+    assert.ok(plain(home).includes(t.bandWhat), `${l}: the homepage says what BREAKAWAY is (run --band)`);
+    assert.ok(home.includes('data-place="home_faq_breakaway"'), `${l}: the homepage question is there`);
+  }
+});
+
 test('Christmas price until 31 Dec (Toronto), then the regular price', () => {
   assert.equal(priceNow('en', Date.parse('2026-12-31T23:00:00-05:00')).amount, 4900);
   assert.equal(priceNow('en', XMAS_END).amount, 6900);
@@ -58,6 +77,7 @@ test('payment page: right currency, price, language and metadata', async () => {
   assert.equal(sent['line_items[0][price_data][currency]'], 'sek');
   assert.equal(sent['line_items[0][price_data][unit_amount]'], '54900');
   assert.equal(sent.locale, 'sv');
+  assert.equal(sent['line_items[0][price_data][product_data][description]'], T.sv.payDesc, 'the payment page says what it is');
   assert.equal(sent['metadata[kind]'], 'breakaway');
   assert.equal(sent['metadata[src]'], 'ig_bio');
   assert.match(sent.success_url, /\/breakaway\/thanks\?session_id=\{CHECKOUT_SESSION_ID\}$/);
@@ -86,6 +106,7 @@ test('thanks page: records buyer once, shows code, sets cookie, GA purchase', as
   assert.ok(body.includes(rec.code));
   assert.ok(body.includes("gtag('event','purchase'"));
   assert.ok(body.includes('lang=cs'));
+  assert.ok(body.includes(T.cs.thWeekly), 'says the weekly emails are coming');
   await h(req('/breakaway/thanks?session_id=cs_test_1'));
   assert.equal(JSON.parse(buyers.map.get('buyer:buyer@example.com:breakaway')).code, rec.code, 'same code on reload');
   assert.equal([...codes.map.keys()].length, 1);

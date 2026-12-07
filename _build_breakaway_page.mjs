@@ -18,6 +18,16 @@ const esc = (s) => String(s).replace(/&(?!(nbsp|amp|lt|gt|quot|#\d+);)/g, '&amp;
 const fill = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => v[k] ?? `{${k}}`);
 const js = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
 
+// Homepage FAQ (see band()): q = question, a = answer, link = link text, refund = [old, new] part of the money-back answer.
+const HOME_FAQ = {
+  en: { q: 'Is BREAKAWAY part of the app?', a: 'No. BREAKAWAY is a separate 6-week off-ice program for the Christmas break, ages 12+. You buy it once and it opens in your browser, so you need no app and no subscription. The app is your personal program for the whole year.', link: 'See BREAKAWAY', refund: ['The one-time $79 programs have a 30-day', 'The one-time $79 programs and BREAKAWAY have a 30-day'] },
+  cs: { q: 'Je BREAKAWAY součástí aplikace?', a: 'Ne. BREAKAWAY je samostatný 6týdenní program suché přípravy na vánoční pauzu, od 12&nbsp;let, v&nbsp;češtině. Koupíš ho jednou a&nbsp;otevřeš v&nbsp;prohlížeči, takže nepotřebuješ aplikaci ani předplatné. Aplikace je tvůj osobní program na celý rok.', link: 'Zobrazit BREAKAWAY', refund: ['Na jednorázové programy za 79&nbsp;USD platí', 'Na jednorázové programy za 79&nbsp;USD a&nbsp;na BREAKAWAY platí'] },
+  sv: { q: 'Ingår BREAKAWAY i appen?', a: 'Nej. BREAKAWAY är ett eget 6-veckorsprogram med barmarksträning för jullovet, från 12&nbsp;år, på svenska. Du köper det en gång och det öppnas i webbläsaren, så du behöver varken appen eller ett abonnemang. Appen är ditt personliga program för hela året.', link: 'Se BREAKAWAY', refund: ['Engångsprogrammen för 79&nbsp;USD har', 'Engångsprogrammen för 79&nbsp;USD och BREAKAWAY har'] },
+  de: { q: 'Gehört BREAKAWAY zur App?', a: 'Nein. BREAKAWAY ist ein eigenes 6-Wochen-Programm mit Off-Ice-Training für die Weihnachtspause, ab 12&nbsp;Jahren, auf Deutsch. Du kaufst es einmal und es öffnet sich im Browser, du brauchst also weder die App noch ein Abo. Die App ist dein persönliches Programm fürs ganze Jahr.', link: 'BREAKAWAY ansehen', refund: ['Für die einmaligen Programme für 79&nbsp;USD gilt', 'Für die einmaligen Programme für 79&nbsp;USD und für BREAKAWAY gilt'] },
+  fi: { q: 'Kuuluuko BREAKAWAY sovellukseen?', a: 'Ei. BREAKAWAY on erillinen 6 viikon oheisharjoitteluohjelma joululomalle, ikä 12+, suomeksi. Ostat sen kerran ja se aukeaa selaimessa, joten et tarvitse sovellusta etkä tilausta. Sovellus on henkilökohtainen ohjelmasi koko vuodeksi.', link: 'Katso BREAKAWAY', refund: ['Kertamaksullisilla 79&nbsp;USD:n ohjelmilla on', 'Kertamaksullisilla 79&nbsp;USD:n ohjelmilla ja BREAKAWAY-ohjelmalla on'] },
+  ru: { q: 'BREAKAWAY — это часть приложения?', a: 'Нет. BREAKAWAY — отдельная 6-недельная программа тренировок вне льда на новогодние каникулы, от 12&nbsp;лет, на русском. Покупаешь один раз, и она открывается в браузере: ни приложение, ни подписка не нужны. Приложение — это твоя личная программа на весь год.', link: 'Смотреть BREAKAWAY', refund: ['На разовые программы за $79 действует', 'На разовые программы за $79 и на BREAKAWAY действует'] },
+};
+
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 if (process.argv.includes('--links')) links();
 if (process.argv.includes('--band')) { band(); process.exit(); }
@@ -53,7 +63,8 @@ function band() {
       '.bk-word span{color:#E2574C}',
       '.bk-h{margin-top:16px;font-size:clamp(28px,4vw,46px);color:#fff}',
       '.bk-h b{display:block;color:#E2574C;font-weight:400}',
-      '.bk-price{margin-top:16px;color:#CFD2D8;font-size:16px;max-width:52ch}',
+      '.bk-what{margin-top:14px;color:#fff;font-size:16px;line-height:1.5;max-width:52ch}',
+      '.bk-price{margin-top:12px;color:#9DA2AC;font-size:14.5px;max-width:52ch}',
       '.bk-ctas{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:24px}',
       '.bk-buy{display:inline-flex;align-items:center;gap:10px;padding:17px 26px;border-radius:999px;background:#E2574C;color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 12px 34px rgba(226,87,76,.38);transition:filter .2s,transform .2s}',
       '.bk-buy:hover{filter:brightness(1.08);transform:translateY(-1px)}',
@@ -65,6 +76,7 @@ function band() {
       '.bk-card{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:18px;padding:22px 24px;border-radius:20px;background:radial-gradient(80% 140% at 0% 0%,rgba(226,87,76,.22),transparent 60%),#0E0E13;border:1px solid rgba(226,87,76,.5);color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}',
       '.bk-card:hover{border-color:#E2574C;transform:translateY(-1px)}',
       '.bk-card .bk-word{font-size:clamp(44px,7vw,64px)}',
+      '.bk-card .bk-line{margin-top:10px;font-size:14px;line-height:1.45;color:#CFD2D8;max-width:46ch}',
       '.bk-card .pr{text-align:right}.bk-card .pr b{display:block;font-size:28px;font-weight:800;color:#fff}.bk-card .pr small{display:block;font-size:12px;color:#9DA2AC;max-width:22ch}',
       '@media(max-width:560px){.bk-card{grid-template-columns:1fr}.bk-card .pr{text-align:left}}',
       '</style>',
@@ -73,6 +85,7 @@ function band() {
       `<div class="bk-kick">🎄 ${esc(t.kicker)}</div>`,
       '<div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div>',
       `<h2 class="display bk-h">${esc(t.h1a)}<b>${esc(t.h1b)}</b></h2>`,
+      `<p class="bk-what">${esc(t.bandWhat)}</p>`,
       `<p class="bk-price" data-bk-xmas>${esc(fill(t.priceUnder, { regular: p.rl }))}</p>`,
       `<div class="bk-ctas"><a class="bk-buy" href="${buyHref}" data-place="home_band_buy"><span data-bk-cta>${esc(fill(t.cta, { price: p.xl }))}</span> <span aria-hidden="true">&rarr;</span></a><a class="bk-more" href="${sp}?src=home_band" data-place="home_band_more">${esc(t.insideH)} &rarr;</a></div>`,
       `<p class="bk-gift">${esc(t.giftLine)}</p>`,
@@ -85,7 +98,7 @@ function band() {
     ].join(nl);
     const cardHtml = [
       '<!-- BK-CARD start -->',
-      `<a class="bk-card" href="${sp}?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 ${esc(t.kicker)}</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div></div><div class="pr"><b data-bk-p>${esc(p.xl)}</b><small data-bk-xmas>${esc(fill(t.priceUnder, { regular: p.rl }))}</small></div></a>`,
+      `<a class="bk-card" href="${sp}?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 ${esc(t.kicker)}</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div><div class="bk-line">${esc(t.cardLine)}</div></div><div class="pr"><b data-bk-p>${esc(p.xl)}</b><small data-bk-xmas>${esc(fill(t.priceUnder, { regular: p.rl }))}</small></div></a>`,
       '<!-- BK-CARD end -->',
     ].join(nl);
     const bandRe = /<!-- BK-BAND start[\s\S]*?<!-- BK-BAND end -->\r?\n/;
@@ -102,8 +115,32 @@ function band() {
       if (!at.test(html)) { console.error('NO programs grid in', file); process.exitCode = 1; continue; }
       html = html.replace(at, (all, ind) => cardHtml.split(nl).map((l) => ind + l).join(nl) + nl + all);
     }
+    // The homepage question "Is BREAKAWAY part of the app?", right after the "app or $79 program" one,
+    // and BREAKAWAY named in the money-back answer. The homepage says "you" the informal way in every
+    // language, so these texts live here (HOME_FAQ), not in the sales page files.
+    const hf = HOME_FAQ[lang];
+    const faqHtml = [
+      '<!-- BK-FAQ start -->',
+      '<div class="faq-item">',
+      `  <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">${hf.q}<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>`,
+      `  <div class="faq-a"><div class="faq-a-in">${hf.a} <a href="${sp}?src=home_faq" data-place="home_faq_breakaway">${hf.link} &rarr;</a></div></div>`,
+      '</div>',
+      '<!-- BK-FAQ end -->',
+    ];
+    const faqRe = /([ \t]*)<!-- BK-FAQ start -->[\s\S]*?<!-- BK-FAQ end -->\r?\n/;
+    const put = (ind) => faqHtml.map((l) => ind + l).join(nl) + nl;
+    if (faqRe.test(html)) html = html.replace(faqRe, (m, ind) => put(ind));
+    else {
+      const at = /([ \t]*)<div class="faq-item">\r?\n[ \t]*<button class="faq-q"[^>]*>[^<]*79[^<]*<span[\s\S]*?<\/div><\/div>\r?\n[ \t]*<\/div>\r?\n/;
+      if (!at.test(html)) { console.error('NO "app or $79 program" question in', file); process.exitCode = 1; continue; }
+      html = html.replace(at, (all, ind) => all + put(ind));
+    }
+    if (!html.includes(hf.refund[1])) {
+      if (!html.includes(hf.refund[0])) { console.error('NO money-back sentence in', file); process.exitCode = 1; continue; }
+      html = html.replace(hf.refund[0], () => hf.refund[1]);
+    }
     fs.writeFileSync(file, html);
-    console.log('BREAKAWAY band + programs card in', file);
+    console.log('BREAKAWAY band + programs card + question in', file);
   }
 }
 

@@ -27,7 +27,7 @@ export function makeHandler({ stripeImpl = stripe, env = process.env, now = () =
         'line_items[0][price_data][currency]': p.cur,
         'line_items[0][price_data][unit_amount]': String(p.amount),
         'line_items[0][price_data][product_data][name]': 'BREAKAWAY',
-        'line_items[0][price_data][product_data][description]': T[lang].kicker,
+        'line_items[0][price_data][product_data][description]': T[lang].payDesc,
         'line_items[0][price_data][product_data][images][0]': `${url.origin}/assets/breakaway/stripe.jpg`,
         'metadata[kind]': 'breakaway',
         'metadata[program]': 'breakaway',

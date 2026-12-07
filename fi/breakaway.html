@@ -77,6 +77,12 @@ h1 span{display:block;color:var(--red)}
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13.5px;color:#C8CCD3}
 .trust li:before{content:"✓";color:var(--gold);font-weight:800;margin-right:6px}
 .pnote{margin-top:10px;font-size:13.5px;color:var(--mut)}
+.what{margin-top:16px;max-width:54ch;padding-left:12px;border-left:2px solid var(--gold);font-size:14.5px;line-height:1.45;color:#fff}
+.after{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.after b{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.after ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:af}
+.after li{position:relative;margin-top:9px;padding-left:30px;font-size:14.5px;line-height:1.45;color:#D0D3DA;counter-increment:af}
+.after li:before{content:counter(af);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(232,183,119,.6);color:var(--gold);font-size:11.5px;font-weight:800;line-height:20px;text-align:center}
 .giftline{margin-top:12px;font-size:14px;color:var(--gold)}
 .giftline a{color:var(--gold)}
 .payfail{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(226,87,76,.1);border:1px solid rgba(226,87,76,.35);color:#f0a8a1;font-size:14px}
@@ -348,12 +354,13 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap hgrid">
     <div>
-      <div class="kicker">🎄 6 viikon joululomaohjelma · ikä 12+</div>
+      <div class="kicker">🎄 6 viikon oheisharjoittelu joululomalle · ikä 12+</div>
       <div class="logo" aria-hidden="true"><b>BREAK</b><b class="a">AWAY</b></div>
       <h1>Muut pitävät taukoa. <span>Sinä karkaat läpiajoon.</span></h1>
       <p class="lead">Joululoma tarkoittaa kahta viikkoa ilman jäätreenejä. Useimmat palaavat hitaampina. BREAKAWAY käyttää nuo kaksi viikkoa rakentaakseen nopeammat kolme ensimmäistä potkua, kovemmat kantit ja kunnon kolmanteen erään. Sitten neljä viikkoa, joissa muutat sen pelinopeudeksi.</p>
       <div class="payfail" id="payfail" hidden>Maksusivu ei auennut. Mitään ei veloitettu. Yritä uudelleen tai kirjoita osoitteeseen elitehockeydrills@gmail.com.</div>
       <a class="btn" data-buy="hero" href="/api/breakaway-checkout?lang=fi&amp;src=site"><span data-cta>Aloita BREAKAWAY — 49 €</span><svg class="ar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="what">Oheisharjoittelua kotona. Ohjelma aukeaa selaimessa millä tahansa puhelimella tai tietokoneella. Ei mitään asennettavaa.</p>
       <ul class="trust"><li>30 päivän rahat takaisin -takuu</li><li>Yksi maksu</li><li>Ohjelma jää sinulle</li></ul>
       <div class="cd " data-xmas><div class="cd-t">Jouluhinta päättyy</div><div class="cd-g" data-cd><div><b data-u="0">--</b><span>pv</span></div><div><b data-u="1">--</b><span>h</span></div><div><b data-u="2">--</b><span>min</span></div><div><b data-u="3">--</b><span>s</span></div></div></div>
       <p class="pnote" data-xmas>Jouluhinta voimassa 31. joulukuuta asti. 1. tammikuuta alkaen 69 €.</p>
@@ -481,6 +488,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
       <a class="btn" data-buy="price" href="/api/breakaway-checkout?lang=fi&amp;src=site"><span data-cta>Aloita BREAKAWAY — 49 €</span><svg class="ar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="trust"><li>30 päivän rahat takaisin -takuu</li><li>Yksi maksu</li><li>Ohjelma jää sinulle</li></ul>
       <p class="pnote">🔒 Turvallinen maksu Stripen kautta · Apple Pay ja kortit</p>
+      <div class="after"><b>Kun olet maksanut</b><ol><li>Ohjelma aukeaa heti selaimessa. Ei mitään asennettavaa.</li><li>Linkki tulee myös sähköpostiin. Se toimii kaikilla puhelimilla ja tietokoneilla, pysyvästi.</li><li>Valitse tasosi ja aloituspäivä. Treeni 1 alkaa Päivän 1 testillä.</li></ol></div>
     </div>
   </div>
 </div></section>
@@ -508,7 +516,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
 <section><div class="wrap">
   <div class="k rv"><i>08</i>Kysymyksiä</div>
   <h2 class="rv">Kysymyksiä</h2>
-  <div class="faq"><details><summary>Kenelle se on?</summary><p>Jääkiekkoilijoille 12-vuotiaista ylöspäin, juniorijoukkueista aikuisten harrastesarjoihin. Valitse tasosi ohjelmassa: 12–14, 15–18 tai 19+. Alle 12-vuotias? Tämä on liian kova. Sovelluksessa on ohjelma 9–11-vuotiaille.</p></details><details><summary>Mitä tarvitsen?</summary><p>Lattiatilaa, seinän, vastuskuminauhan ja parin käsipainoja (reppu täynnä kirjoja käy). 10 m tilaa sprinteille auttaa, ja jokaiselle sprintille on vaihtoehto, jos tilaa ei ole. Yhteen testiin tarvitset leuanvetotangon: leikkikentän tai salin tanko käy.</p></details><details><summary>Voinko aloittaa joulun jälkeen?</summary><p>Kyllä, minä päivänä tahansa. Viikot 1–2 toimivat parhaiten, kun jäätä on vähemmän: loma, pelitauko tai kesä.</p></details><details><summary>Pelaan joka viikko. Toimiiko se silti?</summary><p>Kyllä. Viikot 3–6 on rakennettu kauden keskelle, ja pelipäiville on selkeät säännöt. Pelin edellisenä päivänä et koskaan tee Vaihtoa.</p></details><details><summary>Kuinka kauan ohjelma on käytössäni?</summary><p>Ikuisesti. Saat sähköpostiin linkin, joka toimii kaikilla laitteilla.</p></details><details><summary>Onko se sama kuin sovellus?</summary><p>Ei. Sovellus on henkilökohtainen ohjelma koko vuodeksi, ja se muuttuu joka viikko. BREAKAWAY on yksi 6 viikon jakso, jolla on alku, loppu ja testi kummassakin päässä.</p></details><details><summary>Entä jos se ei sovi minulle?</summary><p>Lähetä meille sähköpostia 30 päivän kuluessa, niin saat rahasi takaisin.</p></details></div>
+  <div class="faq"><details><summary>Kenelle se on?</summary><p>Jääkiekkoilijoille 12-vuotiaista ylöspäin, juniorijoukkueista aikuisten harrastesarjoihin. Valitse tasosi ohjelmassa: 12–14, 15–18 tai 19+. Alle 12-vuotias? Tämä on liian kova. Sovelluksessa on ohjelma 9–11-vuotiaille.</p></details><details><summary>Mitä tarvitsen?</summary><p>Lattiatilaa, seinän, vastuskuminauhan ja parin käsipainoja (reppu täynnä kirjoja käy). 10 m tilaa sprinteille auttaa, ja jokaiselle sprintille on vaihtoehto, jos tilaa ei ole. Yhteen testiin tarvitset leuanvetotangon: leikkikentän tai salin tanko käy.</p></details><details><summary>Miten saan ohjelman?</summary><p>Heti maksun jälkeen ohjelma aukeaa selaimessa puhelimella, tabletilla tai tietokoneella. Mitään ei tarvitse asentaa, etkä tarvitse sovellusta. Linkki tulee myös sähköpostiin, joten voit avata ohjelman millä laitteella tahansa.</p></details><details><summary>Voinko aloittaa joulun jälkeen?</summary><p>Kyllä, minä päivänä tahansa. Viikot 1–2 toimivat parhaiten, kun jäätä on vähemmän: loma, pelitauko tai kesä.</p></details><details><summary>Pelaan joka viikko. Toimiiko se silti?</summary><p>Kyllä. Viikot 3–6 on rakennettu kauden keskelle, ja pelipäiville on selkeät säännöt. Pelin edellisenä päivänä et koskaan tee Vaihtoa.</p></details><details><summary>Kuinka kauan ohjelma on käytössäni?</summary><p>Ikuisesti. Saat sähköpostiin linkin, joka toimii kaikilla laitteilla.</p></details><details><summary>Onko se sama kuin sovellus?</summary><p>Ei, etkä tarvitse sovellusta. Sovellus on henkilökohtainen ohjelma koko vuodeksi: se muuttuu joka viikko ja toimii tilauksella. BREAKAWAY on yksi 6 viikon jakso, jolla on alku, loppu ja testi kummassakin päässä: yksi maksu, ja se aukeaa selaimessa.</p></details><details><summary>Entä jos se ei sovi minulle?</summary><p>Lähetä meille sähköpostia 30 päivän kuluessa, niin saat rahasi takaisin.</p></details></div>
   <p class="pnote" style="margin-top:16px"><a href="/fi/app.html?src=breakaway">Elite Hockey Drills app →</a></p>
 </div></section>
 

@@ -9,6 +9,8 @@ export default {
   save: 'You save {save}',
   perSession: 'About {per} a session.',
   trust: ['30-day money back', 'One payment', 'Yours to keep'],
+  afterH: 'After you pay',
+  after: ['The program opens right away in your browser. Nothing to install.', 'The link also comes by email. It works on every phone and computer, for good.', 'Pick your level and your first day. Session 1 starts with the Day 1 test.'],
   stats: ['days', 'sessions', 'exercise videos', 'tests'],
   marquee: ['Faster first three strides', 'Harder edges', 'A third-period engine'],
 

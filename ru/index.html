@@ -667,7 +667,8 @@ section{position:relative}
 .bk-word span{color:#E2574C}
 .bk-h{margin-top:16px;font-size:clamp(28px,4vw,46px);color:#fff}
 .bk-h b{display:block;color:#E2574C;font-weight:400}
-.bk-price{margin-top:16px;color:#CFD2D8;font-size:16px;max-width:52ch}
+.bk-what{margin-top:14px;color:#fff;font-size:16px;line-height:1.5;max-width:52ch}
+.bk-price{margin-top:12px;color:#9DA2AC;font-size:14.5px;max-width:52ch}
 .bk-ctas{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:24px}
 .bk-buy{display:inline-flex;align-items:center;gap:10px;padding:17px 26px;border-radius:999px;background:#E2574C;color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 12px 34px rgba(226,87,76,.38);transition:filter .2s,transform .2s}
 .bk-buy:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -679,14 +680,16 @@ section{position:relative}
 .bk-card{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:18px;padding:22px 24px;border-radius:20px;background:radial-gradient(80% 140% at 0% 0%,rgba(226,87,76,.22),transparent 60%),#0E0E13;border:1px solid rgba(226,87,76,.5);color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
 .bk-card:hover{border-color:#E2574C;transform:translateY(-1px)}
 .bk-card .bk-word{font-size:clamp(44px,7vw,64px)}
+.bk-card .bk-line{margin-top:10px;font-size:14px;line-height:1.45;color:#CFD2D8;max-width:46ch}
 .bk-card .pr{text-align:right}.bk-card .pr b{display:block;font-size:28px;font-weight:800;color:#fff}.bk-card .pr small{display:block;font-size:12px;color:#9DA2AC;max-width:22ch}
 @media(max-width:560px){.bk-card{grid-template-columns:1fr}.bk-card .pr{text-align:left}}
 </style>
 <div class="wrap"><div class="bk-grid">
 <div>
-<div class="bk-kick">🎄 6-недельная программа на новогодние каникулы · от 12 лет</div>
+<div class="bk-kick">🎄 6-недельная программа вне льда на новогодние каникулы · от 12 лет</div>
 <div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div>
 <h2 class="display bk-h">Все уходят на каникулы.<b>Вы уходите в отрыв.</b></h2>
+<p class="bk-what">Шесть недель тренировок вне льда, дома: 19 тренировок с видео к каждому упражнению, тест в день 1 и повторный тест в день 42. Программа открывается в браузере. Ничего устанавливать не нужно.</p>
 <p class="bk-price" data-bk-xmas>Новогодняя цена — до 31 декабря. С 1 января: $69.</p>
 <div class="bk-ctas"><a class="bk-buy" href="/api/breakaway-checkout?lang=ru&amp;src=home_band" data-place="home_band_buy"><span data-bk-cta>Начать BREAKAWAY — $49</span> <span aria-hidden="true">&rarr;</span></a><a class="bk-more" href="/ru/breakaway?src=home_band" data-place="home_band_more">Загляните внутрь &rarr;</a></div>
 <p class="bk-gift">Дарите на Новый год? Вы получите подарочную открытку с кодом для печати.</p>
@@ -1000,7 +1003,7 @@ section{position:relative}
       <p class="muted" style="font-size:15px;margin-top:10px;max-width:60ch">Фиксированные 8-недельные блоки тренировок вне льда: покупаешь один раз и оставляешь навсегда. Тот же тренер, та же наука, одна возрастная группа в каждой. Видео на каждое упражнение, возврат денег в течение 30 дней.</p>
     </div>
     <!-- BK-CARD start -->
-    <a class="bk-card" href="/ru/breakaway?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 6-недельная программа на новогодние каникулы · от 12 лет</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div></div><div class="pr"><b data-bk-p>$49</b><small data-bk-xmas>Новогодняя цена — до 31 декабря. С 1 января: $69.</small></div></a>
+    <a class="bk-card" href="/ru/breakaway?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 6-недельная программа вне льда на новогодние каникулы · от 12 лет</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div><div class="bk-line">Шесть недель. Быстрее первые три шага, мощнее работа на рёбрах коньков, мотор на третий период. Тест в день 1, повторный тест в день 42.</div></div><div class="pr"><b data-bk-p>$49</b><small data-bk-xmas>Новогодняя цена — до 31 декабря. С 1 января: $69.</small></div></a>
     <!-- BK-CARD end -->
     <div class="prog-grid">
       <a class="prog reveal" href="/ru/program-9-11.html"><div class="age">9–11<small>Возраст</small></div><div class="nm">Foundations<small>Атлетичные движения · 3×/нед.</small></div><div class="pr"><b>$79</b><small>разовый платёж</small></div></a>
@@ -1041,13 +1044,19 @@ section{position:relative}
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Подписка на приложение или программа за $79 — что выбрать?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span></button>
         <div class="faq-a"><div class="faq-a-in">Приложение — это полный опыт: персонально под тебя, учитывает твои игры, адаптируется при пропуске дня, отслеживает прогресс и работает весь год. Программы за $79 — фиксированные 8-недельные блоки, которые покупаешь один раз: подходят, если нужен один целевой блок без подписки. Если сомневаешься, начни с бесплатной недели.</div></div>
       </div>
+      <!-- BK-FAQ start -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">BREAKAWAY — это часть приложения?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-in">Нет. BREAKAWAY — отдельная 6-недельная программа тренировок вне льда на новогодние каникулы, от 12&nbsp;лет, на русском. Покупаешь один раз, и она открывается в браузере: ни приложение, ни подписка не нужны. Приложение — это твоя личная программа на весь год. <a href="/ru/breakaway?src=home_faq" data-place="home_faq_breakaway">Смотреть BREAKAWAY &rarr;</a></div></div>
+      </div>
+      <!-- BK-FAQ end -->
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">А в сезоне? У меня нет времени на 4 тренировки в неделю.<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span></button>
         <div class="faq-a"><div class="faq-a-in">Скажи приложению, на каком этапе сезон, — и оно начнёт оттуда. В сезоне это две-три более лёгкие тренировки в неделю с учётом игровых дней плюс короткие блоки до и после игры — а не восьминедельный разгон, на который нет времени.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Возврат денег?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span></button>
-        <div class="faq-a"><div class="faq-a-in">Бесплатная неделя означает, что ты пробуешь всё, не заплатив ни цента, а подписка управляется и отменяется через твой аккаунт App Store или Google Play. На разовые программы за $79 действует 30-дневная гарантия возврата — напиши нам на почту, и мы всё решим.</div></div>
+        <div class="faq-a"><div class="faq-a-in">Бесплатная неделя означает, что ты пробуешь всё, не заплатив ни цента, а подписка управляется и отменяется через твой аккаунт App Store или Google Play. На разовые программы за $79 и на BREAKAWAY действует 30-дневная гарантия возврата — напиши нам на почту, и мы всё решим.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Есть ли индивидуальные тренировки?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span></button>

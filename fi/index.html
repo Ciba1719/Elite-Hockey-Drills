@@ -635,7 +635,8 @@ section{position:relative}
 .bk-word span{color:#E2574C}
 .bk-h{margin-top:16px;font-size:clamp(28px,4vw,46px);color:#fff}
 .bk-h b{display:block;color:#E2574C;font-weight:400}
-.bk-price{margin-top:16px;color:#CFD2D8;font-size:16px;max-width:52ch}
+.bk-what{margin-top:14px;color:#fff;font-size:16px;line-height:1.5;max-width:52ch}
+.bk-price{margin-top:12px;color:#9DA2AC;font-size:14.5px;max-width:52ch}
 .bk-ctas{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:24px}
 .bk-buy{display:inline-flex;align-items:center;gap:10px;padding:17px 26px;border-radius:999px;background:#E2574C;color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 12px 34px rgba(226,87,76,.38);transition:filter .2s,transform .2s}
 .bk-buy:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -647,14 +648,16 @@ section{position:relative}
 .bk-card{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:18px;padding:22px 24px;border-radius:20px;background:radial-gradient(80% 140% at 0% 0%,rgba(226,87,76,.22),transparent 60%),#0E0E13;border:1px solid rgba(226,87,76,.5);color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
 .bk-card:hover{border-color:#E2574C;transform:translateY(-1px)}
 .bk-card .bk-word{font-size:clamp(44px,7vw,64px)}
+.bk-card .bk-line{margin-top:10px;font-size:14px;line-height:1.45;color:#CFD2D8;max-width:46ch}
 .bk-card .pr{text-align:right}.bk-card .pr b{display:block;font-size:28px;font-weight:800;color:#fff}.bk-card .pr small{display:block;font-size:12px;color:#9DA2AC;max-width:22ch}
 @media(max-width:560px){.bk-card{grid-template-columns:1fr}.bk-card .pr{text-align:left}}
 </style>
 <div class="wrap"><div class="bk-grid">
 <div>
-<div class="bk-kick">🎄 6 viikon joululomaohjelma · ikä 12+</div>
+<div class="bk-kick">🎄 6 viikon oheisharjoittelu joululomalle · ikä 12+</div>
 <div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div>
 <h2 class="display bk-h">Muut pitävät taukoa.<b>Sinä karkaat läpiajoon.</b></h2>
+<p class="bk-what">Kuusi viikkoa oheisharjoittelua kotona: 19 treeniä, video jokaisesta liikkeestä, testi Päivänä 1 ja uusintatesti Päivänä 42. Ohjelma aukeaa selaimessa. Ei mitään asennettavaa.</p>
 <p class="bk-price" data-bk-xmas>Jouluhinta voimassa 31. joulukuuta asti. 1. tammikuuta alkaen 69 €.</p>
 <div class="bk-ctas"><a class="bk-buy" href="/api/breakaway-checkout?lang=fi&amp;src=home_band" data-place="home_band_buy"><span data-bk-cta>Aloita BREAKAWAY — 49 €</span> <span aria-hidden="true">&rarr;</span></a><a class="bk-more" href="/fi/breakaway?src=home_band" data-place="home_band_more">Kurkista sisään &rarr;</a></div>
 <p class="bk-gift">Annatko sen joululahjaksi? Saat tulostettavan lahjakortin, jossa on koodi.</p>
@@ -968,7 +971,7 @@ section{position:relative}
       <p class="muted" style="font-size:15px;margin-top:10px;max-width:60ch">Kiinteät 8 viikon oheistreenijaksot, jotka ostat kerran ja pidät ikuisesti. Sama valmentaja, sama tiede, yksi ohjelma kullekin ikäluokalle. Video jokaisesta liikkeestä, 30&nbsp;päivän rahat takaisin&nbsp;-takuu. Ohjelmat ovat toistaiseksi englanniksi.</p>
     </div>
     <!-- BK-CARD start -->
-    <a class="bk-card" href="/fi/breakaway?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 6 viikon joululomaohjelma · ikä 12+</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div></div><div class="pr"><b data-bk-p>49 €</b><small data-bk-xmas>Jouluhinta voimassa 31. joulukuuta asti. 1. tammikuuta alkaen 69 €.</small></div></a>
+    <a class="bk-card" href="/fi/breakaway?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 6 viikon oheisharjoittelu joululomalle · ikä 12+</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div><div class="bk-line">Kuusi viikkoa. Nopeammat kolme ensimmäistä potkua, kovemmat kantit ja kunto kolmanteen erään. Testi Päivänä 1, uusintatesti Päivänä 42.</div></div><div class="pr"><b data-bk-p>49 €</b><small data-bk-xmas>Jouluhinta voimassa 31. joulukuuta asti. 1. tammikuuta alkaen 69 €.</small></div></a>
     <!-- BK-CARD end -->
     <div class="prog-grid">
       <a class="prog reveal" href="/fi/program-9-11.html"><div class="age">9–11<small>Ikä</small></div><div class="nm">Perusta<small>Atleettinen liikkuminen · 3×/vko</small></div><div class="pr"><b>79&nbsp;USD</b><small>kertamaksu</small></div></a>
@@ -1009,13 +1012,19 @@ section{position:relative}
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Sovellustilaus vai 79&nbsp;USD:n ohjelma – kumpi?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="faq-a"><div class="faq-a-in">Sovellus on kokonaisuus: räätälöity sinulle, tietää pelisi, mukautuu kun treeni jää väliin, seuraa kehitystäsi ja jatkuu koko vuoden. 79&nbsp;USD:n ohjelmat ovat kiinteitä 8 viikon jaksoja, jotka ostat kerran – hyvä valinta, jos haluat yhden keskittyneen jakson ilman tilausta (ohjelmat ovat toistaiseksi englanniksi). Jos olet epävarma, aloita ilmaisella viikolla.</div></div>
       </div>
+      <!-- BK-FAQ start -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Kuuluuko BREAKAWAY sovellukseen?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-in">Ei. BREAKAWAY on erillinen 6 viikon oheisharjoitteluohjelma joululomalle, ikä 12+, suomeksi. Ostat sen kerran ja se aukeaa selaimessa, joten et tarvitse sovellusta etkä tilausta. Sovellus on henkilökohtainen ohjelmasi koko vuodeksi. <a href="/fi/breakaway?src=home_faq" data-place="home_faq_breakaway">Katso BREAKAWAY &rarr;</a></div></div>
+      </div>
+      <!-- BK-FAQ end -->
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Entä kilpailukausi? Minulla ei ole aikaa neljään treeniin viikossa.<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="faq-a"><div class="faq-a-in">Kerro sovellukselle, missä vaiheessa kausi on, niin se aloittaa siitä. Kilpailukaudella se tarkoittaa kahta tai kolmea kevyempää, pelipäivät huomioivaa treeniä viikossa sekä lyhyitä osioita ennen peliä ja sen jälkeen – ei kahdeksan viikon nousujohteista ohjelmaa, johon sinulla ei ole aikaa.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Rahojen palautus?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-in">Ilmaisella viikolla kokeilet kaikkea ennen kuin maksat senttiäkään, ja tilauksia hallitaan ja ne perutaan App Store- tai Google Play -tilisi kautta. Kertamaksullisilla 79&nbsp;USD:n ohjelmilla on 30 päivän rahat takaisin&nbsp;-takuu – lähetä sähköpostia, niin hoidamme asian.</div></div>
+        <div class="faq-a"><div class="faq-a-in">Ilmaisella viikolla kokeilet kaikkea ennen kuin maksat senttiäkään, ja tilauksia hallitaan ja ne perutaan App Store- tai Google Play -tilisi kautta. Kertamaksullisilla 79&nbsp;USD:n ohjelmilla ja BREAKAWAY-ohjelmalla on 30 päivän rahat takaisin&nbsp;-takuu – lähetä sähköpostia, niin hoidamme asian.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Onko henkilökohtaista valmennusta tarjolla?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>

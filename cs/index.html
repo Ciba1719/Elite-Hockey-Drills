@@ -641,7 +641,8 @@ section{position:relative}
 .bk-word span{color:#E2574C}
 .bk-h{margin-top:16px;font-size:clamp(28px,4vw,46px);color:#fff}
 .bk-h b{display:block;color:#E2574C;font-weight:400}
-.bk-price{margin-top:16px;color:#CFD2D8;font-size:16px;max-width:52ch}
+.bk-what{margin-top:14px;color:#fff;font-size:16px;line-height:1.5;max-width:52ch}
+.bk-price{margin-top:12px;color:#9DA2AC;font-size:14.5px;max-width:52ch}
 .bk-ctas{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:24px}
 .bk-buy{display:inline-flex;align-items:center;gap:10px;padding:17px 26px;border-radius:999px;background:#E2574C;color:#fff;font-weight:800;font-size:17px;text-decoration:none;box-shadow:0 12px 34px rgba(226,87,76,.38);transition:filter .2s,transform .2s}
 .bk-buy:hover{filter:brightness(1.08);transform:translateY(-1px)}
@@ -653,14 +654,16 @@ section{position:relative}
 .bk-card{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-bottom:18px;padding:22px 24px;border-radius:20px;background:radial-gradient(80% 140% at 0% 0%,rgba(226,87,76,.22),transparent 60%),#0E0E13;border:1px solid rgba(226,87,76,.5);color:#fff;text-decoration:none;transition:border-color .2s,transform .2s}
 .bk-card:hover{border-color:#E2574C;transform:translateY(-1px)}
 .bk-card .bk-word{font-size:clamp(44px,7vw,64px)}
+.bk-card .bk-line{margin-top:10px;font-size:14px;line-height:1.45;color:#CFD2D8;max-width:46ch}
 .bk-card .pr{text-align:right}.bk-card .pr b{display:block;font-size:28px;font-weight:800;color:#fff}.bk-card .pr small{display:block;font-size:12px;color:#9DA2AC;max-width:22ch}
 @media(max-width:560px){.bk-card{grid-template-columns:1fr}.bk-card .pr{text-align:left}}
 </style>
 <div class="wrap"><div class="bk-grid">
 <div>
-<div class="bk-kick">🎄 6týdenní program na vánoční pauzu · od 12 let</div>
+<div class="bk-kick">🎄 6týdenní suchá příprava na vánoční pauzu · od 12 let</div>
 <div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div>
 <h2 class="display bk-h">Ostatní si dají pauzu.<b>Vy jim ujedete.</b></h2>
+<p class="bk-what">Šest týdnů tréninku mimo led, doma: 19 tréninků s videem ke každému cviku, test v Den 1 a přeměření v Den 42. Otevře se v prohlížeči. Nic se neinstaluje.</p>
 <p class="bk-price" data-bk-xmas>Vánoční cena do 31. prosince. Od 1. ledna: 1 690 Kč.</p>
 <div class="bk-ctas"><a class="bk-buy" href="/api/breakaway-checkout?lang=cs&amp;src=home_band" data-place="home_band_buy"><span data-bk-cta>Začít BREAKAWAY — 1 190 Kč</span> <span aria-hidden="true">&rarr;</span></a><a class="bk-more" href="/cs/breakaway?src=home_band" data-place="home_band_more">Nahlédněte dovnitř &rarr;</a></div>
 <p class="bk-gift">Dáváte ho pod stromeček? Dostanete dárkovou kartu s kódem k vytištění.</p>
@@ -974,7 +977,7 @@ section{position:relative}
       <p class="muted" style="font-size:15px;margin-top:10px;max-width:60ch">Pevné 8týdenní bloky suché přípravy, které koupíš jednou a&nbsp;máš navždy. Stejný trenér, stejná věda, každý pro jednu věkovou kategorii. Video ke každému cviku, 30 dní na vrácení peněz. Programy jsou zatím v&nbsp;angličtině.</p>
     </div>
     <!-- BK-CARD start -->
-    <a class="bk-card" href="/cs/breakaway?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 6týdenní program na vánoční pauzu · od 12 let</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div></div><div class="pr"><b data-bk-p>1 190 Kč</b><small data-bk-xmas>Vánoční cena do 31. prosince. Od 1. ledna: 1 690 Kč.</small></div></a>
+    <a class="bk-card" href="/cs/breakaway?src=home_programs" data-place="home_programs_breakaway"><div><div class="bk-kick">🎄 6týdenní suchá příprava na vánoční pauzu · od 12 let</div><div class="bk-word" aria-hidden="true">BREAK<span>AWAY</span></div><div class="bk-line">Šest týdnů. Rychlejší první tři odrazy, silnější hrany, kondice na třetí třetinu. Test v Den 1, přeměření v Den 42.</div></div><div class="pr"><b data-bk-p>1 190 Kč</b><small data-bk-xmas>Vánoční cena do 31. prosince. Od 1. ledna: 1 690 Kč.</small></div></a>
     <!-- BK-CARD end -->
     <div class="prog-grid">
       <a class="prog reveal" href="/cs/program-9-11.html"><div class="age">9–11<small>Věk</small></div><div class="nm">Základy<small>Atletický pohyb · 3× týdně</small></div><div class="pr"><b>79&nbsp;USD</b><small>jednorázově</small></div></a>
@@ -1015,13 +1018,19 @@ section{position:relative}
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Předplatné aplikace, nebo program za 79&nbsp;USD?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="faq-a"><div class="faq-a-in">Aplikace je kompletní: na míru tobě, ví o&nbsp;tvých zápasech, přizpůsobí se, když vypadne trénink, sleduje pokrok a&nbsp;jede celý rok. Programy za 79&nbsp;USD jsou pevné 8týdenní bloky, které koupíš jednou — dobré, když chceš jeden soustředěný blok bez předplatného (zatím jsou v&nbsp;angličtině). Pokud váháš, začni týdnem zdarma.</div></div>
       </div>
+      <!-- BK-FAQ start -->
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Je BREAKAWAY součástí aplikace?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><div class="faq-a-in">Ne. BREAKAWAY je samostatný 6týdenní program suché přípravy na vánoční pauzu, od 12&nbsp;let, v&nbsp;češtině. Koupíš ho jednou a&nbsp;otevřeš v&nbsp;prohlížeči, takže nepotřebuješ aplikaci ani předplatné. Aplikace je tvůj osobní program na celý rok. <a href="/cs/breakaway?src=home_faq" data-place="home_faq_breakaway">Zobrazit BREAKAWAY &rarr;</a></div></div>
+      </div>
+      <!-- BK-FAQ end -->
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">A&nbsp;co v&nbsp;sezóně — nemám čas na 4 tréninky týdně.<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
         <div class="faq-a"><div class="faq-a-in">Řekni aplikaci, kde v&nbsp;sezóně jsi, a&nbsp;začne přesně tam. V&nbsp;sezóně to znamená dva nebo tři lehčí tréninky týdně s&nbsp;ohledem na zápasy, plus krátké bloky před zápasem a&nbsp;po něm — ne osmitýdenní náběh, na který nemáš čas.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Vrácení peněz?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>
-        <div class="faq-a"><div class="faq-a-in">Díky týdnu zdarma vyzkoušíš všechno dřív, než zaplatíš korunu, a&nbsp;předplatné spravuješ a&nbsp;rušíš přes svůj účet v&nbsp;App Storu nebo Google Play. Na jednorázové programy za 79&nbsp;USD platí 30denní garance vrácení peněz — napiš e-mail a&nbsp;vyřešíme to.</div></div>
+        <div class="faq-a"><div class="faq-a-in">Díky týdnu zdarma vyzkoušíš všechno dřív, než zaplatíš korunu, a&nbsp;předplatné spravuješ a&nbsp;rušíš přes svůj účet v&nbsp;App Storu nebo Google Play. Na jednorázové programy za 79&nbsp;USD a&nbsp;na BREAKAWAY platí 30denní garance vrácení peněz — napiš e-mail a&nbsp;vyřešíme to.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Nabízíte individuální trénink 1 na 1?<span class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></button>

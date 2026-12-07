@@ -38,6 +38,7 @@ export function makeHandler({ stripeImpl = stripe, env = process.env, stores = (
 <p>${esc(t.thLead)}</p>
 <a class="btn" href="${esc(open)}">${esc(t.thOpen)} &rarr;</a>
 <p class="s">${esc(fill(t.thTied, { email }))} ${esc(t.thEmailed)}</p>
+<p class="s">${esc(t.thWeekly)}</p>
 <div class="gift"><h2>&#127873; ${esc(t.thGiftH)}</h2><p class="s">${esc(t.thGiftP)}</p>
 <div class="k" style="text-align:center">${esc(t.thCodeLabel)}</div><div class="code">${esc(rec.code)}</div>
 <a class="btn alt" href="/breakaway/card?c=${esc(rec.code)}&amp;l=${lang}" target="_blank" rel="noopener">${esc(t.thPrint)}</a></div>

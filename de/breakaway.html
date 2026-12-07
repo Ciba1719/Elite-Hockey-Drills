@@ -77,6 +77,12 @@ h1 span{display:block;color:var(--red)}
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13.5px;color:#C8CCD3}
 .trust li:before{content:"✓";color:var(--gold);font-weight:800;margin-right:6px}
 .pnote{margin-top:10px;font-size:13.5px;color:var(--mut)}
+.what{margin-top:16px;max-width:54ch;padding-left:12px;border-left:2px solid var(--gold);font-size:14.5px;line-height:1.45;color:#fff}
+.after{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.after b{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.after ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:af}
+.after li{position:relative;margin-top:9px;padding-left:30px;font-size:14.5px;line-height:1.45;color:#D0D3DA;counter-increment:af}
+.after li:before{content:counter(af);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(232,183,119,.6);color:var(--gold);font-size:11.5px;font-weight:800;line-height:20px;text-align:center}
 .giftline{margin-top:12px;font-size:14px;color:var(--gold)}
 .giftline a{color:var(--gold)}
 .payfail{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(226,87,76,.1);border:1px solid rgba(226,87,76,.35);color:#f0a8a1;font-size:14px}
@@ -348,12 +354,13 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap hgrid">
     <div>
-      <div class="kicker">🎄 Das 6-Wochen-Programm für die Weihnachtspause · ab 12 Jahren</div>
+      <div class="kicker">🎄 6 Wochen Off-Ice-Training für die Weihnachtspause · ab 12 Jahren</div>
       <div class="logo" aria-hidden="true"><b>BREAK</b><b class="a">AWAY</b></div>
       <h1>Die anderen machen Pause. <span>Du startest den Alleingang.</span></h1>
       <p class="lead">Weihnachtspause heißt: zwei Wochen kein Training. Die meisten kommen langsamer zurück. BREAKAWAY nutzt genau diese zwei Wochen für schnellere erste drei Schritte, stärkere Kanten und einen Motor fürs dritte Drittel. Danach vier Wochen, um daraus Spieltempo zu machen.</p>
       <div class="payfail" id="payfail" hidden>Die Zahlungsseite hat sich nicht geöffnet. Es wurde nichts abgebucht. Bitte noch einmal versuchen oder an elitehockeydrills@gmail.com schreiben.</div>
       <a class="btn" data-buy="hero" href="/api/breakaway-checkout?lang=de&amp;src=site"><span data-cta>BREAKAWAY starten — 49 €</span><svg class="ar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="what">Off-Ice-Training für zu Hause. Das Programm öffnet sich im Browser, auf jedem Handy und Computer. Nichts zu installieren.</p>
       <ul class="trust"><li>30 Tage Geld-zurück-Garantie</li><li>Eine Zahlung</li><li>Gehört dir für immer</li></ul>
       <div class="cd " data-xmas><div class="cd-t">Der Weihnachtspreis endet in</div><div class="cd-g" data-cd><div><b data-u="0">--</b><span>Tagen</span></div><div><b data-u="1">--</b><span>Std.</span></div><div><b data-u="2">--</b><span>Min.</span></div><div><b data-u="3">--</b><span>Sek.</span></div></div></div>
       <p class="pnote" data-xmas>Weihnachtspreis bis 31. Dezember. Ab 1. Januar: 69 €.</p>
@@ -481,6 +488,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
       <a class="btn" data-buy="price" href="/api/breakaway-checkout?lang=de&amp;src=site"><span data-cta>BREAKAWAY starten — 49 €</span><svg class="ar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="trust"><li>30 Tage Geld-zurück-Garantie</li><li>Eine Zahlung</li><li>Gehört dir für immer</li></ul>
       <p class="pnote">🔒 Sichere Zahlung über Stripe · Apple Pay und Karte</p>
+      <div class="after"><b>Nach dem Bezahlen</b><ol><li>Das Programm öffnet sich sofort im Browser. Nichts zu installieren.</li><li>Den Link bekommst du auch per E-Mail. Er funktioniert auf jedem Handy und Computer, für immer.</li><li>Wähl dein Level und deinen ersten Tag. Einheit 1 beginnt mit dem Test von Tag 1.</li></ol></div>
     </div>
   </div>
 </div></section>
@@ -508,7 +516,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
 <section><div class="wrap">
   <div class="k rv"><i>08</i>Fragen</div>
   <h2 class="rv">Fragen</h2>
-  <div class="faq"><details><summary>Für wen ist es?</summary><p>Für Eishockeyspieler ab 12 Jahren, vom Nachwuchs bis zur Erwachsenenliga. Dein Level wählst du im Programm: 12–14, 15–18 oder 19+. Jünger als 12? Dann ist das hier zu hart. Die App hat ein Programm für 9 bis 11 Jahre.</p></details><details><summary>Was brauche ich?</summary><p>Platz am Boden, eine Wand, ein Widerstandsband und zwei Kurzhanteln (ein Rucksack mit Büchern geht auch). 10 m Platz für Sprints hilft, und für jeden Sprint gibt es einen Ersatz, falls du ihn nicht hast. Für einen Test brauchst du eine Klimmzugstange: eine auf dem Spielplatz oder im Gym reicht.</p></details><details><summary>Kann ich nach Weihnachten anfangen?</summary><p>Ja, an jedem Tag. Die Wochen 1–2 wirken am besten, wenn du wenig Eiszeit hast: in den Ferien, in einer spielfreien Woche oder in der Sommerpause.</p></details><details><summary>Ich habe jede Woche Spiele. Funktioniert es trotzdem?</summary><p>Ja. Die Wochen 3–6 sind für die Saison gebaut, mit klaren Regeln für Spieltage. Am Tag vor einem Spiel machst du nie „Der Wechsel“.</p></details><details><summary>Wie lange habe ich Zugriff?</summary><p>Für immer. Du bekommst per E-Mail einen Link, der auf jedem Gerät funktioniert.</p></details><details><summary>Ist das dasselbe wie die App?</summary><p>Nein. Die App ist ein persönliches Programm fürs ganze Jahr, das sich jede Woche anpasst. BREAKAWAY ist ein einziger 6-Wochen-Block mit klarem Start, klarem Ende und einem Test zu Beginn und am Schluss.</p></details><details><summary>Und wenn es nichts für mich ist?</summary><p>Schreib uns innerhalb von 30 Tagen, und du bekommst dein Geld zurück.</p></details></div>
+  <div class="faq"><details><summary>Für wen ist es?</summary><p>Für Eishockeyspieler ab 12 Jahren, vom Nachwuchs bis zur Erwachsenenliga. Dein Level wählst du im Programm: 12–14, 15–18 oder 19+. Jünger als 12? Dann ist das hier zu hart. Die App hat ein Programm für 9 bis 11 Jahre.</p></details><details><summary>Was brauche ich?</summary><p>Platz am Boden, eine Wand, ein Widerstandsband und zwei Kurzhanteln (ein Rucksack mit Büchern geht auch). 10 m Platz für Sprints hilft, und für jeden Sprint gibt es einen Ersatz, falls du ihn nicht hast. Für einen Test brauchst du eine Klimmzugstange: eine auf dem Spielplatz oder im Gym reicht.</p></details><details><summary>Wie bekomme ich das Programm?</summary><p>Direkt nach dem Bezahlen öffnet sich das Programm im Browser auf deinem Handy, Tablet oder Computer. Du musst nichts installieren und brauchst die App nicht. Den Link bekommst du auch per E-Mail, damit du es auf jedem Gerät öffnen kannst.</p></details><details><summary>Kann ich nach Weihnachten anfangen?</summary><p>Ja, an jedem Tag. Die Wochen 1–2 wirken am besten, wenn du wenig Eiszeit hast: in den Ferien, in einer spielfreien Woche oder in der Sommerpause.</p></details><details><summary>Ich habe jede Woche Spiele. Funktioniert es trotzdem?</summary><p>Ja. Die Wochen 3–6 sind für die Saison gebaut, mit klaren Regeln für Spieltage. Am Tag vor einem Spiel machst du nie „Der Wechsel“.</p></details><details><summary>Wie lange habe ich Zugriff?</summary><p>Für immer. Du bekommst per E-Mail einen Link, der auf jedem Gerät funktioniert.</p></details><details><summary>Ist das dasselbe wie die App?</summary><p>Nein, und du brauchst die App dafür nicht. Die App ist ein persönliches Programm fürs ganze Jahr, das sich jede Woche anpasst, im Abo. BREAKAWAY ist ein einziger 6-Wochen-Block mit klarem Start, klarem Ende und einem Test zu Beginn und am Schluss: eine Zahlung, und es öffnet sich im Browser.</p></details><details><summary>Und wenn es nichts für mich ist?</summary><p>Schreib uns innerhalb von 30 Tagen, und du bekommst dein Geld zurück.</p></details></div>
   <p class="pnote" style="margin-top:16px"><a href="/de/app.html?src=breakaway">Elite Hockey Drills app →</a></p>
 </div></section>
 

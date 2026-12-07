@@ -7,6 +7,8 @@ export default {
   save: 'Säästät {save}',
   perSession: 'Se on noin {per} per treeni.',
   trust: ['30 päivän rahat takaisin -takuu', 'Yksi maksu', 'Ohjelma jää sinulle'],
+  afterH: 'Kun olet maksanut',
+  after: ['Ohjelma aukeaa heti selaimessa. Ei mitään asennettavaa.', 'Linkki tulee myös sähköpostiin. Se toimii kaikilla puhelimilla ja tietokoneilla, pysyvästi.', 'Valitse tasosi ja aloituspäivä. Treeni 1 alkaa Päivän 1 testillä.'],
   stats: ['päivää', 'treeniä', 'liikettä videolla', 'testiä'],
   marquee: ['Nopeammat kolme ensimmäistä potkua', 'Kovemmat kantit', 'Kunto kolmanteen erään'],
 

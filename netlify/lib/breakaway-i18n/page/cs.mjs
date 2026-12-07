@@ -7,6 +7,8 @@ export default {
   save: 'Ušetříte {save}',
   perSession: 'To je asi {per} za trénink.',
   trust: ['30denní záruka vrácení peněz', 'Jedna platba', 'Program vám zůstane'],
+  afterH: 'Po zaplacení',
+  after: ['Program se hned otevře v prohlížeči. Nic neinstalujete.', 'Odkaz dostanete i e-mailem. Funguje na každém telefonu i počítači, napořád.', 'Vyberete úroveň a první den. Trénink 1 začíná testem Dne 1.'],
   stats: ['dní', 'tréninků', 'cviků na videu', 'testy'],
   marquee: ['Rychlejší první tři odrazy', 'Silnější hrany', 'Kondice na třetí třetinu'],
 

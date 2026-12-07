@@ -77,6 +77,12 @@ h1 span{display:block;color:var(--red)}
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13.5px;color:#C8CCD3}
 .trust li:before{content:"✓";color:var(--gold);font-weight:800;margin-right:6px}
 .pnote{margin-top:10px;font-size:13.5px;color:var(--mut)}
+.what{margin-top:16px;max-width:54ch;padding-left:12px;border-left:2px solid var(--gold);font-size:14.5px;line-height:1.45;color:#fff}
+.after{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+.after b{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.after ol{list-style:none;margin:10px 0 0;padding:0;counter-reset:af}
+.after li{position:relative;margin-top:9px;padding-left:30px;font-size:14.5px;line-height:1.45;color:#D0D3DA;counter-increment:af}
+.after li:before{content:counter(af);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;border:1px solid rgba(232,183,119,.6);color:var(--gold);font-size:11.5px;font-weight:800;line-height:20px;text-align:center}
 .giftline{margin-top:12px;font-size:14px;color:var(--gold)}
 .giftline a{color:var(--gold)}
 .payfail{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(226,87,76,.1);border:1px solid rgba(226,87,76,.35);color:#f0a8a1;font-size:14px}
@@ -348,12 +354,13 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap hgrid">
     <div>
-      <div class="kicker">🎄 6-недельная программа на новогодние каникулы · от 12 лет</div>
+      <div class="kicker">🎄 6-недельная программа вне льда на новогодние каникулы · от 12 лет</div>
       <div class="logo" aria-hidden="true"><b>BREAK</b><b class="a">AWAY</b></div>
       <h1>Все уходят на каникулы. <span>Вы уходите в отрыв.</span></h1>
       <p class="lead">Новогодние каникулы — это две недели без тренировок. Большинство игроков возвращаются медленнее. BREAKAWAY использует эти две недели, чтобы построить быстрые первые три шага, мощную работу на рёбрах коньков и мотор на третий период. Потом ещё четыре недели, чтобы превратить всё это в игровую скорость.</p>
       <div class="payfail" id="payfail" hidden>Страница оплаты не открылась. Деньги не списаны. Попробуйте ещё раз или напишите на elitehockeydrills@gmail.com.</div>
       <a class="btn" data-buy="hero" href="/api/breakaway-checkout?lang=ru&amp;src=site"><span data-cta>Начать BREAKAWAY — $49</span><svg class="ar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <p class="what">Тренировки вне льда, дома. Программа открывается в браузере на любом телефоне и компьютере. Ничего устанавливать не нужно.</p>
       <ul class="trust"><li>Возврат денег в течение 30 дней</li><li>Один платёж</li><li>Остаётся у вас навсегда</li></ul>
       <div class="cd " data-xmas><div class="cd-t">Новогодняя цена: осталось</div><div class="cd-g" data-cd><div><b data-u="0">--</b><span>дн</span></div><div><b data-u="1">--</b><span>ч</span></div><div><b data-u="2">--</b><span>мин</span></div><div><b data-u="3">--</b><span>с</span></div></div></div>
       <p class="pnote" data-xmas>Новогодняя цена — до 31 декабря. С 1 января: $69.</p>
@@ -481,6 +488,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
       <a class="btn" data-buy="price" href="/api/breakaway-checkout?lang=ru&amp;src=site"><span data-cta>Начать BREAKAWAY — $49</span><svg class="ar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="trust"><li>Возврат денег в течение 30 дней</li><li>Один платёж</li><li>Остаётся у вас навсегда</li></ul>
       <p class="pnote">🔒 Безопасная оплата через Stripe · Apple Pay и карты</p>
+      <div class="after"><b>После оплаты</b><ol><li>Программа сразу откроется в браузере. Ничего устанавливать не нужно.</li><li>Ссылка придёт и на почту. Она работает на любом телефоне и компьютере, навсегда.</li><li>Выберите уровень и первый день. Занятие 1 начинается с теста дня 1.</li></ol></div>
     </div>
   </div>
 </div></section>
@@ -508,7 +516,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
 <section><div class="wrap">
   <div class="k rv"><i>08</i>Вопросы</div>
   <h2 class="rv">Вопросы</h2>
-  <div class="faq"><details><summary>Для кого это?</summary><p>Для хоккеистов от 12 лет — от детских команд до любительских лиг для взрослых. Уровень выбирается внутри: 12–14, 15–18 или 19+. Младше 12? Эта программа слишком тяжёлая. В приложении есть программа для 9–11 лет.</p></details><details><summary>Что нужно?</summary><p>Место на полу, стена, эспандер и пара гантелей (подойдёт рюкзак с книгами). Пригодятся 10 м свободного места для спринтов, а если их нет, у каждого спринта есть замена. Для одного теста нужен турник: подойдёт турник на площадке или в зале.</p></details><details><summary>Можно начать после праздников?</summary><p>Да, в любой день. Недели 1–2 работают лучше всего, когда льда меньше: каникулы, неделя без игр или межсезонье.</p></details><details><summary>У меня игры каждую неделю. Это всё равно работает?</summary><p>Да. Недели 3–6 построены под сезон, с чёткими правилами для игровых дней. Накануне игры «Смену» не делают никогда.</p></details><details><summary>Как долго программа будет у меня?</summary><p>Навсегда. Вы получите ссылку на почту, и она работает на любом устройстве.</p></details><details><summary>Это то же самое, что приложение?</summary><p>Нет. Приложение — это личная программа на весь год, которая меняется каждую неделю. BREAKAWAY — один 6-недельный блок со стартом, финишем и тестом в начале и в конце.</p></details><details><summary>А если не подойдёт?</summary><p>Напишите нам в течение 30 дней, и мы вернём деньги.</p></details></div>
+  <div class="faq"><details><summary>Для кого это?</summary><p>Для хоккеистов от 12 лет — от детских команд до любительских лиг для взрослых. Уровень выбирается внутри: 12–14, 15–18 или 19+. Младше 12? Эта программа слишком тяжёлая. В приложении есть программа для 9–11 лет.</p></details><details><summary>Что нужно?</summary><p>Место на полу, стена, эспандер и пара гантелей (подойдёт рюкзак с книгами). Пригодятся 10 м свободного места для спринтов, а если их нет, у каждого спринта есть замена. Для одного теста нужен турник: подойдёт турник на площадке или в зале.</p></details><details><summary>Как я получу программу?</summary><p>Сразу после оплаты программа откроется в браузере на телефоне, планшете или компьютере. Ничего устанавливать не нужно, приложение тоже не нужно. Ссылка придёт и на почту, так что программу можно открыть на любом устройстве.</p></details><details><summary>Можно начать после праздников?</summary><p>Да, в любой день. Недели 1–2 работают лучше всего, когда льда меньше: каникулы, неделя без игр или межсезонье.</p></details><details><summary>У меня игры каждую неделю. Это всё равно работает?</summary><p>Да. Недели 3–6 построены под сезон, с чёткими правилами для игровых дней. Накануне игры «Смену» не делают никогда.</p></details><details><summary>Как долго программа будет у меня?</summary><p>Навсегда. Вы получите ссылку на почту, и она работает на любом устройстве.</p></details><details><summary>Это то же самое, что приложение?</summary><p>Нет, и приложение для неё не нужно. Приложение — это личная программа на весь год, которая меняется каждую неделю, по подписке. BREAKAWAY — один 6-недельный блок со стартом, финишем и тестом в начале и в конце: один платёж, и программа открывается в браузере.</p></details><details><summary>А если не подойдёт?</summary><p>Напишите нам в течение 30 дней, и мы вернём деньги.</p></details></div>
   <p class="pnote" style="margin-top:16px"><a href="/ru/app.html?src=breakaway">Elite Hockey Drills app →</a></p>
 </div></section>
 

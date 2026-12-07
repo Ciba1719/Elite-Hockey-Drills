@@ -7,6 +7,8 @@ export default {
   save: 'Du sparar {save}',
   perSession: 'Det blir ungefär {per} per pass.',
   trust: ['Pengarna tillbaka inom 30 dagar', 'En betalning', 'Ditt för alltid'],
+  afterH: 'När du har betalat',
+  after: ['Programmet öppnas direkt i webbläsaren. Inget att installera.', 'Länken kommer också via e-post. Den funkar på alla mobiler och datorer, för alltid.', 'Välj din nivå och din första dag. Pass 1 börjar med Dag 1-testet.'],
   stats: ['dagar', 'pass', 'övningar på video', 'tester'],
   marquee: ['Snabbare tre första skär', 'Mer kraft i sidled', 'En motor för tredje perioden'],
 
