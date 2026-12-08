@@ -25,7 +25,7 @@ const page = (clientSecret, pk, priceText, prog) => `<!doctype html><html lang="
 <meta name="theme-color" content="#070708" />
 <meta name="robots" content="noindex" />
 <title>Checkout — Elite Hockey Drills</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="/assets/fonts/fonts.css" rel="stylesheet" />
 <script src="https://js.stripe.com/v3/"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
@@ -84,7 +84,7 @@ function errorResponse(prog) {
 <meta name="theme-color" content="#070708" />
 <meta name="robots" content="noindex" />
 <title>Checkout — Elite Hockey Drills</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="/assets/fonts/fonts.css" rel="stylesheet" />
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 body{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#070708;color:#ECEDEF;font-family:'Inter Tight',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;padding:32px 22px;text-align:center}

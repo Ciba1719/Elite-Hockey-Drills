@@ -13,9 +13,9 @@ const html = (s, status = 200, extra = {}) => new Response(s, { status, headers:
 function card(lang, code) {
   const t = T[lang];
   const display = lang === 'ru' ? "'Oswald'" : "'Bebas Neue'";
-  const fonts = lang === 'ru' ? 'family=Oswald:wght@500;600&family=Inter+Tight:wght@400;600;800' : 'family=Bebas+Neue&family=Inter+Tight:wght@400;600;800';
+  const fonts = lang === 'ru' ? 'breakaway-ru-program.css' : 'breakaway.css'; // the site's own font files (see _build_fonts.mjs)
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>BREAKAWAY — ${esc(t.cardSub)}</title><link href="https://fonts.googleapis.com/css2?${fonts}&display=swap" rel="stylesheet">
+<title>BREAKAWAY — ${esc(t.cardSub)}</title><link href="/assets/fonts/${fonts}" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{background:#eee;font-family:'Inter Tight',Arial,sans-serif;color:#111;padding:20px}
 .bar{text-align:center;margin-bottom:16px}.bar button{font:inherit;font-weight:800;padding:12px 22px;border-radius:100px;border:0;background:#111;color:#fff;cursor:pointer}
@@ -24,7 +24,7 @@ function card(lang, code) {
 .logo{font-family:${display},sans-serif;font-size:64px;line-height:.9;letter-spacing:.01em}.logo span{color:#E2574C}
 .sub{margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#8a6a2f}
 .line{margin-top:18px;font-size:15px;line-height:1.5}
-.fill{display:grid;grid-template-columns:auto 1fr;gap:14px 12px;margin-top:22px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.fill{display:grid;grid-template-columns:auto 1fr;gap:14px 12px;margin-top:22px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
 .fill i{border-bottom:1.5px solid #111;display:block;height:18px}
 .how{margin-top:24px;font-size:14px}.code{margin-top:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:30px;font-weight:800;letter-spacing:.1em;border:2px dashed #111;border-radius:12px;padding:12px;text-align:center}
 .foot{margin-top:16px;font-size:11px;color:#666;text-align:center}

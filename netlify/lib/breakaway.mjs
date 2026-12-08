@@ -190,7 +190,7 @@ export const programLink = (origin, lang, token) => `${origin}/breakaway/program
 // track: false leaves Google Analytics off the page (for a page whose address carries a personal link).
 export function shell({ lang, title, body, gtagEvent = '', track = true }) {
   const display = lang === 'ru' ? "'Oswald'" : "'Bebas Neue'";
-  const fonts = lang === 'ru' ? 'family=Oswald:wght@500;600&family=Inter+Tight:wght@400;600;700;800' : 'family=Bebas+Neue&family=Inter+Tight:wght@400;600;700;800';
+  const fonts = lang === 'ru' ? 'breakaway-ru-program.css' : 'breakaway.css'; // the site's own font files (see _build_fonts.mjs)
   const ga = track ? `
 <script async src="/assets/visits.js"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JH623WRMN8');${gtagEvent}</script>` : '';
@@ -198,7 +198,7 @@ export function shell({ lang, title, body, gtagEvent = '', track = true }) {
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="robots" content="noindex" />
 <meta name="theme-color" content="#070708" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 <title>${esc(title)}</title>
-<link href="https://fonts.googleapis.com/css2?${fonts}&display=swap" rel="stylesheet" />
+<link href="/assets/fonts/${fonts}" rel="stylesheet" />
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:#070708;color:#ECEDEF;font-family:'Inter Tight',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}

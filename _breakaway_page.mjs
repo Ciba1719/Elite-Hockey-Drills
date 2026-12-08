@@ -44,7 +44,7 @@ export function page(lang) {
   const url = `https://elitehockeydrills.com${salesPath(lang)}`;
   const ru_ = lang === 'ru';
   const display = ru_ ? "'Oswald'" : "'Bebas Neue'";
-  const fonts = ru_ ? 'family=Oswald:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700;800' : 'family=Bebas+Neue&family=Inter+Tight:wght@400;500;600;700;800';
+  const fonts = ru_ ? 'breakaway-ru.css' : 'breakaway.css'; // the site's own font files (see _build_fonts.mjs)
   const phone = `/assets/breakaway/phone-${lang}.webp`;
   const phone2 = `/assets/breakaway/shift-${lang}.webp`;
   const per = { x: money(lang, p.xmas / SESSIONS), r: money(lang, p.regular / SESSIONS) };
@@ -103,8 +103,7 @@ ${alternates}
 <link rel="alternate" hreflang="x-default" href="https://elitehockeydrills.com/breakaway" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?${fonts}&display=swap" rel="stylesheet" />
+<link href="/assets/fonts/${fonts}" rel="stylesheet" />
 <link rel="preload" as="image" href="/assets/breakaway/hero-poster.jpg" />
 <style>
 :root{--bg:#070708;--card:#0E0E13;--line:#22222b;--fg:#ECEDEF;--mut:#9DA2AC;--dim:#5A5F6B;--gold:#E8B777;--ice:#5DB4E5;--red:#E2574C;--disp:${display},'Arial Narrow',sans-serif}
