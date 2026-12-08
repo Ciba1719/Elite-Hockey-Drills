@@ -620,6 +620,16 @@ function client(D) {
   var ev = function (n, o) { try { var p = { page_lang: D.L }; for (var k in (o || {})) p[k] = o[k]; gtag('event', n, p); } catch (e) {} };
   var q = new URLSearchParams(location.search);
   var src = (q.get('src') || (doc.referrer.indexOf('instagram') > -1 ? 'ig' : 'site')).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40) || 'site';
+  // One anonymous count of this page being opened, by language and link tag (no cookie, nothing
+  // about the visitor): netlify/functions/breakaway-hit.mjs. Coming back from the payment page
+  // (back=1, pay=failed) is not a new visit.
+  try {
+    if (!q.get('back') && !q.get('pay')) {
+      var hit = JSON.stringify({ lang: D.L, src: src });
+      if (navigator.sendBeacon) navigator.sendBeacon('/api/breakaway-hit', hit);
+      else fetch('/api/breakaway-hit', { method: 'POST', body: hit, keepalive: true });
+    }
+  } catch (e) {}
   var now = Date.now(), xmas = now < D.END, price = xmas ? D.P.x : D.P.r;
   var fill = function (s, v) { return String(s).replace(/\{(\w+)\}/g, function (_, k) { return v[k] == null ? '' : v[k]; }); };
   var seen = {};
@@ -636,7 +646,7 @@ function client(D) {
   ev('view_item', { currency: D.cur, value: parseFloat(price.replace(/[^0-9,.]/g, '').replace(',', '.')) || 0, items: [{ item_id: 'breakaway', item_name: 'BREAKAWAY' }], link_source: src });
   ev('breakaway_page_view', { link_source: src });
   $$('[data-buy]').forEach(function (a) {
-    a.href = '/api/breakaway-checkout?lang=' + D.L + '&src=' + encodeURIComponent(src);
+    a.href = '/api/breakaway-checkout?lang=' + D.L + '&src=' + encodeURIComponent(src) + '&place=' + encodeURIComponent(a.getAttribute('data-buy') || '');
     a.addEventListener('click', function () {
       ev('begin_checkout', { currency: D.cur, items: [{ item_id: 'breakaway', item_name: 'BREAKAWAY' }], link_source: src });
       ev('breakaway_buy_click', { place: a.getAttribute('data-buy'), link_source: src });

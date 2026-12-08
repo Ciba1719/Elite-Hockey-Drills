@@ -5,17 +5,24 @@ import { stripe } from '../lib/paywall.mjs';
 import { T, pickLang, priceNow, salesPath, cleanSrc } from '../lib/breakaway.mjs';
 
 export const config = { path: '/api/breakaway-checkout' };
+const CRAWLER = /googlebot|bingbot|yandex|duckduckbot|baiduspider|applebot|ahrefs|semrush|mj12bot|dotbot|petalbot|bytespider|gptbot|claudebot|ccbot|facebookexternalhit|headlesschrome|crawler|spider/i;
 
 export function makeHandler({ stripeImpl = stripe, env = process.env, now = () => Date.now() } = {}) {
   return async (req) => {
     const url = new URL(req.url);
     let lang = url.searchParams.get('lang');
     let src = url.searchParams.get('src');
+    let place = url.searchParams.get('place');
     if (req.method === 'POST') {
-      try { const f = await req.formData(); lang = f.get('lang') || lang; src = f.get('src') || src; } catch { /* use the query */ }
+      try { const f = await req.formData(); lang = f.get('lang') || lang; src = f.get('src') || src; place = f.get('place') || place; } catch { /* use the query */ }
     }
     lang = pickLang(lang);
     src = cleanSrc(src);
+    // which buy button on the page (hero, price card...). Only for the owner's morning summary.
+    place = String(place || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24);
+    // A search engine that follows the pay link opens a payment page too. It is let through
+    // (never risk a real buyer), only marked, so the summary does not count it as a buy press.
+    const bot = CRAWLER.test(req.headers.get('user-agent') || '');
     const p = priceNow(lang, now());
     const back = `${url.origin}${salesPath(lang)}`;
     try {
@@ -34,9 +41,11 @@ export function makeHandler({ stripeImpl = stripe, env = process.env, now = () =
         'metadata[lang]': lang,
         'metadata[src]': src,
         'metadata[price]': p.xmas ? 'xmas' : 'regular',
+        ...(place ? { 'metadata[place]': place } : {}),
+        ...(bot ? { 'metadata[bot]': '1' } : {}),
         allow_promotion_codes: 'true',
         success_url: `${url.origin}/breakaway/thanks?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${back}?src=${src}`,
+        cancel_url: `${back}?src=${src}&back=1`, // back=1: came back from the payment page, not a new visit
       });
       return Response.redirect(session.url, 303);
     } catch (e) {
