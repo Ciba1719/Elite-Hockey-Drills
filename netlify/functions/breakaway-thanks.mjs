@@ -25,10 +25,12 @@ export function makeHandler({ stripeImpl = stripe, env = process.env, stores = (
       return new Response(shell({ lang, title: t.thTitle, body }), { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store' } });
     }
     const { buyers, codes } = stores();
-    const rec = await recordBreakaway({ buyers, codes, email, sid, lang });
+    const rec = await recordBreakaway({ buyers, codes, email, sid, lang, secret: env.COOKIE_SECRET });
     const longToken = await makeToken(env.COOKIE_SECRET, email, YEAR * 10);
     const shortToken = await makeToken(env.COOKIE_SECRET, email, YEAR);
-    const open = programLink(url.origin, lang, longToken).replace(url.origin, '');
+    // The button also carries the payment's id: if the record we just saved cannot be read for a
+    // moment, the program page checks the payment with Stripe itself, so a buyer is never locked out.
+    const open = `${programLink(url.origin, lang, longToken).replace(url.origin, '')}&session_id=${encodeURIComponent(sid)}`;
     const value = (s.amount_total || 0) / 100;
     const cur = String(s.currency || 'usd').toUpperCase();
     const ev = `try{var k='bk_purchase_${sid.slice(-12)}';if(!localStorage.getItem(k)){gtag('event','purchase',{transaction_id:${JSON.stringify(sid)},value:${value},currency:'${cur}',items:[{item_id:'breakaway',item_name:'BREAKAWAY',price:${value},quantity:1}],src:${JSON.stringify(String(s.metadata?.src || ''))}});localStorage.setItem(k,'1');}}catch(e){}`;

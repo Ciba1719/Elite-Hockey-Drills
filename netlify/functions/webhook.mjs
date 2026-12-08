@@ -46,7 +46,7 @@ export default async (req) => {
       if (s.payment_status === 'paid' && email) {
         try {
           const lang = s.metadata?.lang;
-          const rec = await recordBreakaway({ buyers: getStore('buyers'), codes: getStore({ name: 'breakaway-codes', consistency: 'strong' }), email, sid: s.id, lang });
+          const rec = await recordBreakaway({ buyers: getStore('buyers'), codes: getStore({ name: 'breakaway-codes', consistency: 'strong' }), email, sid: s.id, lang, secret: process.env.COOKIE_SECRET });
           const origin = process.env.SITE_URL || new URL(req.url).origin;
           const token = await makeToken(process.env.COOKIE_SECRET, email, 60 * 60 * 24 * 365 * 10);
           await sendBreakawayEmail({ to: email, lang: rec.lang, link: programLink(origin, rec.lang, token), code: rec.code });

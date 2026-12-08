@@ -2,7 +2,7 @@
 // access, gift codes, webhook. Stripe and Resend are fakes; storage is a Map.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { T, LANGS, PRICE, XMAS_END, priceNow, seal, unseal, normCode, newCode, recordBreakaway, ownsBreakaway, mailHtml, mailText } from '../netlify/lib/breakaway.mjs';
+import { T, LANGS, PRICE, XMAS_END, priceNow, seal, unseal, normCode, newCode, codeFor, recordBreakaway, ownsBreakaway, mailHtml, mailText } from '../netlify/lib/breakaway.mjs';
 import { makeToken, COOKIE_NAME } from '../netlify/lib/paywall.mjs';
 import { makeHandler as checkout } from '../netlify/functions/breakaway-checkout.mjs';
 import { makeHandler as thanks } from '../netlify/functions/breakaway-thanks.mjs';
@@ -106,6 +106,7 @@ test('thanks page: records buyer once, shows code, sets cookie, GA purchase', as
   assert.ok(body.includes(rec.code));
   assert.ok(body.includes("gtag('event','purchase'"));
   assert.ok(body.includes('lang=cs'));
+  assert.ok(body.includes('&amp;session_id=cs_test_1'), 'the open button also carries the payment id');
   assert.ok(body.includes(T.cs.thWeekly), 'says the weekly emails are coming');
   await h(req('/breakaway/thanks?session_id=cs_test_1'));
   assert.equal(JSON.parse(buyers.map.get('buyer:buyer@example.com:breakaway')).code, rec.code, 'same code on reload');
@@ -144,6 +145,50 @@ test('program: locked without access, opens with link, cookie or gift code', asy
   const fake = await makeToken(ENV.COOKIE_SECRET, 'code:BRK-AAAA-AAAA');
   r = await h(req('/breakaway/program', { headers: { cookie: `bk_gift=${fake}` } }));
   assert.equal(r.status, 403);
+});
+
+test('gift code: the thank-you page and the webhook come to the same code, even in the same moment', async () => {
+  const buyers = mem(), codes = mem();
+  const who = { buyers, codes, email: 'a@b.c', sid: 'cs_live_same', lang: 'en', secret: 's' };
+  // both start before either has saved anything: the old random code gave two different codes here
+  const [a, b] = await Promise.all([recordBreakaway(who), recordBreakaway(who)]);
+  assert.equal(a.code, b.code);
+  assert.match(a.code, /^BRK-[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+  assert.equal(codes.map.size, 1, 'one payment, one code');
+  assert.equal(JSON.parse(buyers.map.get('buyer:a@b.c:breakaway')).code, a.code);
+  assert.notEqual(await codeFor('s', 'cs_live_same'), await codeFor('other-secret', 'cs_live_same'), 'cannot be worked out without the secret');
+  assert.notEqual(await codeFor('s', 'cs_live_same'), await codeFor('s', 'cs_live_other'));
+});
+
+test('a second payment with the same email gets its own gift code; the first one stays', async () => {
+  const buyers = mem(), codes = mem();
+  const who = { buyers, codes, email: 'a@b.c', lang: 'en', secret: 's' };
+  const one = await recordBreakaway({ ...who, sid: 'cs_1' });
+  const two = await recordBreakaway({ ...who, sid: 'cs_2' });
+  assert.notEqual(one.code, two.code);
+  assert.equal(codes.map.size, 2);
+  assert.equal(JSON.parse(buyers.map.get('buyer:a@b.c:breakaway')).code, one.code, 'the first code is still the main one');
+  assert.equal((await recordBreakaway({ ...who, sid: 'cs_2' })).code, two.code, 'the second thank-you page shows its own code on reload');
+  assert.equal((await recordBreakaway({ ...who, sid: 'cs_1' })).code, one.code);
+  assert.equal(codes.map.size, 2, 'reloads make no new codes');
+  const h = gift({ env: ENV, codesStore: () => codes });
+  for (const c of [one.code, two.code]) {
+    const fd = new FormData(); fd.set('c', c); fd.set('l', 'en');
+    assert.equal((await h(req('/redeem-breakaway', { method: 'POST', body: fd }))).status, 303, 'both codes open the program');
+  }
+});
+
+test('program: the button on the thank-you page opens it even if the saved record cannot be read', async () => {
+  const codes = mem();
+  const blind = { get: async () => null, setJSON: async () => {} }; // storage that never answers
+  const sealed = { en: await seal(ENV.COOKIE_SECRET, '<html>EN PROGRAM</html>') };
+  const h = program({ env: ENV, sealed, stores: () => ({ buyers: blind, codes }), stripeImpl: async () => paid({ metadata: { kind: 'breakaway', lang: 'en' } }) });
+  const tok = await makeToken(ENV.COOKIE_SECRET, 'buyer@example.com');
+  let r = await h(req(`/breakaway/program?lang=en&t=${tok}`));
+  assert.equal(r.status, 403, 'the link alone is not enough when the record is missing');
+  r = await h(req(`/breakaway/program?lang=en&t=${tok}&session_id=cs_test_1`));
+  assert.equal(r.status, 200);
+  assert.equal(await r.text(), '<html>EN PROGRAM</html>');
 });
 
 test('redeem: good code sets the gift cookie and opens the program; bad code does not', async () => {

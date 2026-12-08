@@ -104,12 +104,36 @@ export async function codeIsGood(codes, code, ownerSha = OWNER_CODE_SHA256) {
   if (await isOwnerCode(code, ownerSha)) return true;
   return !!(await codes.get(`code:${code}`, { type: 'json' }).catch(() => null));
 }
-// Records the purchase once and returns the buyer record (with its gift code).
-export async function recordBreakaway({ buyers, codes, email, sid, lang }) {
+// The gift code of one payment is worked out from the payment itself (its Stripe session id and
+// the site's secret). The thank-you page and Stripe's webhook arrive in the same second and both
+// record the purchase: this way they always come to the SAME code. (A random code could end up
+// different on the thank-you page and in the email.) Nobody can work a code out without the secret.
+export async function codeFor(secret, sid) {
+  if (!secret || !sid) return newCode();
+  const hk = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const d = new Uint8Array(await crypto.subtle.sign('HMAC', hk, new TextEncoder().encode(`breakaway-code:${sid}`)));
+  const c = [...d.subarray(0, 8)].map((b) => ALPHA[b % ALPHA.length]).join('');
+  return `BRK-${c.slice(0, 4)}-${c.slice(4)}`;
+}
+// Records the purchase once and returns the buyer record (with the gift code of THIS payment).
+// A second payment with the same email (a second player) gets its own code: the first one stays
+// the record's main code, the others are listed in `more`.
+export async function recordBreakaway({ buyers, codes, email, sid, lang, secret = process.env.COOKIE_SECRET }) {
   const key = `buyer:${email}:${ID}`;
   const old = await buyers.get(key, { type: 'json' }).catch(() => null);
-  if (old && old.code) return old;
-  const code = newCode();
+  if (old && old.code) {
+    if (!sid || old.sid === sid) return old;
+    const again = (old.more || []).find((m) => m.sid === sid);
+    if (again) return { ...old, code: again.code };
+    const code = await codeFor(secret, sid);
+    if (code === old.code) return old;
+    const t = Date.now();
+    await codes.setJSON(`code:${code}`, { email, lang: pickLang(lang), t });
+    const rec = { ...old, more: [...(old.more || []), { sid, code, t }] };
+    await buyers.setJSON(key, rec);
+    return { ...rec, code };
+  }
+  const code = await codeFor(secret, sid);
   const rec = { sid, program: ID, t: Date.now(), lang: pickLang(lang), code };
   await codes.setJSON(`code:${code}`, { email, lang: rec.lang, t: rec.t });
   await buyers.setJSON(key, rec);

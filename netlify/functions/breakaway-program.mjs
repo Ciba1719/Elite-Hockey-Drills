@@ -50,7 +50,7 @@ export function makeHandler({
         const s = await stripeImpl(env.STRIPE_SECRET_KEY, 'GET', `checkout/sessions/${sid}`);
         const e = (s.customer_details?.email || '').trim().toLowerCase();
         if (s.payment_status === 'paid' && s.metadata?.kind === 'breakaway' && e) {
-          await recordBreakaway({ buyers, codes, email: e, sid, lang: s.metadata?.lang });
+          await recordBreakaway({ buyers, codes, email: e, sid, lang: s.metadata?.lang, secret: env.COOKIE_SECRET });
           email = e; ok = true;
         }
       } catch (e) { console.error('[breakaway-program] stripe', e.message); }
