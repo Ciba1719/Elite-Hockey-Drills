@@ -81,7 +81,8 @@
     'button:hover{background:#262630}' +
     'button:focus-visible,a:focus-visible{outline:2px solid #8ED0F5;outline-offset:2px}' +
     '.d{margin:0}' +
-    '@media (min-width:720px){.w{left:20px;right:auto;bottom:20px}.c{width:430px}}';
+    // On a computer it sits bottom right: the pages keep their headline and buy button on the left.
+    '@media (min-width:720px){.w{left:auto;right:20px;bottom:20px}.c{width:430px}}';
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
