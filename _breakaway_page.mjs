@@ -600,7 +600,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
 </main>
 <footer class="wrap" id="lang">
   <div>${esc(t.langs)}: ${langNav}</div>
-  <div><a href="${homeLink(lang)}">elitehockeydrills.com</a> · <a href="mailto:elitehockeydrills@gmail.com">elitehockeydrills@gmail.com</a> · <a href="/terms.html">Terms</a> · <a href="${lang === 'en' ? '/privacy.html' : `/${lang}/privacy.html`}">Privacy</a></div>
+  <div><a href="${homeLink(lang)}">elitehockeydrills.com</a> · <a href="mailto:elitehockeydrills@gmail.com">elitehockeydrills@gmail.com</a> · <a href="${lang === 'en' ? '/terms.html' : `/${lang}/terms.html`}">Terms</a> · <a href="${lang === 'en' ? '/privacy.html' : `/${lang}/privacy.html`}">Privacy</a></div>
   <div>© Elite Hockey Drills</div>
 </footer>
 <div class="bar" id="bar"><div class="cdl" data-xmas><span>${esc(x.cdTitle)}</span> <span data-cdl></span></div>${buy('bar')}</div>
