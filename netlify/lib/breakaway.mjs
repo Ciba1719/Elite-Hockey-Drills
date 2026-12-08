@@ -192,7 +192,7 @@ export function shell({ lang, title, body, gtagEvent = '', track = true }) {
   const display = lang === 'ru' ? "'Oswald'" : "'Bebas Neue'";
   const fonts = lang === 'ru' ? 'family=Oswald:wght@500;600&family=Inter+Tight:wght@400;600;700;800' : 'family=Bebas+Neue&family=Inter+Tight:wght@400;600;700;800';
   const ga = track ? `
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JH623WRMN8"></script>
+<script async src="/assets/visits.js"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JH623WRMN8');${gtagEvent}</script>` : '';
   return `<!doctype html><html lang="${lang}"><head>${ga}
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="robots" content="noindex" />

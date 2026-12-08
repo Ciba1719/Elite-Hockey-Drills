@@ -326,7 +326,7 @@ test('the stop page: opening the link stops nothing; the button stops; it can be
   const body = await get.text();
   assert.match(body, /Stoppa veckomejlen\?/);
   assert.match(body, /<form method="post">/);
-  assert.ok(!/googletagmanager/.test(body), 'no analytics on a page whose address is personal');
+  assert.ok(!/googletagmanager|visits\.js|gtag\(/.test(body), 'no analytics on a page whose address is personal');
   assert.equal(await w.coach.get('off:pat@example.test'), null, 'a scanner that opens the link stops nothing');
   // what a mail app's own unsubscribe button sends
   const post = await h(req(url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'List-Unsubscribe=One-Click' }));

@@ -329,7 +329,7 @@ function page(lang) {
 <html lang="${lang}">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JH623WRMN8"></script>
+  <script async src="/assets/visits.js"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}

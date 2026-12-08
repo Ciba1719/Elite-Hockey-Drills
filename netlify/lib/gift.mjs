@@ -226,7 +226,7 @@ export function thanksPage({ lang, codes, email, emailed, session }) {
     transaction_id: session.id, value: Number(session.amount_total || 0) / 100, currency: String(session.currency || '').toUpperCase(),
     items: [{ item_id: 'gift_year', item_name: 'Gift: one year of the app', quantity: codes.length }],
   } : null;
-  const head = `<script async src="https://www.googletagmanager.com/gtag/js?id=G-JH623WRMN8"></script>
+  const head = `<script async src="/assets/visits.js"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JH623WRMN8');${purchase ? `gtag('event','purchase',${JSON.stringify(purchase).replace(/</g, '\\u003c')});` : ''}</script>
 `;
   return shell(lang, `${t.thanksH} Elite Hockey Drills`, `<main>
