@@ -8,7 +8,7 @@ program.html
 program.pdf
 program.data.js
 program.css
-fonts.css
+/fonts.css
 
 # The other 4 age-group deliverables — also paid, served only via /program after
 # payment (from Netlify Blobs). Must NOT ship as public static files.
