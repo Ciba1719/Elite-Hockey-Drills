@@ -91,16 +91,25 @@
     if (!host) return;
     last = new Date().getTime();
     var h = window.innerHeight, r0 = card.getBoundingClientRect();
-    var x = Math.round(r0.left + r0.width / 2), top = h, i, el, r;
+    // A pinned bar can be narrower than the screen and float a few pixels above the edge:
+    // look under the card's left end, middle and right end, at three heights.
+    var xs = [Math.round(r0.left + 12), Math.round(r0.left + r0.width / 2), Math.round(r0.right - 12)];
+    var ys = [3, 14, 30], top = h, i, j, k, el, r, best;
     host.style.display = 'none';
     try {
       for (i = 0; i < 3; i++) {
-        // a pinned bar often floats a few pixels above the edge: look at three heights
-        el = fixedAt(x, top - 3) || fixedAt(x, top - 14) || fixedAt(x, top - 30);
-        if (!el) break;
-        r = el.getBoundingClientRect();
-        if (r.height > h * 0.3 || r.top >= top || r.bottom < top - 44) break;
-        top = r.top;
+        best = null;
+        for (j = 0; j < xs.length; j++) {
+          for (k = 0; k < ys.length; k++) {
+            el = fixedAt(xs[j], top - ys[k]);
+            if (!el) continue;
+            r = el.getBoundingClientRect();
+            if (r.height > h * 0.3 || r.top >= top || r.bottom < top - 44) continue;
+            if (best === null || r.top < best) best = r.top;
+          }
+        }
+        if (best === null) break;
+        top = best;
       }
     } catch (e) {}
     host.style.display = '';
