@@ -194,4 +194,17 @@
       el = el.parentNode;
     }
   });
+
+  // ---------- the Christmas card (BREAKAWAY) ----------
+  // It lives in its own file, assets/xmas.js (built by _build_breakaway_strip.mjs), which decides
+  // on which pages it shows and waits for the question above. It does nothing after the Christmas
+  // price ends (1 January 2027, 05:00 UTC); from then on this block can be deleted.
+  if (new Date().getTime() < 1798779600000) {
+    try {
+      var x = document.createElement('script');
+      x.async = true;
+      x.src = '/assets/xmas.js';
+      (document.head || document.documentElement).appendChild(x);
+    } catch (e) {}
+  }
 })();

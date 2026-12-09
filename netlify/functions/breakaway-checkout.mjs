@@ -28,7 +28,7 @@ export function makeHandler({ stripeImpl = stripe, env = process.env, now = () =
     const p = priceNow(lang, now());
     const back = `${url.origin}${salesPath(lang)}`;
     try {
-      const session = await stripeImpl(env.STRIPE_SECRET_KEY, 'POST', 'checkout/sessions', {
+      const params = {
         mode: 'payment',
         locale: lang,
         submit_type: 'pay',
@@ -49,7 +49,18 @@ export function makeHandler({ stripeImpl = stripe, env = process.env, now = () =
         allow_promotion_codes: 'true',
         success_url: `${url.origin}/breakaway/thanks?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${back}?src=${src}&back=1`, // back=1: came back from the payment page, not a new visit
-      });
+      };
+      // Under the Pay button: the same promise as on the sales page ("One payment. Yours to keep.
+      // 30-day money back."), at the moment somebody decides. If Stripe ever refuses that extra
+      // line, the payment page is opened without it: a buyer must never be stopped by a sentence.
+      const make = (extra) => stripeImpl(env.STRIPE_SECRET_KEY, 'POST', 'checkout/sessions', { ...params, ...extra });
+      let session;
+      try {
+        session = await make({ 'custom_text[submit][message]': T[lang].priceAfter });
+      } catch (e) {
+        console.error(`[breakaway-checkout] with the line under the button: ${e?.message || e}`);
+        session = await make({});
+      }
       return Response.redirect(session.url, 303);
     } catch (e) {
       console.error(`[breakaway-checkout] ${e?.message || e}`);
