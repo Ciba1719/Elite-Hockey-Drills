@@ -52,6 +52,8 @@ function band() {
     const nl = html.includes('\r\n') ? '\r\n' : '\n';
     const buyHref = `/api/breakaway-checkout?lang=${lang}&amp;src=home_band`;
     const swap = `<script>(function(){if(Date.now()<${XMAS_END})return;var r=${js(fill(t.cta, { price: p.rl }))};document.querySelectorAll('[data-bk-cta]').forEach(function(e){e.textContent=r;});document.querySelectorAll('[data-bk-p]').forEach(function(e){e.textContent=${js(p.rl)};});document.querySelectorAll('[data-bk-xmas]').forEach(function(e){e.hidden=true;});})();</script>`;
+    // a press made by hand marks itself (tap=1); a search robot that only follows the link does not
+    const tapJs = `<script>(function(){document.querySelectorAll('a.bk-buy').forEach(function(a){var m=function(){if(a.href.indexOf('tap=1')<0)a.href+='&tap=1';};['pointerdown','touchstart','mousedown','keydown','click'].forEach(function(n){a.addEventListener(n,m);});});})();</script>`;
     const bandHtml = [
       '<!-- BK-BAND start: BREAKAWAY section, built by _build_breakaway_page.mjs --band -->',
       '<section class="bk-band" id="breakaway">',
@@ -87,12 +89,13 @@ function band() {
       `<h2 class="display bk-h">${esc(t.h1a)}<b>${esc(t.h1b)}</b></h2>`,
       `<p class="bk-what">${esc(t.bandWhat)}</p>`,
       `<p class="bk-price" data-bk-xmas>${esc(fill(t.priceUnder, { regular: p.rl }))}</p>`,
-      `<div class="bk-ctas"><a class="bk-buy" href="${buyHref}" data-place="home_band_buy"><span data-bk-cta>${esc(fill(t.cta, { price: p.xl }))}</span> <span aria-hidden="true">&rarr;</span></a><a class="bk-more" href="${sp}?src=home_band" data-place="home_band_more">${esc(t.insideH)} &rarr;</a></div>`,
+      `<div class="bk-ctas"><a class="bk-buy" rel="nofollow" href="${buyHref}" data-place="home_band_buy"><span data-bk-cta>${esc(fill(t.cta, { price: p.xl }))}</span> <span aria-hidden="true">&rarr;</span></a><a class="bk-more" href="${sp}?src=home_band" data-place="home_band_more">${esc(t.insideH)} &rarr;</a></div>`,
       `<p class="bk-gift">${esc(t.giftLine)}</p>`,
       '</div>',
       `<a class="bk-shot" href="${sp}?src=home_band" data-place="home_band_phone"><img src="/assets/breakaway/phone-${lang}.webp" alt="${esc(t.insideAlt)}" width="780" height="1688" loading="lazy" decoding="async" /></a>`,
       '</div></div>',
       swap,
+      tapJs,
       '</section>',
       '<!-- BK-BAND end -->',
     ].join(nl);

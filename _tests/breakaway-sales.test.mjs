@@ -112,7 +112,7 @@ test('the feed lists BREAKAWAY payment pages with their source and no personal d
   for (const bad of ['buyer@example.com', 'Real Name', 'pi_1']) assert.ok(!text.includes(bad), bad);
   const j = JSON.parse(text);
   assert.equal(j.sessions.length, 2);
-  assert.deepEqual(j.sessions[0], { id: '3D4e5F6g7H8'.slice(-10), t: 1796700000, paidAt: 1796700300, status: 'complete', paid: true, amount: 4900, cur: 'usd', refunded: 0, settled: { amount: 17995, fee: 842, net: 17153, cur: 'aed' }, discount: 0, src: 'email_bk1_adults', lang: 'en', place: 'hero', price: 'xmas', bot: false, country: 'CA' });
+  assert.deepEqual(j.sessions[0], { id: '3D4e5F6g7H8'.slice(-10), t: 1796700000, paidAt: 1796700300, status: 'complete', paid: true, amount: 4900, cur: 'usd', refunded: 0, settled: { amount: 17995, fee: 842, net: 17153, cur: 'aed' }, discount: 0, src: 'email_bk1_adults', lang: 'en', place: 'hero', price: 'xmas', bot: false, tap: false, country: 'CA' });
   assert.equal(j.sessions[1].paid, false);
   assert.equal(j.sessions[1].bot, true);
   assert.equal(j.sessions[1].refunded, null);
@@ -158,6 +158,15 @@ test('the payment page remembers the button and marks crawlers, and coming back 
   await h(new Request(`${SITE}/api/breakaway-checkout?lang=en&src=site`, { headers: { 'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' } }));
   assert.equal(sent[1]['metadata[bot]'], '1');
   assert.equal(sent[1]['metadata[place]'], undefined);
+  // a press made by hand carries tap=1; a followed link does not
+  assert.equal(sent[0]['metadata[tap]'], undefined);
+  await h(new Request(`${SITE}/api/breakaway-checkout?lang=en&src=ig_bio&place=hero&tap=1`, { headers: { 'user-agent': 'Mozilla/5.0 (iPhone)' } }));
+  assert.equal(sent[2]['metadata[tap]'], '1');
+  assert.equal(row(session({ metadata: { kind: 'breakaway', tap: '1' } })).tap, true);
+});
+
+test('robots are told to stay off the functions', () => {
+  assert.match(fs.readFileSync('robots.txt', 'utf8'), /^Disallow: \/api\/\s*$/m);
 });
 
 test('all six sales pages count the open and send the button name, and the privacy pages say so', () => {
@@ -165,6 +174,10 @@ test('all six sales pages count the open and send the button name, and the priva
     const page = fs.readFileSync(l === 'en' ? 'breakaway.html' : `${l}/breakaway.html`, 'utf8');
     assert.ok(page.includes("sendBeacon('/api/breakaway-hit'"), `${l}: counter on the page (rebuild the page)`);
     assert.ok(page.includes("'&place='"), `${l}: button name in the pay link`);
+    assert.ok(page.includes("a.href += '&tap=1'"), `${l}: a press by hand marks itself (rebuild the page)`);
+    assert.ok(!/<a (?![^>]*rel="nofollow")[^>]*breakaway-checkout/.test(page), `${l}: every pay link says nofollow`);
+    const home = fs.readFileSync(l === 'en' ? 'index.html' : `${l}/index.html`, 'utf8');
+    assert.ok(home.includes("a.href+='&tap=1'") && !/<a (?![^>]*rel="nofollow")[^>]*breakaway-checkout/.test(home), `${l}: homepage buy button marks a press by hand and says nofollow (run --band)`);
     const privacy = fs.readFileSync(l === 'en' ? 'privacy.html' : `${l}/privacy.html`, 'utf8');
     assert.ok(privacy.includes('id="page-count"') && privacy.includes('BREAKAWAY'), `${l}: privacy page names the page counter`);
   }

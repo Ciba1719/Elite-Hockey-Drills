@@ -13,6 +13,8 @@ export function makeHandler({ stripeImpl = stripe, env = process.env, now = () =
     let lang = url.searchParams.get('lang');
     let src = url.searchParams.get('src');
     let place = url.searchParams.get('place');
+    // tap=1: the page saw a finger, a mouse or a key on the buy button (a robot following the link has none)
+    const tap = url.searchParams.get('tap') === '1';
     if (req.method === 'POST') {
       try { const f = await req.formData(); lang = f.get('lang') || lang; src = f.get('src') || src; place = f.get('place') || place; } catch { /* use the query */ }
     }
@@ -43,6 +45,7 @@ export function makeHandler({ stripeImpl = stripe, env = process.env, now = () =
         'metadata[price]': p.xmas ? 'xmas' : 'regular',
         ...(place ? { 'metadata[place]': place } : {}),
         ...(bot ? { 'metadata[bot]': '1' } : {}),
+        ...(tap ? { 'metadata[tap]': '1' } : {}),
         allow_promotion_codes: 'true',
         success_url: `${url.origin}/breakaway/thanks?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${back}?src=${src}&back=1`, // back=1: came back from the payment page, not a new visit

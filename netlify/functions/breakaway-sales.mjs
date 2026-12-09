@@ -42,6 +42,7 @@ export function row(s) {
     place: s.metadata?.place || '',
     price: s.metadata?.price || '',
     bot: s.metadata?.bot === '1',
+    tap: s.metadata?.tap === '1', // the buy button was pressed by hand on our page
     country: s.customer_details?.address?.country || '',
   };
 }

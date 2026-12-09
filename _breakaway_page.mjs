@@ -52,7 +52,7 @@ export function page(lang) {
   const arrow = '<svg class="ar" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   // the price never breaks apart when a button has to wrap on a small phone
   const ctaText = (price) => fill(t.cta, { price: String(price).replace(/ /g, '\u00a0') }).replace(' — ', ' —\u00a0');
-  const buy = (place, cls = 'btn') => `<a class="${cls}" data-buy="${place}" href="/api/breakaway-checkout?lang=${lang}&amp;src=site"><span data-cta>${esc(ctaText(p.xl))}</span>${arrow}</a>`;
+  const buy = (place, cls = 'btn') => `<a class="${cls}" data-buy="${place}" rel="nofollow" href="/api/breakaway-checkout?lang=${lang}&amp;src=site"><span data-cta>${esc(ctaText(p.xl))}</span>${arrow}</a>`;
   const trust = `<ul class="trust">${x.trust.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>`;
   const cd = (cls = '') => `<div class="cd ${cls}" data-xmas><div class="cd-t">${esc(x.cdTitle)}</div><div class="cd-g" data-cd>${x.cdUnits.map((u, i) => `<div><b data-u="${i}">--</b><span>${esc(u)}</span></div>`).join('')}</div></div>`;
   const kick = (n, s) => `<div class="k rv"><i>${n}</i>${esc(s)}</div>`;
@@ -520,7 +520,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
       <div class="pills" id="inlv" role="group" aria-label="${esc(g.w.level)}">${g.levels.map((l, i) => `<button type="button" data-lv="${i}" aria-pressed="${i === 1}">${esc(l.label)}</button>`).join('')}</div>
       ${blocks.join('\n      ')}
       <div id="inlocked">${g.s1.locked[1].map((n) => `<div class="lck">${lock}<span>${esc(n)}</span></div>`).join('')}</div>
-      <div class="lockbox"><p>🔒 ${esc(x.inMore.replace('{n}', g.s1.locked[1].length))}</p><a class="btn" data-buy="inside" href="/api/breakaway-checkout?lang=${lang}&amp;src=site"><span>${esc(x.inUnlock)}</span>${arrow}</a></div>
+      <div class="lockbox"><p>🔒 ${esc(x.inMore.replace('{n}', g.s1.locked[1].length))}</p><a class="btn" data-buy="inside" rel="nofollow" href="/api/breakaway-checkout?lang=${lang}&amp;src=site"><span>${esc(x.inUnlock)}</span>${arrow}</a></div>
     </div>
     <div class="rv"><figure class="phone" data-tilt="-2" style="transform:rotate(-2deg);margin:0 auto"><img src="${phone2}" width="390" height="844" loading="lazy" alt="${esc(t.insideAlt)}" /></figure><p class="insidecap">${esc(t.insideP)}</p></div>
   </div>
@@ -647,6 +647,10 @@ function client(D) {
   ev('breakaway_page_view', { link_source: src });
   $$('[data-buy]').forEach(function (a) {
     a.href = '/api/breakaway-checkout?lang=' + D.L + '&src=' + encodeURIComponent(src) + '&place=' + encodeURIComponent(a.getAttribute('data-buy') || '');
+    // A press made by hand marks itself (tap=1). A search robot that only follows the link does
+    // not, so the owner's morning summary can tell people from robots.
+    var tap = function () { if (a.href.indexOf('&tap=1') < 0) a.href += '&tap=1'; };
+    ['pointerdown', 'touchstart', 'mousedown', 'keydown', 'click'].forEach(function (n) { a.addEventListener(n, tap); });
     a.addEventListener('click', function () {
       ev('begin_checkout', { currency: D.cur, items: [{ item_id: 'breakaway', item_name: 'BREAKAWAY' }], link_source: src });
       ev('breakaway_buy_click', { place: a.getAttribute('data-buy'), link_source: src });
