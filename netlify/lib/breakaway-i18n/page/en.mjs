@@ -64,6 +64,18 @@ export default {
   k5: 'The proof',
   tcP: 'This is the test card from the program. Type two numbers and see how it counts.',
   tcEmpty: 'Day 42 is empty. For now.',
+  // the free Day 1 test by email ({subject} = the subject of that email)
+  t1Hero: 'Not ready yet? Do the Day 1 test for free',
+  t1H: 'Do the Day 1 test today. Free.',
+  t1P: 'We email you the four tests and how to do each one. About 15 minutes, with a tape measure, a phone and a pull-up bar.',
+  t1Ph: 'Your email',
+  t1Btn: 'Send me the test',
+  t1Fine: 'One email with the test.',
+  t1FineX: 'Then at most two short reminders before the Christmas price ends on 31 December. One tap stops them.',
+  t1Age: 'Under 16? Use a parent’s email.',
+  t1Ok: 'Sent. Look for “{subject}” in your inbox. Not there in a minute? Check spam.',
+  t1Bad: 'That address does not look right.',
+  t1Err: 'That did not work. Try again in a minute.',
 
   k6: 'What you get',
   k7: 'Be honest',

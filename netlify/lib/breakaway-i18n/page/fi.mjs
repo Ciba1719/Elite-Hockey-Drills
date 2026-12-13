@@ -62,6 +62,18 @@ export default {
   k5: 'Todiste',
   tcP: 'Tämä on ohjelman testikortti. Kirjoita kaksi lukua ja näet, miten se laskee.',
   tcEmpty: 'Päivä 42 on tyhjä. Toistaiseksi.',
+  // the free Day 1 test by email ({subject} = the subject of that email)
+  t1Hero: 'Etkö ole vielä valmis? Tee Päivän 1 testi ilmaiseksi',
+  t1H: 'Tee Päivän 1 testi jo tänään. Ilmaiseksi.',
+  t1P: 'Lähetämme sinulle sähköpostilla neljä testiä ja ohjeet jokaiseen. Noin 15 minuuttia, tarvitset mittanauhan, puhelimen ja leuanvetotangon.',
+  t1Ph: 'Sähköpostisi',
+  t1Btn: 'Lähetä testi minulle',
+  t1Fine: 'Yksi sähköposti, jossa on testi.',
+  t1FineX: 'Sen jälkeen enintään kaksi lyhyttä muistutusta ennen kuin jouluhinta päättyy 31. joulukuuta. Yksi napautus lopettaa ne.',
+  t1Age: 'Alle 16-vuotias? Käytä vanhemman sähköpostia.',
+  t1Ok: 'Lähetetty. Etsi saapuneista viesti ”{subject}”. Eikö se tullut minuutissa? Katso roskaposti.',
+  t1Bad: 'Tämä osoite ei näytä oikealta.',
+  t1Err: 'Se ei onnistunut. Yritä hetken kuluttua uudelleen.',
 
   k6: 'Mitä saat',
   k7: 'Suoraan sanottuna',

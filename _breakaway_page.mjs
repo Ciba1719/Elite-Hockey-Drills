@@ -11,6 +11,7 @@ import sv from './netlify/lib/breakaway-i18n/page/sv.mjs';
 import de from './netlify/lib/breakaway-i18n/page/de.mjs';
 import fi from './netlify/lib/breakaway-i18n/page/fi.mjs';
 import ru from './netlify/lib/breakaway-i18n/page/ru.mjs';
+import { X as TEST_T } from './netlify/lib/breakaway-test.mjs';
 
 export const PAGE_T = { en, cs, sv, de, fi, ru };
 const NAMES = { en: 'English', cs: 'Čeština', sv: 'Svenska', de: 'Deutsch', fi: 'Suomi', ru: 'Русский' };
@@ -78,6 +79,7 @@ export function page(lang) {
       doneP: x.shDoneP, ready: x.shReady, go: x.shGo, goWord: x.shGoWord, stop: x.shStop, again: x.shAgain },
     tests: g.tests.map((q) => ({ n: q.n, v: q.v, better: q.better })),
     gift: { d: GIFT_DAY[lang], t: x.giftXmas, t1: x.giftXmas1 },
+    t1: { bad: x.t1Bad, err: x.t1Err },
   };
 
   return `<!DOCTYPE html>
@@ -330,6 +332,21 @@ h2 em{font-style:normal;color:var(--red)}
 .tc-row .chg{font-family:var(--disp);font-weight:500;font-size:21px;text-align:center;color:var(--dim)}
 .chg.up{color:#6FD08C}.chg.dn{color:var(--red)}
 .tc .fine{color:var(--gold);font-weight:700;font-size:13.5px;padding:0 4px}
+.t1{display:block;margin-top:16px;padding:22px 18px 18px;scroll-margin-top:84px;background:linear-gradient(160deg,rgba(93,180,229,.14),#0B0B10 62%);border-color:rgba(93,180,229,.38)}
+.t1 h3{font-family:var(--disp);font-weight:500;font-size:30px;line-height:1}
+.t1 .sub{font-size:14.5px;margin-top:6px}
+.t1-row{display:grid;gap:10px;margin-top:14px}
+.t1-row input{width:100%;min-width:0;background:#16161d;border:1px solid #3a3a47;border-radius:14px;color:#fff;font:700 16px 'Inter Tight',sans-serif;padding:16px 14px}
+.t1-row input:focus{outline:2px solid var(--ice);outline-offset:1px}
+.t1-row .btn{margin:0;max-width:none;border:0;cursor:pointer;font-family:inherit;padding:16px 22px;font-size:16px;background:linear-gradient(180deg,#A6DAF7,#5DB4E5 60%,#4A9FD0);color:#04121C;box-shadow:0 16px 36px -16px rgba(93,180,229,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+.t1-row .btn:hover{box-shadow:0 20px 42px -16px rgba(93,180,229,.85),inset 0 1px 0 rgba(255,255,255,.55)}
+.t1-row .btn[disabled]{opacity:.6;cursor:default}
+.t1 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.t1-fine{margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--mut)}.t1-fine a{color:var(--mut)}
+.t1-msg{margin-top:10px;font-size:14px;font-weight:700;color:#f0a8a1}
+.t1-ok{margin-top:14px;font-size:15.5px;line-height:1.45;font-weight:700;color:#6FD08C}
+.t1.done .t1-row,.t1.done .t1-fine{display:none}
+.t1line{margin-top:6px;color:var(--ice)}.t1line a{color:var(--ice)}
 
 /* what you get */
 .gets{display:grid;gap:30px;align-items:start;margin-top:26px}
@@ -396,7 +413,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
 @media(max-width:480px){.pc .btn,.giftbox .btn,.lockbox .btn,.calc .btn,.shres .btn{padding-left:12px;padding-right:12px;gap:8px;font-size:clamp(14px,4.1vw,17px)}}
 @media(max-width:360px){.btn{padding:17px 14px;font-size:15px;gap:8px}.pc .btn,.giftbox .btn,.lockbox .btn,.calc .btn,.shres .btn{padding-left:10px;padding-right:10px;gap:6px;font-size:13.5px}.bar .cdl{font-size:9.5px;letter-spacing:.02em}.bar .btn{font-size:15px}.cal-ends{gap:5px}.cal-ends div{padding:9px 8px}.cal-ends div:last-child{flex:1.15}.cal-ends b{font-size:19px}}
 @media(max-width:400px){.cd-g div{min-width:0;flex:1}.cd-g b{font-size:32px}.tc-row{font-size:12.5px}}
-@media(min-width:700px){.gap-caps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}.tests{grid-template-columns:repeat(4,1fr)}.calc,.gapc,.tc{padding-left:26px;padding-right:26px}}
+@media(min-width:700px){.gap-caps{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}.tests{grid-template-columns:repeat(4,1fr)}.calc,.gapc,.tc,.t1{padding-left:26px;padding-right:26px}.t1-row{grid-template-columns:1fr auto}}
 @media(min-width:900px){
   .hero{padding-bottom:64px}
   .hv{height:100%}
@@ -441,6 +458,7 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
       ${cd()}
       <p class="pnote" data-xmas>${esc(fill(t.priceUnder, { regular: p.rl }))}</p>
       <p class="giftline">🎁 <a href="#gift">${esc(t.giftLine)}</a></p>
+      <p class="giftline t1line">⏱ <a href="#t1">${esc(x.t1Hero)}</a></p>
     </div>
     <figure class="phone" data-tilt="2"><img src="${phone}" width="390" height="844" alt="${esc(t.insideAlt)}" /></figure>
   </div>
@@ -538,6 +556,15 @@ footer a{color:var(--mut)}footer [aria-current]{color:var(--gold)}
     ${g.tests.map((q, i) => `<div class="tc-row" data-row="${i}"><span>${esc(t.tests[i])} <em>${esc(q.unit)}</em></span><input type="number" inputmode="decimal" step="any" min="0" aria-label="${esc(`${t.tests[i]} ${g.w.day1}`)}" /><input class="d42" type="number" inputmode="decimal" step="any" min="0" placeholder="?" aria-label="${esc(`${t.tests[i]} ${g.w.day42}`)}" /><span class="chg">–</span></div>`).join('\n    ')}
     <p class="fine" id="tcempty">${esc(x.tcEmpty)}</p>
   </div>
+  <form class="card t1 rv" id="t1" novalidate>
+    <h3>${esc(x.t1H)}</h3>
+    <p class="sub">${esc(x.t1P)}</p>
+    <div class="t1-row"><input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="120" required placeholder="${esc(x.t1Ph)}" aria-label="${esc(x.t1Ph)}" /><button class="btn" type="submit">${esc(x.t1Btn)}${arrow}</button></div>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <p class="t1-msg" id="t1msg" role="alert" hidden></p>
+    <p class="t1-fine">${esc(x.t1Fine)} <span data-xmas>${esc(x.t1FineX)}</span> ${esc(x.t1Age)} <a href="${lang === 'en' ? '/privacy.html' : `/${lang}/privacy.html`}#day1-test">Privacy</a></p>
+    <p class="t1-ok" id="t1ok" role="status" hidden>${esc(fill(x.t1Ok, { subject: TEST_T[lang].s }))}</p>
+  </form>
 </div></section>
 
 <section id="get"><div class="wrap">
@@ -930,6 +957,29 @@ function client(D) {
     };
     a.forEach(function (i) { i.addEventListener('input', calc); });
   });
+
+  // ----- 05 the free Day 1 test by email: netlify/functions/breakaway-test.mjs -----
+  (function () {
+    var f = $('#t1'); if (!f) return;
+    var inp = $('input[type=email]', f), btn = $('button', f), msg = $('#t1msg'), ok = $('#t1ok'), busy = false;
+    var say = function (s) { msg.textContent = s; msg.hidden = false; };
+    inp.addEventListener('focus', function () { touch('test_form'); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); if (busy) return;
+      var v = String(inp.value || '').trim();
+      msg.hidden = true;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { say(D.t1.bad); inp.focus(); return; }
+      busy = true; btn.disabled = true;
+      fetch('/api/breakaway-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v, lang: D.L, src: src, tz: -new Date().getTimezoneOffset(), hp: $('input[name=website]', f).value }) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && j.ok) { f.classList.add('done'); ok.hidden = false; ev('breakaway_test_signup', { link_source: src }); return; }
+          say(j && j.why === 'email' ? D.t1.bad : D.t1.err);
+        })
+        .catch(function () { say(D.t1.err); })
+        .then(function () { busy = false; btn.disabled = false; });
+    });
+  })();
 
   // ----- gift: the name on the card, and the days left -----
   var gname = $('#gname'), gto = $('#gto');

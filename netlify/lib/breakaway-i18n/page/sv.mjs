@@ -62,6 +62,18 @@ export default {
   k5: 'Beviset',
   tcP: 'Det här är testkortet från programmet. Skriv två siffror och se hur det räknar.',
   tcEmpty: 'Dag 42 är tom. Än så länge.',
+  // the free Day 1 test by email ({subject} = the subject of that email)
+  t1Hero: 'Inte redo än? Gör Dag 1-testet gratis',
+  t1H: 'Gör Dag 1-testet redan idag. Gratis.',
+  t1P: 'Vi mejlar dig de fyra testerna och hur du gör varje test. Ungefär 15 minuter, med ett måttband, en telefon och en räckhävsstång.',
+  t1Ph: 'Din e-post',
+  t1Btn: 'Skicka testet till mig',
+  t1Fine: 'Ett mejl med testet.',
+  t1FineX: 'Sen högst två korta påminnelser innan julpriset slutar den 31 december. Ett tryck stoppar dem.',
+  t1Age: 'Under 16? Använd en förälders e-post.',
+  t1Ok: 'Skickat. Leta efter ”{subject}” i inkorgen. Inte där inom en minut? Kolla skräpposten.',
+  t1Bad: 'Den adressen ser inte rätt ut.',
+  t1Err: 'Det gick inte. Försök igen om en minut.',
 
   k6: 'Det här får du',
   k7: 'Ärligt talat',

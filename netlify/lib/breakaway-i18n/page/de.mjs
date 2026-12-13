@@ -62,6 +62,18 @@ export default {
   k5: 'Der Beweis',
   tcP: 'Das ist die Testkarte aus dem Programm. Tipp zwei Zahlen ein und sieh, wie sie rechnet.',
   tcEmpty: 'Tag 42 ist leer. Noch.',
+  // the free Day 1 test by email ({subject} = the subject of that email)
+  t1Hero: 'Noch nicht so weit? Mach den Test von Tag 1 gratis',
+  t1H: 'Mach den Test von Tag 1 noch heute. Gratis.',
+  t1P: 'Wir mailen dir die vier Tests und wie jeder geht. Etwa 15 Minuten, mit Maßband, Handy und Klimmzugstange.',
+  t1Ph: 'Deine E-Mail',
+  t1Btn: 'Test zuschicken',
+  t1Fine: 'Eine E-Mail mit dem Test.',
+  t1FineX: 'Danach höchstens zwei kurze Erinnerungen, bevor der Weihnachtspreis am 31. Dezember endet. Ein Tipp stoppt sie.',
+  t1Age: 'Unter 16? Nimm die E-Mail eines Elternteils.',
+  t1Ok: 'Gesendet. Such in deinem Postfach nach „{subject}“. Nach einer Minute nichts da? Schau im Spam nach.',
+  t1Bad: 'Diese Adresse sieht nicht richtig aus.',
+  t1Err: 'Das hat nicht geklappt. Versuch es in einer Minute noch einmal.',
 
   k6: 'Das bekommst du',
   k7: 'Ganz ehrlich',

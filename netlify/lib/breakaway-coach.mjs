@@ -278,8 +278,8 @@ export function weekRows(lang, start, week, level, today) {
 
 // ---------- the email ----------
 const F = 'font-family:Arial,Helvetica,sans-serif;';
-// the top and the end every one of these emails shares
-function mailTop(l, kicker, h, p) {
+// the top and the end every one of these emails shares (the free Day 1 test emails use them too)
+export function mailTop(l, kicker, h, p) {
   return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"></head>
 <body style="margin:0;padding:0;background:#f4f4f5;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:32px 14px;"><tr><td align="center">
@@ -289,7 +289,7 @@ function mailTop(l, kicker, h, p) {
 <tr><td style="padding:8px 32px 0;"><h1 style="margin:0 0 12px;${F}font-size:22px;line-height:1.3;color:#ECEDEF;">${esc(h)}</h1>
 <p style="margin:0 0 18px;${F}font-size:15px;line-height:1.6;color:#C8CCD3;">${esc(p)}</p></td></tr>`;
 }
-function mailEnd(l, btn, link, why, stopLink) {
+export function mailEnd(l, btn, link, why, stopLink) {
   return `<tr><td align="center" style="padding:4px 32px 0;"><a href="${esc(link)}" style="display:inline-block;background:#E8B777;color:#1A0F00;text-decoration:none;font-weight:700;font-size:16px;${F}padding:15px 38px;border-radius:100px;">${esc(btn)} &rarr;</a></td></tr>
 <tr><td style="padding:22px 32px 0;${F}font-size:13px;line-height:1.6;color:#9398A2;">${esc(T[l].mailQuestions)}</td></tr>
 <tr><td style="padding:10px 32px 30px;${F}font-size:12px;line-height:1.6;color:#5A5F6B;">${esc(why)}<br><a href="${esc(stopLink)}" style="color:#9398A2;text-decoration:underline;">${esc(C[l].stop)}</a><br>&copy; Elite Hockey Drills</td></tr>

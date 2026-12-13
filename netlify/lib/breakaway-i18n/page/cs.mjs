@@ -62,6 +62,18 @@ export default {
   k5: 'Důkaz',
   tcP: 'Tohle je karta testů z programu. Napište dvě čísla a uvidíte, jak počítá.',
   tcEmpty: 'Den 42 je prázdný. Zatím.',
+  // the free Day 1 test by email ({subject} = the subject of that email)
+  t1Hero: 'Ještě váháte? Udělejte si zdarma test Dne 1',
+  t1H: 'Udělejte si test Dne 1 ještě dnes. Zdarma.',
+  t1P: 'Pošleme vám e-mailem čtyři testy a návod ke každému. Asi 15 minut, stačí metr, telefon a hrazda.',
+  t1Ph: 'Váš e-mail',
+  t1Btn: 'Poslat mi test',
+  t1Fine: 'Přijde jeden e-mail s testem.',
+  t1FineX: 'Potom nejvýš dvě krátké připomínky, než 31. prosince skončí vánoční cena. Zastavíte je jedním klepnutím.',
+  t1Age: 'Je vám méně než 16? Zadejte e-mail rodiče.',
+  t1Ok: 'Odesláno. V poště hledejte „{subject}“. Nepřišlo do minuty? Podívejte se do spamu.',
+  t1Bad: 'Tahle adresa nevypadá správně.',
+  t1Err: 'Nepovedlo se to. Zkuste to za chvíli znovu.',
 
   k6: 'Co dostanete',
   k7: 'Upřímně',

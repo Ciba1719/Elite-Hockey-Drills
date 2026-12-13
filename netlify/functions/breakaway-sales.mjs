@@ -5,6 +5,8 @@
 //             No names and no email addresses leave this function.
 //   hits:     how many times the sales page was opened, per day, hour, language and link tag
 //             (counted by /api/breakaway-hit).
+//   tests:    how many people asked for the free Day 1 test by email, counted the same way
+//             (by /api/breakaway-test). Counts only: no addresses.
 // One call returns up to 100 sessions, newest first; `next` is passed back as ?after= for more.
 // The repo is public, so only the SHA-256 of the key is here; the key itself is in
 // _breakaway/sales-key.txt on the owner's computer.
@@ -68,7 +70,7 @@ async function readHits(store) {
   return Object.fromEntries(keys.map((k, i) => [k.slice(2), days[i] || {}]));
 }
 
-export function makeHandler({ stripeImpl = stripe, env = process.env, hits = () => getStore({ name: 'breakaway-hits', consistency: 'strong' }), keySha = KEY_SHA256, now = () => Date.now() } = {}) {
+export function makeHandler({ stripeImpl = stripe, env = process.env, hits = () => getStore({ name: 'breakaway-hits', consistency: 'strong' }), tests = () => getStore({ name: 'breakaway-test', consistency: 'strong' }), keySha = KEY_SHA256, now = () => Date.now() } = {}) {
   return async (req) => {
     if (req.method !== 'GET') return json({ error: 'GET only' }, 405);
     const auth = req.headers.get('authorization') || '';
@@ -93,6 +95,7 @@ export function makeHandler({ stripeImpl = stripe, env = process.env, hits = () 
     };
     if (!after) {
       try { out.hits = await readHits(hits()); } catch (e) { console.error('[breakaway-sales] hits', e.message); out.hits = null; }
+      try { out.tests = await readHits(tests()); } catch (e) { console.error('[breakaway-sales] tests', e.message); out.tests = null; }
     }
     return json(out);
   };
