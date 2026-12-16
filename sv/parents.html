@@ -57,6 +57,11 @@
   .path { display:block; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin:8px 0 0; font-size:15px; line-height:1.45; }
   a { color:var(--ice); }
   .btn { display:block; text-align:center; margin:30px 0 0; padding:16px 18px; border-radius:12px; background:var(--gold); color:#121212; font-size:17px; font-weight:800; text-decoration:none; letter-spacing:.02em; }
+  [hidden] { display:none !important; }
+  .pay { margin:26px 0 0; background:var(--card); border:1px solid var(--gold); border-radius:12px; padding:4px 16px 16px; }
+  .pay h2 { margin-top:18px; color:var(--gold); }
+  .pay .btn { margin:16px 0 12px; }
+  .pay .note { margin:0 0 8px; }
   footer { max-width:620px; margin:0 auto; padding:0 16px 40px; color:var(--mut); font-size:13.5px; line-height:1.8; }
   footer a { color:var(--mut); }
   footer [aria-current] { color:var(--fg); }
@@ -73,6 +78,14 @@
     <p>Det är en app för barmarksträning för hockeyspelare: styrka, snabbhet och kondition, planerat runt deras isträningar och matcher. Den är byggd av tränaren David Ciboch, M.Ed. i idrottsvetenskap och tidigare förbundskapten för Förenade Arabemiratens landslag.</p>
   </div>
 
+  <section id="pay" class="pay" hidden>
+    <h2>Betala från din egen telefon</h2>
+    <p>Din spelare skickade länken från appen, så du kan betala direkt här med kort, utan deras telefon. Årsplanen börjar med 7 dagar gratis, sedan 99,90 $ per år. Eller 17,99 $ per månad. Debiteras i amerikanska dollar.</p>
+    <a class="btn" id="payBtn" href="#" rel="noopener">Betala för min spelare</a>
+    <p class="note">Appen låses upp av sig själv, oftast nästa gång de öppnar den. Kvittot kommer till din e-post med en länk där du kan säga upp när som helst. Säg upp årsplanen före dag 7 så debiteras ingenting.</p>
+    <p class="note">Kortbetalningen hanteras av Stripe. Vi ser aldrig ditt kort.</p>
+  </section>
+
   <h2>Det här får din spelare</h2>
   <ul>
     <li>Ett program för deras ålder, position och schema: 2 till 5 pass i veckan runt isträningar och matcher, med lättare veckor inplanerade.</li>
@@ -88,7 +101,7 @@
   </div>
   <p class="note">Debiteras via Apple eller Google. Vi ser aldrig ditt kort. Ett abonnemang täcker alla åldersgrupper.</p>
 
-  <h2>Så startar du det (2 minuter, i deras telefon)</h2>
+  <h2 id="startH" data-or="Eller starta den på deras telefon">Så startar du det (2 minuter, i deras telefon)</h2>
   <ol>
     <li>Sätt dig med din spelare och öppna appen i deras telefon. Programmet är redan sparat.</li>
     <li>De trycker på startknappen med årsplanen vald.</li>
@@ -108,7 +121,7 @@
   <h2>Frågor?</h2>
   <p>Skriv till tränaren David: <a href="mailto:coach@elitehockeydrills.com">coach@elitehockeydrills.com</a></p>
 
-  <a class="btn" href="/sv/app.html?src=parents">Hämta appen</a>
+  <a class="btn" id="getApp" href="/sv/app.html?src=parents">Hämta appen</a>
 </main>
 <footer>
   <div>Språk: <a href="/parents" hreflang="en" lang="en">English</a> · <a href="/cs/parents" hreflang="cs" lang="cs">Čeština</a> · <span aria-current="page">Svenska</span> · <a href="/de/parents" hreflang="de" lang="de">Deutsch</a> · <a href="/fi/parents" hreflang="fi" lang="fi">Suomi</a> · <a href="/ru/parents" hreflang="ru" lang="ru">Русский</a> · <a href="/es/parents" hreflang="es" lang="es">Español</a></div>
@@ -117,9 +130,25 @@
 <script>
   // Which page language parents land on, and whether they go on to the store.
   try { gtag('event', 'parents_page_view', { page_lang: 'sv' }); } catch (e) {}
-  document.querySelector('.btn').addEventListener('click', function () {
+  document.getElementById('getApp').addEventListener('click', function () {
     try { gtag('event', 'parents_get_app', { page_lang: 'sv' }); } catch (e) {}
   });
+  // Parent pays from their own phone: only with the player's id from the app.
+  (function () {
+    try {
+      var id = new URLSearchParams(location.search).get('p');
+      if (!id || !/^[A-Za-z0-9$:._-]{6,128}$/.test(id)) return;
+      var btn = document.getElementById('payBtn');
+      btn.href = 'https://pay.rev.cat/zzqumyallizyckwp/' + encodeURIComponent(id);
+      document.getElementById('pay').hidden = false;
+      var h = document.getElementById('startH');
+      if (h && h.getAttribute('data-or')) h.textContent = h.getAttribute('data-or');
+      try { gtag('event', 'parents_pay_view', { page_lang: 'sv' }); } catch (e) {}
+      btn.addEventListener('click', function () {
+        try { gtag('event', 'parents_pay_tap', { page_lang: 'sv' }); } catch (e) {}
+      });
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>

@@ -57,6 +57,11 @@
   .path { display:block; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin:8px 0 0; font-size:15px; line-height:1.45; }
   a { color:var(--ice); }
   .btn { display:block; text-align:center; margin:30px 0 0; padding:16px 18px; border-radius:12px; background:var(--gold); color:#121212; font-size:17px; font-weight:800; text-decoration:none; letter-spacing:.02em; }
+  [hidden] { display:none !important; }
+  .pay { margin:26px 0 0; background:var(--card); border:1px solid var(--gold); border-radius:12px; padding:4px 16px 16px; }
+  .pay h2 { margin-top:18px; color:var(--gold); }
+  .pay .btn { margin:16px 0 12px; }
+  .pay .note { margin:0 0 8px; }
   footer { max-width:620px; margin:0 auto; padding:0 16px 40px; color:var(--mut); font-size:13.5px; line-height:1.8; }
   footer a { color:var(--mut); }
   footer [aria-current] { color:var(--fg); }
@@ -73,6 +78,14 @@
     <p>Это приложение для тренировок хоккеистов вне льда: сила, скорость и выносливость, спланированные вокруг тренировок на льду и игр. Его создал тренер Давид Цибох, магистр спортивной науки (M.Ed.) и бывший тренер сборной ОАЭ.</p>
   </div>
 
+  <section id="pay" class="pay" hidden>
+    <h2>Оплатите со своего телефона</h2>
+    <p>Игрок отправил вам эту ссылку из приложения, поэтому можно оплатить прямо здесь картой, без его телефона. Годовой план начинается с 7 бесплатных дней, затем $99.90 в год. Или $17.99 в месяц. Списание в долларах США.</p>
+    <a class="btn" id="payBtn" href="#" rel="noopener">Оплатить за игрока</a>
+    <p class="note">Приложение откроется само, обычно при следующем запуске. Чек придёт вам на почту со ссылкой, по которой подписку можно отменить в любой момент. Отмените годовой план до 7-го дня, и ничего не спишется.</p>
+    <p class="note">Оплату картой проводит Stripe. Мы никогда не видим вашу карту.</p>
+  </section>
+
   <h2>Что получит ваш игрок</h2>
   <ul>
     <li>Программу под возраст, позицию и расписание: от 2 до 5 тренировок в неделю вокруг льда и игр, с запланированными лёгкими неделями.</li>
@@ -88,7 +101,7 @@
   </div>
   <p class="note">Оплата через Apple или Google. Мы никогда не видим вашу карту. Одна подписка покрывает все возрастные группы. За пределами США магазин показывает цену в вашей валюте.</p>
 
-  <h2>Как подключить (2 минуты, на его телефоне)</h2>
+  <h2 id="startH" data-or="Или запустите на его телефоне">Как подключить (2 минуты, на его телефоне)</h2>
   <ol>
     <li>Сядьте вместе с игроком и откройте приложение на его телефоне. Программа уже сохранена.</li>
     <li>Он нажимает кнопку старта с выбранным годовым планом.</li>
@@ -108,7 +121,7 @@
   <h2>Есть вопросы?</h2>
   <p>Напишите тренеру Давиду: <a href="mailto:coach@elitehockeydrills.com">coach@elitehockeydrills.com</a></p>
 
-  <a class="btn" href="/ru/app.html?src=parents">Скачать приложение</a>
+  <a class="btn" id="getApp" href="/ru/app.html?src=parents">Скачать приложение</a>
 </main>
 <footer>
   <div>Языки: <a href="/parents" hreflang="en" lang="en">English</a> · <a href="/cs/parents" hreflang="cs" lang="cs">Čeština</a> · <a href="/sv/parents" hreflang="sv" lang="sv">Svenska</a> · <a href="/de/parents" hreflang="de" lang="de">Deutsch</a> · <a href="/fi/parents" hreflang="fi" lang="fi">Suomi</a> · <span aria-current="page">Русский</span> · <a href="/es/parents" hreflang="es" lang="es">Español</a></div>
@@ -117,9 +130,25 @@
 <script>
   // Which page language parents land on, and whether they go on to the store.
   try { gtag('event', 'parents_page_view', { page_lang: 'ru' }); } catch (e) {}
-  document.querySelector('.btn').addEventListener('click', function () {
+  document.getElementById('getApp').addEventListener('click', function () {
     try { gtag('event', 'parents_get_app', { page_lang: 'ru' }); } catch (e) {}
   });
+  // Parent pays from their own phone: only with the player's id from the app.
+  (function () {
+    try {
+      var id = new URLSearchParams(location.search).get('p');
+      if (!id || !/^[A-Za-z0-9$:._-]{6,128}$/.test(id)) return;
+      var btn = document.getElementById('payBtn');
+      btn.href = 'https://pay.rev.cat/zzqumyallizyckwp/' + encodeURIComponent(id);
+      document.getElementById('pay').hidden = false;
+      var h = document.getElementById('startH');
+      if (h && h.getAttribute('data-or')) h.textContent = h.getAttribute('data-or');
+      try { gtag('event', 'parents_pay_view', { page_lang: 'ru' }); } catch (e) {}
+      btn.addEventListener('click', function () {
+        try { gtag('event', 'parents_pay_tap', { page_lang: 'ru' }); } catch (e) {}
+      });
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>

@@ -57,6 +57,11 @@
   .path { display:block; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin:8px 0 0; font-size:15px; line-height:1.45; }
   a { color:var(--ice); }
   .btn { display:block; text-align:center; margin:30px 0 0; padding:16px 18px; border-radius:12px; background:var(--gold); color:#121212; font-size:17px; font-weight:800; text-decoration:none; letter-spacing:.02em; }
+  [hidden] { display:none !important; }
+  .pay { margin:26px 0 0; background:var(--card); border:1px solid var(--gold); border-radius:12px; padding:4px 16px 16px; }
+  .pay h2 { margin-top:18px; color:var(--gold); }
+  .pay .btn { margin:16px 0 12px; }
+  .pay .note { margin:0 0 8px; }
   footer { max-width:620px; margin:0 auto; padding:0 16px 40px; color:var(--mut); font-size:13.5px; line-height:1.8; }
   footer a { color:var(--mut); }
   footer [aria-current] { color:var(--fg); }
@@ -73,6 +78,14 @@
     <p>Je to aplikace na suchou přípravu hokejistů: síla, rychlost a kondice, naplánované kolem jejich tréninků na ledě a zápasů. Postavil ji trenér David Ciboch, M.Ed. sportovní vědy a bývalý trenér reprezentace SAE.</p>
   </div>
 
+  <section id="pay" class="pay" hidden>
+    <h2>Zaplaťte ze svého telefonu</h2>
+    <p>Hráč vám tento odkaz poslal z aplikace, takže můžete zaplatit přímo tady kartou, bez jeho telefonu. Roční plán začíná 7 dny zdarma, pak 99,90 $ ročně. Nebo 17,99 $ měsíčně. Platí se v amerických dolarech.</p>
+    <a class="btn" id="payBtn" href="#" rel="noopener">Zaplatit za hráče</a>
+    <p class="note">Aplikace se mu odemkne sama, obvykle když ji příště otevře. Účtenka vám přijde e-mailem s odkazem, kde předplatné kdykoli zrušíte. Když roční plán zrušíte před 7. dnem, nic se nestrhne.</p>
+    <p class="note">Platbu kartou zpracovává Stripe. Vaši kartu nikdy nevidíme.</p>
+  </section>
+
   <h2>Co váš hráč dostane</h2>
   <ul>
     <li>Program podle věku, pozice a rozvrhu: 2 až 5 tréninků týdně kolem ledu a zápasů, s lehčími týdny v plánu.</li>
@@ -88,7 +101,7 @@
   </div>
   <p class="note">Platí se přes Apple nebo Google. Vaši kartu nikdy neuvidíme. Jedno předplatné pokrývá všechny věkové kategorie.</p>
 
-  <h2>Jak to spustit (2 minuty, na jeho telefonu)</h2>
+  <h2 id="startH" data-or="Nebo to spusťte na jeho telefonu">Jak to spustit (2 minuty, na jeho telefonu)</h2>
   <ol>
     <li>Sedněte si s hráčem a otevřete aplikaci na jeho telefonu. Program už má uložený.</li>
     <li>Hráč klepne na tlačítko pro start s vybraným ročním plánem.</li>
@@ -108,7 +121,7 @@
   <h2>Máte otázky?</h2>
   <p>Napište trenérovi Davidovi: <a href="mailto:coach@elitehockeydrills.com">coach@elitehockeydrills.com</a></p>
 
-  <a class="btn" href="/cs/app.html?src=parents">Stáhnout aplikaci</a>
+  <a class="btn" id="getApp" href="/cs/app.html?src=parents">Stáhnout aplikaci</a>
 </main>
 <footer>
   <div>Jazyky: <a href="/parents" hreflang="en" lang="en">English</a> · <span aria-current="page">Čeština</span> · <a href="/sv/parents" hreflang="sv" lang="sv">Svenska</a> · <a href="/de/parents" hreflang="de" lang="de">Deutsch</a> · <a href="/fi/parents" hreflang="fi" lang="fi">Suomi</a> · <a href="/ru/parents" hreflang="ru" lang="ru">Русский</a> · <a href="/es/parents" hreflang="es" lang="es">Español</a></div>
@@ -117,9 +130,25 @@
 <script>
   // Which page language parents land on, and whether they go on to the store.
   try { gtag('event', 'parents_page_view', { page_lang: 'cs' }); } catch (e) {}
-  document.querySelector('.btn').addEventListener('click', function () {
+  document.getElementById('getApp').addEventListener('click', function () {
     try { gtag('event', 'parents_get_app', { page_lang: 'cs' }); } catch (e) {}
   });
+  // Parent pays from their own phone: only with the player's id from the app.
+  (function () {
+    try {
+      var id = new URLSearchParams(location.search).get('p');
+      if (!id || !/^[A-Za-z0-9$:._-]{6,128}$/.test(id)) return;
+      var btn = document.getElementById('payBtn');
+      btn.href = 'https://pay.rev.cat/zzqumyallizyckwp/' + encodeURIComponent(id);
+      document.getElementById('pay').hidden = false;
+      var h = document.getElementById('startH');
+      if (h && h.getAttribute('data-or')) h.textContent = h.getAttribute('data-or');
+      try { gtag('event', 'parents_pay_view', { page_lang: 'cs' }); } catch (e) {}
+      btn.addEventListener('click', function () {
+        try { gtag('event', 'parents_pay_tap', { page_lang: 'cs' }); } catch (e) {}
+      });
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>

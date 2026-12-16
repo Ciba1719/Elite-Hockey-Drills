@@ -57,6 +57,11 @@
   .path { display:block; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin:8px 0 0; font-size:15px; line-height:1.45; }
   a { color:var(--ice); }
   .btn { display:block; text-align:center; margin:30px 0 0; padding:16px 18px; border-radius:12px; background:var(--gold); color:#121212; font-size:17px; font-weight:800; text-decoration:none; letter-spacing:.02em; }
+  [hidden] { display:none !important; }
+  .pay { margin:26px 0 0; background:var(--card); border:1px solid var(--gold); border-radius:12px; padding:4px 16px 16px; }
+  .pay h2 { margin-top:18px; color:var(--gold); }
+  .pay .btn { margin:16px 0 12px; }
+  .pay .note { margin:0 0 8px; }
   footer { max-width:620px; margin:0 auto; padding:0 16px 40px; color:var(--mut); font-size:13.5px; line-height:1.8; }
   footer a { color:var(--mut); }
   footer [aria-current] { color:var(--fg); }
@@ -73,6 +78,14 @@
     <p>Es ist eine App für Off-Ice-Training von Eishockeyspielern: Kraft, Schnelligkeit und Kondition, geplant um Eistraining und Spiele. Entwickelt von Coach David Ciboch, M.Ed. Sportwissenschaft und früherer Nationaltrainer der VAE.</p>
   </div>
 
+  <section id="pay" class="pay" hidden>
+    <h2>Von Ihrem eigenen Handy bezahlen</h2>
+    <p>Ihr Spieler hat Ihnen diesen Link aus der App geschickt. Sie können also direkt hier mit Karte bezahlen, ohne sein Handy. Der Jahresplan beginnt mit 7 Tagen gratis, danach 99,90 $ im Jahr. Oder 17,99 $ im Monat. Abgerechnet in US-Dollar.</p>
+    <a class="btn" id="payBtn" href="#" rel="noopener">Für meinen Spieler bezahlen</a>
+    <p class="note">Die App wird von selbst freigeschaltet, meist beim nächsten Öffnen. Die Quittung kommt per E-Mail, mit einem Link, über den Sie jederzeit kündigen. Kündigen Sie den Jahresplan vor Tag 7, wird nichts abgebucht.</p>
+    <p class="note">Die Kartenzahlung läuft über Stripe. Wir sehen Ihre Karte nie.</p>
+  </section>
+
   <h2>Das bekommt Ihr Spieler</h2>
   <ul>
     <li>Ein Programm für Alter, Position und Wochenplan: 2 bis 5 Einheiten pro Woche rund um Eistraining und Spiele, mit eingeplanten leichteren Wochen.</li>
@@ -88,7 +101,7 @@
   </div>
   <p class="note">Abrechnung über Apple oder Google. Wir sehen Ihre Karte nie. Ein Abo deckt alle Altersgruppen ab.</p>
 
-  <h2>So starten Sie es (2 Minuten, auf seinem Handy)</h2>
+  <h2 id="startH" data-or="Oder auf seinem Handy starten">So starten Sie es (2 Minuten, auf seinem Handy)</h2>
   <ol>
     <li>Setzen Sie sich mit Ihrem Spieler zusammen und öffnen Sie die App auf seinem Handy. Sein Programm ist schon gespeichert.</li>
     <li>Er tippt mit ausgewähltem Jahresabo auf den Start-Button.</li>
@@ -108,7 +121,7 @@
   <h2>Fragen?</h2>
   <p>Schreiben Sie Coach David: <a href="mailto:coach@elitehockeydrills.com">coach@elitehockeydrills.com</a></p>
 
-  <a class="btn" href="/de/app.html?src=parents">App holen</a>
+  <a class="btn" id="getApp" href="/de/app.html?src=parents">App holen</a>
 </main>
 <footer>
   <div>Sprachen: <a href="/parents" hreflang="en" lang="en">English</a> · <a href="/cs/parents" hreflang="cs" lang="cs">Čeština</a> · <a href="/sv/parents" hreflang="sv" lang="sv">Svenska</a> · <span aria-current="page">Deutsch</span> · <a href="/fi/parents" hreflang="fi" lang="fi">Suomi</a> · <a href="/ru/parents" hreflang="ru" lang="ru">Русский</a> · <a href="/es/parents" hreflang="es" lang="es">Español</a></div>
@@ -117,9 +130,25 @@
 <script>
   // Which page language parents land on, and whether they go on to the store.
   try { gtag('event', 'parents_page_view', { page_lang: 'de' }); } catch (e) {}
-  document.querySelector('.btn').addEventListener('click', function () {
+  document.getElementById('getApp').addEventListener('click', function () {
     try { gtag('event', 'parents_get_app', { page_lang: 'de' }); } catch (e) {}
   });
+  // Parent pays from their own phone: only with the player's id from the app.
+  (function () {
+    try {
+      var id = new URLSearchParams(location.search).get('p');
+      if (!id || !/^[A-Za-z0-9$:._-]{6,128}$/.test(id)) return;
+      var btn = document.getElementById('payBtn');
+      btn.href = 'https://pay.rev.cat/zzqumyallizyckwp/' + encodeURIComponent(id);
+      document.getElementById('pay').hidden = false;
+      var h = document.getElementById('startH');
+      if (h && h.getAttribute('data-or')) h.textContent = h.getAttribute('data-or');
+      try { gtag('event', 'parents_pay_view', { page_lang: 'de' }); } catch (e) {}
+      btn.addEventListener('click', function () {
+        try { gtag('event', 'parents_pay_tap', { page_lang: 'de' }); } catch (e) {}
+      });
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>

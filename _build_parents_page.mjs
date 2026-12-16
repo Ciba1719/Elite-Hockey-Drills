@@ -8,6 +8,12 @@
 // (not through the _ru_work segment pipeline, and es exists only for this
 // page because the app has Spanish and the site does not).
 // The app links to /parents and /<lang>/parents (Netlify serves the .html).
+//
+// 2026-12-16: parent pays from their own phone. A US-store player's message
+// carries ?p=<RevenueCat app user id>; with it the page shows a pay section
+// whose button opens RevenueCat's Web Purchase Link (Stripe) for that player,
+// so the player's app unlocks without a store purchase on their phone. No p
+// (every other player, every older message) = the page as before.
 //   node _build_parents_page.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +24,11 @@ const pagePath = (l) => (l === 'en' ? '/parents' : `/${l}/parents`);
 const appLink = (l) => (l === 'en' || l === 'es' ? '/app?src=parents' : `/${l}/app.html?src=parents`);
 const privacyLink = (l) => (l === 'en' || l === 'es' ? '/privacy.html' : `/${l}/privacy.html`);
 const EMAIL = 'coach@elitehockeydrills.com';
+// RevenueCat Web Purchase Link "Parent pays (US, web)" (offering web_parent,
+// ehd_web_yearly $99.90 + 7 days free, ehd_web_monthly $17.99). The player's
+// app user id goes after the slash. Never put the sandbox link on the site:
+// a test card there would unlock the app for free.
+const PAY_LINK = 'https://pay.rev.cat/zzqumyallizyckwp/';
 
 // Prices as each language's homepage states them (04 — pricing).
 const T = {
@@ -60,6 +71,12 @@ const T = {
     contact: 'Write to Coach David: {email}',
     cta: 'Get the app',
     langs: 'Languages',
+    payH: 'Pay from your own phone',
+    pay: 'Your player sent you this link from the app, so you can pay right here by card, without their phone. The yearly plan starts with 7 days free, then $99.90 a year. Or $17.99 a month. Charged in US dollars.',
+    payAfter: 'Their app unlocks by itself, usually the next time they open it. The receipt comes to your email with a link to cancel anytime. Cancel the yearly plan before day 7 and nothing is charged.',
+    payBtn: 'Pay for my player',
+    payNote: 'The card payment is handled by Stripe. We never see your card.',
+    orStore: 'Or start it on their phone',
   },
   cs: {
     title: 'Pro rodiče — Elite Hockey Drills',
@@ -100,6 +117,12 @@ const T = {
     contact: 'Napište trenérovi Davidovi: {email}',
     cta: 'Stáhnout aplikaci',
     langs: 'Jazyky',
+    payH: 'Zaplaťte ze svého telefonu',
+    pay: 'Hráč vám tento odkaz poslal z aplikace, takže můžete zaplatit přímo tady kartou, bez jeho telefonu. Roční plán začíná 7 dny zdarma, pak 99,90 $ ročně. Nebo 17,99 $ měsíčně. Platí se v amerických dolarech.',
+    payAfter: 'Aplikace se mu odemkne sama, obvykle když ji příště otevře. Účtenka vám přijde e-mailem s odkazem, kde předplatné kdykoli zrušíte. Když roční plán zrušíte před 7. dnem, nic se nestrhne.',
+    payBtn: 'Zaplatit za hráče',
+    payNote: 'Platbu kartou zpracovává Stripe. Vaši kartu nikdy nevidíme.',
+    orStore: 'Nebo to spusťte na jeho telefonu',
   },
   sv: {
     title: 'För föräldrar — Elite Hockey Drills',
@@ -140,6 +163,12 @@ const T = {
     contact: 'Skriv till tränaren David: {email}',
     cta: 'Hämta appen',
     langs: 'Språk',
+    payH: 'Betala från din egen telefon',
+    pay: 'Din spelare skickade länken från appen, så du kan betala direkt här med kort, utan deras telefon. Årsplanen börjar med 7 dagar gratis, sedan 99,90 $ per år. Eller 17,99 $ per månad. Debiteras i amerikanska dollar.',
+    payAfter: 'Appen låses upp av sig själv, oftast nästa gång de öppnar den. Kvittot kommer till din e-post med en länk där du kan säga upp när som helst. Säg upp årsplanen före dag 7 så debiteras ingenting.',
+    payBtn: 'Betala för min spelare',
+    payNote: 'Kortbetalningen hanteras av Stripe. Vi ser aldrig ditt kort.',
+    orStore: 'Eller starta den på deras telefon',
   },
   de: {
     title: 'Für Eltern — Elite Hockey Drills',
@@ -180,6 +209,12 @@ const T = {
     contact: 'Schreiben Sie Coach David: {email}',
     cta: 'App holen',
     langs: 'Sprachen',
+    payH: 'Von Ihrem eigenen Handy bezahlen',
+    pay: 'Ihr Spieler hat Ihnen diesen Link aus der App geschickt. Sie können also direkt hier mit Karte bezahlen, ohne sein Handy. Der Jahresplan beginnt mit 7 Tagen gratis, danach 99,90 $ im Jahr. Oder 17,99 $ im Monat. Abgerechnet in US-Dollar.',
+    payAfter: 'Die App wird von selbst freigeschaltet, meist beim nächsten Öffnen. Die Quittung kommt per E-Mail, mit einem Link, über den Sie jederzeit kündigen. Kündigen Sie den Jahresplan vor Tag 7, wird nichts abgebucht.',
+    payBtn: 'Für meinen Spieler bezahlen',
+    payNote: 'Die Kartenzahlung läuft über Stripe. Wir sehen Ihre Karte nie.',
+    orStore: 'Oder auf seinem Handy starten',
   },
   fi: {
     title: 'Vanhemmille — Elite Hockey Drills',
@@ -220,6 +255,12 @@ const T = {
     contact: 'Kirjoita valmentaja Davidille: {email}',
     cta: 'Lataa sovellus',
     langs: 'Kielet',
+    payH: 'Maksa omalla puhelimellasi',
+    pay: 'Pelaajasi lähetti tämän linkin sovelluksesta, joten voit maksaa tässä kortilla ilman hänen puhelintaan. Vuositilaus alkaa 7 ilmaisella päivällä, sitten 99,90 $ vuodessa. Tai 17,99 $ kuukaudessa. Veloitus Yhdysvaltain dollareina.',
+    payAfter: 'Sovellus avautuu itsestään, yleensä kun pelaaja seuraavan kerran avaa sen. Kuitti tulee sähköpostiisi, ja siinä on linkki, josta voit perua milloin tahansa. Peru vuositilaus ennen 7. päivää, niin mitään ei veloiteta.',
+    payBtn: 'Maksa pelaajani puolesta',
+    payNote: 'Korttimaksun käsittelee Stripe. Emme koskaan näe korttiasi.',
+    orStore: 'Tai aloita hänen puhelimellaan',
   },
   ru: {
     title: 'Для родителей — Elite Hockey Drills',
@@ -260,6 +301,12 @@ const T = {
     contact: 'Напишите тренеру Давиду: {email}',
     cta: 'Скачать приложение',
     langs: 'Языки',
+    payH: 'Оплатите со своего телефона',
+    pay: 'Игрок отправил вам эту ссылку из приложения, поэтому можно оплатить прямо здесь картой, без его телефона. Годовой план начинается с 7 бесплатных дней, затем $99.90 в год. Или $17.99 в месяц. Списание в долларах США.',
+    payAfter: 'Приложение откроется само, обычно при следующем запуске. Чек придёт вам на почту со ссылкой, по которой подписку можно отменить в любой момент. Отмените годовой план до 7-го дня, и ничего не спишется.',
+    payBtn: 'Оплатить за игрока',
+    payNote: 'Оплату картой проводит Stripe. Мы никогда не видим вашу карту.',
+    orStore: 'Или запустите на его телефоне',
   },
   es: {
     title: 'Para padres — Elite Hockey Drills',
@@ -300,6 +347,12 @@ const T = {
     contact: 'Escribe al entrenador David: {email}',
     cta: 'Descargar la app',
     langs: 'Idiomas',
+    payH: 'Paga desde tu propio teléfono',
+    pay: 'Tu jugador te envió este enlace desde la app, así que puedes pagar aquí mismo con tarjeta, sin su teléfono. El plan anual empieza con 7 días gratis, luego $99.90 al año. O $17.99 al mes. Se cobra en dólares estadounidenses.',
+    payAfter: 'La app se desbloquea sola, normalmente la próxima vez que la abra. El recibo te llega por correo con un enlace para cancelar cuando quieras. Cancela el plan anual antes del día 7 y no se cobra nada.',
+    payBtn: 'Pagar por mi jugador',
+    payNote: 'El pago con tarjeta lo procesa Stripe. Nunca vemos tu tarjeta.',
+    orStore: 'O empiézalo en su teléfono',
   },
 };
 
@@ -378,6 +431,11 @@ ${alternates}
   .path { display:block; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin:8px 0 0; font-size:15px; line-height:1.45; }
   a { color:var(--ice); }
   .btn { display:block; text-align:center; margin:30px 0 0; padding:16px 18px; border-radius:12px; background:var(--gold); color:#121212; font-size:17px; font-weight:800; text-decoration:none; letter-spacing:.02em; }
+  [hidden] { display:none !important; }
+  .pay { margin:26px 0 0; background:var(--card); border:1px solid var(--gold); border-radius:12px; padding:4px 16px 16px; }
+  .pay h2 { margin-top:18px; color:var(--gold); }
+  .pay .btn { margin:16px 0 12px; }
+  .pay .note { margin:0 0 8px; }
   footer { max-width:620px; margin:0 auto; padding:0 16px 40px; color:var(--mut); font-size:13.5px; line-height:1.8; }
   footer a { color:var(--mut); }
   footer [aria-current] { color:var(--fg); }
@@ -394,6 +452,14 @@ ${alternates}
     <p>${esc(t.lead)}</p>
   </div>
 
+  <section id="pay" class="pay" hidden>
+    <h2>${esc(t.payH)}</h2>
+    <p>${esc(t.pay)}</p>
+    <a class="btn" id="payBtn" href="#" rel="noopener">${esc(t.payBtn)}</a>
+    <p class="note">${esc(t.payAfter)}</p>
+    <p class="note">${esc(t.payNote)}</p>
+  </section>
+
   <h2>${esc(t.whatH)}</h2>
   <ul>
 ${t.what.map(s => `    <li>${esc(s)}</li>`).join('\n')}
@@ -406,7 +472,7 @@ ${t.what.map(s => `    <li>${esc(s)}</li>`).join('\n')}
   </div>
   <p class="note">${esc(t.billing)}${t.localNote ? ` ${esc(t.localNote)}` : ''}</p>
 
-  <h2>${esc(t.startH)}</h2>
+  <h2 id="startH" data-or="${esc(t.orStore)}">${esc(t.startH)}</h2>
   <ol>
 ${t.start.map(s => `    <li>${esc(s)}</li>`).join('\n')}
   </ol>
@@ -423,7 +489,7 @@ ${t.start.map(s => `    <li>${esc(s)}</li>`).join('\n')}
   <h2>${esc(t.contactH)}</h2>
   <p>${fill(esc(t.contact), { email })}</p>
 
-  <a class="btn" href="${appLink(lang)}">${esc(t.cta)}</a>
+  <a class="btn" id="getApp" href="${appLink(lang)}">${esc(t.cta)}</a>
 </main>
 <footer>
   <div>${esc(t.langs)}: ${langLinks}</div>
@@ -432,9 +498,25 @@ ${t.start.map(s => `    <li>${esc(s)}</li>`).join('\n')}
 <script>
   // Which page language parents land on, and whether they go on to the store.
   try { gtag('event', 'parents_page_view', { page_lang: '${lang}' }); } catch (e) {}
-  document.querySelector('.btn').addEventListener('click', function () {
+  document.getElementById('getApp').addEventListener('click', function () {
     try { gtag('event', 'parents_get_app', { page_lang: '${lang}' }); } catch (e) {}
   });
+  // Parent pays from their own phone: only with the player's id from the app.
+  (function () {
+    try {
+      var id = new URLSearchParams(location.search).get('p');
+      if (!id || !/^[A-Za-z0-9$:._-]{6,128}$/.test(id)) return;
+      var btn = document.getElementById('payBtn');
+      btn.href = '${PAY_LINK}' + encodeURIComponent(id);
+      document.getElementById('pay').hidden = false;
+      var h = document.getElementById('startH');
+      if (h && h.getAttribute('data-or')) h.textContent = h.getAttribute('data-or');
+      try { gtag('event', 'parents_pay_view', { page_lang: '${lang}' }); } catch (e) {}
+      btn.addEventListener('click', function () {
+        try { gtag('event', 'parents_pay_tap', { page_lang: '${lang}' }); } catch (e) {}
+      });
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>

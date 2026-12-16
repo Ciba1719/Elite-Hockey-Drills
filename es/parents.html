@@ -57,6 +57,11 @@
   .path { display:block; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin:8px 0 0; font-size:15px; line-height:1.45; }
   a { color:var(--ice); }
   .btn { display:block; text-align:center; margin:30px 0 0; padding:16px 18px; border-radius:12px; background:var(--gold); color:#121212; font-size:17px; font-weight:800; text-decoration:none; letter-spacing:.02em; }
+  [hidden] { display:none !important; }
+  .pay { margin:26px 0 0; background:var(--card); border:1px solid var(--gold); border-radius:12px; padding:4px 16px 16px; }
+  .pay h2 { margin-top:18px; color:var(--gold); }
+  .pay .btn { margin:16px 0 12px; }
+  .pay .note { margin:0 0 8px; }
   footer { max-width:620px; margin:0 auto; padding:0 16px 40px; color:var(--mut); font-size:13.5px; line-height:1.8; }
   footer a { color:var(--mut); }
   footer [aria-current] { color:var(--fg); }
@@ -73,6 +78,14 @@
     <p>Es una app de entrenamiento fuera del hielo para jugadores de hockey: fuerza, velocidad y resistencia, planificadas según sus entrenamientos en hielo y sus partidos. La creó el entrenador David Ciboch, M.Ed. en Ciencias del Deporte y exentrenador de la selección de los Emiratos Árabes Unidos.</p>
   </div>
 
+  <section id="pay" class="pay" hidden>
+    <h2>Paga desde tu propio teléfono</h2>
+    <p>Tu jugador te envió este enlace desde la app, así que puedes pagar aquí mismo con tarjeta, sin su teléfono. El plan anual empieza con 7 días gratis, luego $99.90 al año. O $17.99 al mes. Se cobra en dólares estadounidenses.</p>
+    <a class="btn" id="payBtn" href="#" rel="noopener">Pagar por mi jugador</a>
+    <p class="note">La app se desbloquea sola, normalmente la próxima vez que la abra. El recibo te llega por correo con un enlace para cancelar cuando quieras. Cancela el plan anual antes del día 7 y no se cobra nada.</p>
+    <p class="note">El pago con tarjeta lo procesa Stripe. Nunca vemos tu tarjeta.</p>
+  </section>
+
   <h2>Lo que recibe tu jugador</h2>
   <ul>
     <li>Un programa según su edad, posición y horario: de 2 a 5 sesiones a la semana alrededor del hielo y los partidos, con semanas más suaves ya planificadas.</li>
@@ -88,7 +101,7 @@
   </div>
   <p class="note">Se cobra a través de Apple o Google. Nunca vemos tu tarjeta. Una suscripción cubre todas las edades. Fuera de EE. UU., la tienda muestra el precio en tu moneda.</p>
 
-  <h2>Cómo activarlo (2 minutos, en su teléfono)</h2>
+  <h2 id="startH" data-or="O empiézalo en su teléfono">Cómo activarlo (2 minutos, en su teléfono)</h2>
   <ol>
     <li>Siéntate con tu jugador y abre la app en su teléfono. Su programa ya está guardado.</li>
     <li>Toca el botón de empezar con el plan anual seleccionado.</li>
@@ -108,7 +121,7 @@
   <h2>¿Preguntas?</h2>
   <p>Escribe al entrenador David: <a href="mailto:coach@elitehockeydrills.com">coach@elitehockeydrills.com</a></p>
 
-  <a class="btn" href="/app?src=parents">Descargar la app</a>
+  <a class="btn" id="getApp" href="/app?src=parents">Descargar la app</a>
 </main>
 <footer>
   <div>Idiomas: <a href="/parents" hreflang="en" lang="en">English</a> · <a href="/cs/parents" hreflang="cs" lang="cs">Čeština</a> · <a href="/sv/parents" hreflang="sv" lang="sv">Svenska</a> · <a href="/de/parents" hreflang="de" lang="de">Deutsch</a> · <a href="/fi/parents" hreflang="fi" lang="fi">Suomi</a> · <a href="/ru/parents" hreflang="ru" lang="ru">Русский</a> · <span aria-current="page">Español</span></div>
@@ -117,9 +130,25 @@
 <script>
   // Which page language parents land on, and whether they go on to the store.
   try { gtag('event', 'parents_page_view', { page_lang: 'es' }); } catch (e) {}
-  document.querySelector('.btn').addEventListener('click', function () {
+  document.getElementById('getApp').addEventListener('click', function () {
     try { gtag('event', 'parents_get_app', { page_lang: 'es' }); } catch (e) {}
   });
+  // Parent pays from their own phone: only with the player's id from the app.
+  (function () {
+    try {
+      var id = new URLSearchParams(location.search).get('p');
+      if (!id || !/^[A-Za-z0-9$:._-]{6,128}$/.test(id)) return;
+      var btn = document.getElementById('payBtn');
+      btn.href = 'https://pay.rev.cat/zzqumyallizyckwp/' + encodeURIComponent(id);
+      document.getElementById('pay').hidden = false;
+      var h = document.getElementById('startH');
+      if (h && h.getAttribute('data-or')) h.textContent = h.getAttribute('data-or');
+      try { gtag('event', 'parents_pay_view', { page_lang: 'es' }); } catch (e) {}
+      btn.addEventListener('click', function () {
+        try { gtag('event', 'parents_pay_tap', { page_lang: 'es' }); } catch (e) {}
+      });
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>

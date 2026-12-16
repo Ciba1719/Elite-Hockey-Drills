@@ -57,6 +57,11 @@
   .path { display:block; color:var(--fg); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 12px; margin:8px 0 0; font-size:15px; line-height:1.45; }
   a { color:var(--ice); }
   .btn { display:block; text-align:center; margin:30px 0 0; padding:16px 18px; border-radius:12px; background:var(--gold); color:#121212; font-size:17px; font-weight:800; text-decoration:none; letter-spacing:.02em; }
+  [hidden] { display:none !important; }
+  .pay { margin:26px 0 0; background:var(--card); border:1px solid var(--gold); border-radius:12px; padding:4px 16px 16px; }
+  .pay h2 { margin-top:18px; color:var(--gold); }
+  .pay .btn { margin:16px 0 12px; }
+  .pay .note { margin:0 0 8px; }
   footer { max-width:620px; margin:0 auto; padding:0 16px 40px; color:var(--mut); font-size:13.5px; line-height:1.8; }
   footer a { color:var(--mut); }
   footer [aria-current] { color:var(--fg); }
@@ -73,6 +78,14 @@
     <p>Se on jääkiekkoilijoiden oheisharjoittelusovellus: voima, nopeus ja kunto, suunniteltuna jäätreenien ja pelien ympärille. Sen on tehnyt valmentaja David Ciboch, liikuntatieteiden maisteri (M.Ed.) ja Arabiemiirikuntien maajoukkueen entinen valmentaja.</p>
   </div>
 
+  <section id="pay" class="pay" hidden>
+    <h2>Maksa omalla puhelimellasi</h2>
+    <p>Pelaajasi lähetti tämän linkin sovelluksesta, joten voit maksaa tässä kortilla ilman hänen puhelintaan. Vuositilaus alkaa 7 ilmaisella päivällä, sitten 99,90 $ vuodessa. Tai 17,99 $ kuukaudessa. Veloitus Yhdysvaltain dollareina.</p>
+    <a class="btn" id="payBtn" href="#" rel="noopener">Maksa pelaajani puolesta</a>
+    <p class="note">Sovellus avautuu itsestään, yleensä kun pelaaja seuraavan kerran avaa sen. Kuitti tulee sähköpostiisi, ja siinä on linkki, josta voit perua milloin tahansa. Peru vuositilaus ennen 7. päivää, niin mitään ei veloiteta.</p>
+    <p class="note">Korttimaksun käsittelee Stripe. Emme koskaan näe korttiasi.</p>
+  </section>
+
   <h2>Mitä pelaajasi saa</h2>
   <ul>
     <li>Ohjelman iän, pelipaikan ja aikataulun mukaan: 2–5 treeniä viikossa jäätreenien ja pelien ympärillä, kevyemmät viikot valmiiksi suunniteltuna.</li>
@@ -88,7 +101,7 @@
   </div>
   <p class="note">Laskutus Applen tai Googlen kautta. Emme koskaan näe korttiasi. Yksi tilaus kattaa kaikki ikäluokat.</p>
 
-  <h2>Näin aloitat (2 minuuttia, hänen puhelimessaan)</h2>
+  <h2 id="startH" data-or="Tai aloita hänen puhelimellaan">Näin aloitat (2 minuuttia, hänen puhelimessaan)</h2>
   <ol>
     <li>Istu pelaajasi kanssa alas ja avaa sovellus hänen puhelimessaan. Ohjelma on jo tallessa.</li>
     <li>Hän napauttaa aloituspainiketta vuositilaus valittuna.</li>
@@ -108,7 +121,7 @@
   <h2>Kysyttävää?</h2>
   <p>Kirjoita valmentaja Davidille: <a href="mailto:coach@elitehockeydrills.com">coach@elitehockeydrills.com</a></p>
 
-  <a class="btn" href="/fi/app.html?src=parents">Lataa sovellus</a>
+  <a class="btn" id="getApp" href="/fi/app.html?src=parents">Lataa sovellus</a>
 </main>
 <footer>
   <div>Kielet: <a href="/parents" hreflang="en" lang="en">English</a> · <a href="/cs/parents" hreflang="cs" lang="cs">Čeština</a> · <a href="/sv/parents" hreflang="sv" lang="sv">Svenska</a> · <a href="/de/parents" hreflang="de" lang="de">Deutsch</a> · <span aria-current="page">Suomi</span> · <a href="/ru/parents" hreflang="ru" lang="ru">Русский</a> · <a href="/es/parents" hreflang="es" lang="es">Español</a></div>
@@ -117,9 +130,25 @@
 <script>
   // Which page language parents land on, and whether they go on to the store.
   try { gtag('event', 'parents_page_view', { page_lang: 'fi' }); } catch (e) {}
-  document.querySelector('.btn').addEventListener('click', function () {
+  document.getElementById('getApp').addEventListener('click', function () {
     try { gtag('event', 'parents_get_app', { page_lang: 'fi' }); } catch (e) {}
   });
+  // Parent pays from their own phone: only with the player's id from the app.
+  (function () {
+    try {
+      var id = new URLSearchParams(location.search).get('p');
+      if (!id || !/^[A-Za-z0-9$:._-]{6,128}$/.test(id)) return;
+      var btn = document.getElementById('payBtn');
+      btn.href = 'https://pay.rev.cat/zzqumyallizyckwp/' + encodeURIComponent(id);
+      document.getElementById('pay').hidden = false;
+      var h = document.getElementById('startH');
+      if (h && h.getAttribute('data-or')) h.textContent = h.getAttribute('data-or');
+      try { gtag('event', 'parents_pay_view', { page_lang: 'fi' }); } catch (e) {}
+      btn.addEventListener('click', function () {
+        try { gtag('event', 'parents_pay_tap', { page_lang: 'fi' }); } catch (e) {}
+      });
+    } catch (e) {}
+  })();
 </script>
 </body>
 </html>
