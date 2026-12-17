@@ -246,12 +246,12 @@ const html = `<!DOCTYPE html>
 <meta property="og:title" content="Hockey Training App — Off-Ice Training Built Around Your Season" />
 <meta property="og:description" content="The Elite Hockey Drills app builds your personalized off-ice hockey program and runs your whole season. 390+ exercises with demo videos. 7-day free trial on iOS and Android." />
 <meta property="og:url" content="${PAGE_URL}" />
-<meta property="og:image" content="https://elitehockeydrills.com/ehd_hero_medball.jpg" />
+<meta property="og:image" content="https://elitehockeydrills.com/assets/share/share-app-en.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:type" content="website" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://elitehockeydrills.com/ehd_hero_medball.jpg" />
+<meta name="twitter:image" content="https://elitehockeydrills.com/assets/share/share-app-en.jpg" />
 <link rel="canonical" href="${PAGE_URL}" />
 <script type="application/ld+json">
 ${JSON.stringify(schema, null, 2)}
