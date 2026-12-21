@@ -13,10 +13,6 @@
 //
 //   fonts.css                 the whole site: home, library, exercises, articles, legal pages,
 //                             the $79 program pages, buy / welcome / restore
-//   breakaway.css             BREAKAWAY in en, cs, sv, de, fi: sales page, the program itself,
-//                             thank-you / redeem / gift-card pages
-//   breakaway-ru.css          BREAKAWAY sales page in Russian (Oswald instead of Bebas Neue)
-//   breakaway-ru-program.css  BREAKAWAY program, thank-you / redeem / gift-card pages in Russian
 //
 // Russian headings on the rest of the site: assets/ru-display.css adds Cyrillic letters under
 // the same family names (two more files in assets/fonts/, not made by this script).
@@ -31,9 +27,6 @@ const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 const SETS = {
   'fonts.css': 'family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700',
-  'breakaway.css': 'family=Bebas+Neue&family=Inter+Tight:wght@400;500;600;700;800',
-  'breakaway-ru.css': 'family=Oswald:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700;800',
-  'breakaway-ru-program.css': 'family=Oswald:wght@500;600&family=Inter+Tight:wght@400;500;600;700;800',
 };
 const LICENSES = { 'bebas-neue': 'bebasneue', 'instrument-serif': 'instrumentserif', 'inter-tight': 'intertight', oswald: 'oswald', 'cormorant-garamond': 'cormorantgaramond' };
 

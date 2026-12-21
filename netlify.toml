@@ -114,6 +114,122 @@
   status = 301
   force = true
 
+# BREAKAWAY (the Dec 2026 Christmas program) was taken off the site on 2026-12-21.
+# Old links from posts, emails and messages land on the app page in the same language.
+[[redirects]]
+  from = "/breakaway"
+  to = "/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/breakaway.html"
+  to = "/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/breakaway/*"
+  to = "/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cs/breakaway"
+  to = "/cs/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cs/breakaway.html"
+  to = "/cs/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cs/breakaway/*"
+  to = "/cs/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sv/breakaway"
+  to = "/sv/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sv/breakaway.html"
+  to = "/sv/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sv/breakaway/*"
+  to = "/sv/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/breakaway"
+  to = "/de/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/breakaway.html"
+  to = "/de/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/breakaway/*"
+  to = "/de/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fi/breakaway"
+  to = "/fi/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fi/breakaway.html"
+  to = "/fi/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fi/breakaway/*"
+  to = "/fi/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ru/breakaway"
+  to = "/ru/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ru/breakaway.html"
+  to = "/ru/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ru/breakaway/*"
+  to = "/ru/app"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/redeem-breakaway"
+  to = "/app"
+  status = 301
+  force = true
+
 # ── Legal pages — the mobile app links to the extensionless URLs ─────────────
 [[redirects]]
   from = "/privacy"
