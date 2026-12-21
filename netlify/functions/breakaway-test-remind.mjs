@@ -7,6 +7,7 @@
 //     and it is between 09:00 and 20:00 where that person is, it is sent. Once each.
 //   - nobody who stopped the emails (off:<email>) and nobody who bought BREAKAWAY gets one.
 //
+// Reminders STOPPED 2026-12-21 (owner): the live job only deletes addresses after 45 days.
 // Switch it off without a deploy: set BREAKAWAY_TEST_OFF=1 on Netlify.
 // Is it alive: https://elitehockeydrills.com/api/breakaway-test (time of the last run).
 import { getStore } from '@netlify/blobs';
@@ -30,6 +31,7 @@ export function makeRun({
   stores = () => ({ buyers: getStore('buyers'), test: getStore({ name: 'breakaway-test', consistency: 'strong' }) }),
   fetchImpl = fetch,
   pause = 600, // ms between two sends
+  remind = true, // false: only the 45-day clean-up runs, no reminder is sent
 } = {}) {
   return async (now = Date.now()) => {
     const out = { t: new Date(now).toISOString(), ok: true, leads: 0, due: 0, sent: 0, removed: 0, errors: 0, note: '' };
@@ -63,6 +65,7 @@ export function makeRun({
           out.removed += 1;
           continue;
         }
+        if (!remind) continue;
         const id = remindDue(lead, now);
         if (!id) continue;
         if (await test.get(`off:${email}`)) continue;
@@ -94,7 +97,8 @@ export function makeRun({
 }
 
 export default async () => {
-  const out = await makeRun()();
+  // Owner 2026-12-21: cancel everything scheduled about BREAKAWAY. Reminders stopped; addresses are still deleted after 45 days.
+  const out = await makeRun({ remind: false })();
   console.log('[breakaway-test-remind]', JSON.stringify(out));
   return new Response(JSON.stringify(out), { status: 200, headers: { 'Content-Type': 'application/json' } });
 };
