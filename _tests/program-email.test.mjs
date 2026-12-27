@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { makeHandler, PER_IP_PER_HOUR, clean } from '../netlify/functions/program-email.mjs';
 
-const GROUPS = ['en', 'cs', 'de', 'sv', 'fi', 'es', 'ru'].map((l, i) => ({ id: String(100 + i), name: `app-program-email-${l}` }));
+const GROUPS = ['en', 'cs', 'de', 'sv', 'fi', 'es', 'ru', 'fr'].map((l, i) => ({ id: String(100 + i), name: `app-program-email-${l}` }));
 const LINES = {
   hi: 'Hi Jakub,',
   week: '4 sessions a week (Monday, Tuesday, Thursday, Friday), about 47 minutes each.',
@@ -11,14 +11,14 @@ const LINES = {
   offer: 'Yearly plan: the first 7 days are free, then 99,90 € a year. Monthly: 19,99 € a month, no free week. Cancel anytime in App Store.',
 };
 
-function fakeMailerLite(subscribers = {}) {
+function fakeMailerLite(subscribers = {}, groups = GROUPS) {
   const calls = [];
   const fetchImpl = async (url, init = {}) => {
     const u = new URL(url);
     const body = init.body ? JSON.parse(init.body) : null;
     calls.push({ method: init.method || 'GET', path: u.pathname.replace('/api', '') + u.search, body, auth: init.headers?.Authorization });
     const ok = (data) => ({ ok: true, status: 200, json: async () => ({ data }), text: async () => '' });
-    if (u.pathname === '/api/groups') return ok(GROUPS);
+    if (u.pathname === '/api/groups') return ok(groups);
     if (u.pathname.startsWith('/api/subscribers/') && (init.method || 'GET') === 'GET') {
       const s = subscribers[decodeURIComponent(u.pathname.split('/').pop())];
       return s ? ok(s) : { ok: false, status: 404, json: async () => ({}), text: async () => '' };
@@ -82,6 +82,20 @@ test('an unknown language falls back to English', async () => {
   const h = makeHandler({ fetchImpl: ml.fetchImpl, store: memStore(), env: ENV });
   await h(...post({ email: 'a@b.co', lang: 'pl', age: 20, ...LINES }));
   assert.deepEqual(ml.calls.find((c) => c.method === 'POST').body.groups, ['100']);
+});
+
+test('French joins the French group; before that group exists, the English one', async () => {
+  const lines = { ...LINES, hi: 'Bonjour Jakub,' };
+  const ready = fakeMailerLite();
+  await makeHandler({ fetchImpl: ready.fetchImpl, store: memStore(), env: ENV })(...post({ email: 'a@b.co', lang: 'fr', age: 20, ...lines }));
+  const upsert = ready.calls.find((c) => c.method === 'POST').body;
+  assert.deepEqual(upsert.groups, ['107']); // app-program-email-fr
+  assert.equal(upsert.fields.app_language, 'fr');
+  const early = fakeMailerLite({}, GROUPS.filter((g) => !g.name.endsWith('-fr')));
+  const res = await makeHandler({ fetchImpl: early.fetchImpl, store: memStore(), env: ENV })(...post({ email: 'a@b.co', lang: 'fr', age: 20, ...lines }));
+  assert.deepEqual(await res.json(), { ok: true, emailed: true });
+  assert.deepEqual(early.calls.find((c) => c.method === 'POST').body.groups, ['100']); // app-program-email-en
+  assert.equal(early.calls.find((c) => c.method === 'POST').body.fields.app_language, 'fr');
 });
 
 test(`more than ${PER_IP_PER_HOUR} requests an hour from one connection are refused`, async () => {

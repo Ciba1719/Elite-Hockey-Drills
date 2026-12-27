@@ -12,7 +12,7 @@
    - Adding ?cookies=ask to any address shows the question as a visitor in Europe sees it.
 
    The two buttons look the same on purpose: no nudging. The texts below must stay in step in
-   all six site languages, and section 10 of the privacy pages describes what this file does.
+   all six site languages (French is here for the parents' page only), and section 10 of the privacy pages describes what this file does.
    Written in plain old JavaScript so that an old browser never loses the page over it. */
 (function () {
   'use strict';
@@ -26,7 +26,8 @@
     sv: { q: 'Vi vill gärna räkna besök med Google Analytics, som använder kakor (cookies). Är det okej?', yes: 'Okej', no: 'Nej tack', more: 'Integritetspolicy', done: 'Sparat. Tack.', href: '/sv/privacy.html#website' },
     de: { q: 'Wir möchten Besuche mit Google Analytics zählen. Dabei werden Cookies verwendet. Ist das für dich in Ordnung?', yes: 'In Ordnung', no: 'Nein danke', more: 'Datenschutzerklärung', done: 'Gespeichert. Danke.', href: '/de/privacy.html#website' },
     fi: { q: 'Haluaisimme laskea käynnit Google Analyticsilla, joka käyttää evästeitä. Sopiiko se sinulle?', yes: 'Sopii', no: 'Ei kiitos', more: 'Tietosuojaseloste', done: 'Tallennettu. Kiitos.', href: '/fi/privacy.html#website' },
-    ru: { q: 'Мы хотели бы считать посещения с помощью Google Analytics, который использует файлы cookie. Вы согласны?', yes: 'Да, хорошо', no: 'Нет, спасибо', more: 'Политика конфиденциальности', done: 'Сохранено. Спасибо.', href: '/ru/privacy.html#website' }
+    ru: { q: 'Мы хотели бы считать посещения с помощью Google Analytics, который использует файлы cookie. Вы согласны?', yes: 'Да, хорошо', no: 'Нет, спасибо', more: 'Политика конфиденциальности', done: 'Сохранено. Спасибо.', href: '/ru/privacy.html#website' },
+    fr: { q: 'Nous aimerions compter les visites avec Google Analytics, qui utilise des cookies. Êtes-vous d’accord\u00a0?', yes: 'D’accord', no: 'Non merci', more: 'Confidentialité (en anglais)', done: 'C’est enregistré. Merci.', href: '/privacy.html#website' }
   };
 
   function saved() { try { return window.localStorage.getItem(KEY); } catch (e) { return null; } }

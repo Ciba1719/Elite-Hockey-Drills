@@ -13,7 +13,7 @@ import { createHash } from 'node:crypto';
 export const config = { path: '/api/program-email' };
 
 const MAILERLITE_API = 'https://connect.mailerlite.com/api';
-export const LANGS = ['en', 'cs', 'de', 'sv', 'fi', 'es', 'ru'];
+export const LANGS = ['en', 'cs', 'de', 'sv', 'fi', 'es', 'ru', 'fr'];
 export const GROUP_PREFIX = 'app-program-email';
 export const MIN_AGE = 16;
 // Abuse guard for a public endpoint: a handful of requests per connection per hour.
@@ -85,7 +85,12 @@ export function makeHandler({
     try {
       const gRes = await ml(`/groups?filter[name]=${encodeURIComponent(GROUP_PREFIX)}&limit=50`);
       if (!gRes.ok) throw new Error(`groups lookup failed (${gRes.status})`);
-      const group = ((await gRes.json()).data || []).find((g) => g.name === `${GROUP_PREFIX}-${lang}`);
+      const groups = (await gRes.json()).data || [];
+      const named = (l) => groups.find((g) => g.name === `${GROUP_PREFIX}-${l}`);
+      // A new language can be live here before its MailerLite group exists: until then the
+      // player gets the English email (their own lines are still in their language).
+      const group = named(lang) || named('en');
+      if (group && group !== named(lang)) console.error(`[program-email] MailerLite group "${GROUP_PREFIX}-${lang}" not found, using en`);
       if (!group) {
         console.error(`[program-email] MailerLite group "${GROUP_PREFIX}-${lang}" not found`);
         return json({ error: 'group_not_found' }, 500);

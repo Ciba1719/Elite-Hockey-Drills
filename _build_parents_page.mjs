@@ -4,9 +4,9 @@
 // how to start it on the player's phone (incl. purchase approval), how to
 // cancel, privacy, contact.
 //
-// Builds parents.html + cs|sv|de|fi|ru|es/parents.html from the texts below
-// (not through the _ru_work segment pipeline, and es exists only for this
-// page because the app has Spanish and the site does not).
+// Builds parents.html + cs|sv|de|fi|ru|es|fr/parents.html from the texts below
+// (not through the _ru_work segment pipeline, and es and fr exist only for this
+// page because the app has Spanish and French and the site does not).
 // The app links to /parents and /<lang>/parents (Netlify serves the .html).
 //
 // 2026-12-16: parent pays from their own phone. A US-store player's message
@@ -17,12 +17,17 @@
 //   node _build_parents_page.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const LANGS = ['en', 'cs', 'sv', 'de', 'fi', 'ru', 'es'];
-const NAMES = { en: 'English', cs: 'Čeština', sv: 'Svenska', de: 'Deutsch', fi: 'Suomi', ru: 'Русский', es: 'Español' };
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+
+const LANGS = ['en', 'cs', 'sv', 'de', 'fi', 'ru', 'es', 'fr'];
+// Languages that exist only for this page: app link and privacy page are the English ones.
+const PAGE_ONLY = ['es', 'fr'];
+const NAMES = { en: 'English', cs: 'Čeština', sv: 'Svenska', de: 'Deutsch', fi: 'Suomi', ru: 'Русский', es: 'Español', fr: 'Français' };
 const pagePath = (l) => (l === 'en' ? '/parents' : `/${l}/parents`);
-const appLink = (l) => (l === 'en' || l === 'es' ? '/app?src=parents' : `/${l}/app.html?src=parents`);
-const privacyLink = (l) => (l === 'en' || l === 'es' ? '/privacy.html' : `/${l}/privacy.html`);
+const appLink = (l) => (l === 'en' || PAGE_ONLY.includes(l) ? '/app?src=parents' : `/${l}/app.html?src=parents`);
+const privacyLink = (l) => (l === 'en' || PAGE_ONLY.includes(l) ? '/privacy.html' : `/${l}/privacy.html`);
 const EMAIL = 'coach@elitehockeydrills.com';
 // RevenueCat Web Purchase Link "Parent pays (US, web)" (offering web_parent,
 // ehd_web_yearly $99.90 + 7 days free, ehd_web_monthly $17.99). The player's
@@ -354,7 +359,60 @@ const T = {
     payNote: 'El pago con tarjeta lo procesa Stripe. Nunca vemos tu tarjeta.',
     orStore: 'O empiézalo en su teléfono',
   },
+  // French: vous, "votre enfant", one French for Quebec and France (HockeyAPP-ota/docs/I18N_FR_GLOSSARY.md).
+  // "$ US" on purpose: a parent in Canada would read a bare "$" as Canadian dollars.
+  fr: {
+    title: 'Pour les parents — Elite Hockey Drills',
+    desc: 'Votre enfant vous demande d’activer Elite Hockey Drills : ce que c’est, combien ça coûte, comment commencer sur son téléphone et comment annuler.',
+    kicker: 'Pour les parents',
+    h1: 'Votre enfant vous demande d’activer Elite Hockey Drills',
+    lead: 'C’est une app d’entraînement hors glace pour les joueurs de hockey : force, vitesse et condition physique, planifiées autour de leurs entraînements sur glace et de leurs matchs. Elle a été créée par le coach David Ciboch, M.Ed. en sciences du sport et ex-coach de l’équipe nationale des Émirats arabes unis.',
+    whatH: 'Ce que votre enfant reçoit',
+    what: [
+      'Un programme conçu pour son âge, sa position et son emploi du temps : de 2 à 5 séances par semaine autour des entraînements sur glace et des matchs, avec des semaines plus légères déjà prévues.',
+      'Une vidéo de démo pour chaque exercice (plus de 390), pour apprendre à bien faire le mouvement.',
+      'Un entraînement adapté à son âge. À 14 ans et moins, tout se fait au poids du corps et avec du matériel léger, jamais avec une barre. Après une commotion cérébrale, tant qu’un professionnel de santé n’a pas donné son accord, les réceptions dures, les charges lourdes sur la colonne et les sprints à fond restent hors du programme.',
+      'Des tests et des records personnels, pour voir ensemble ce qui change.',
+    ],
+    costH: 'Combien ça coûte',
+    yearly: 'Formule annuelle',
+    yearlyLine: '7 jours gratuits, puis {year} par an (environ {perMonth} par mois)',
+    monthly: 'Formule mensuelle',
+    monthlyLine: '{month} par mois, à payer dès le premier jour, sans semaine gratuite',
+    billing: 'Le paiement passe par Apple ou Google. Nous ne voyons jamais votre carte. Un seul abonnement couvre tous les groupes d’âge.',
+    localNote: 'Hors des États-Unis, la boutique affiche le prix dans votre devise.',
+    startH: 'Comment commencer (2 minutes, sur son téléphone)',
+    start: [
+      'Installez-vous avec votre enfant et ouvrez l’app sur son téléphone. Son programme est déjà enregistré.',
+      'Votre enfant choisit la formule annuelle et appuie sur le bouton pour commencer.',
+      'L’App Store ou Google Play demande le paiement. Si votre famille utilise l’approbation des achats (« Demander l’autorisation d’achat » dans le partage familial d’Apple, ou Google Family Link), une demande arrive sur votre propre téléphone : approuvez-la. Sinon, vous confirmez avec le moyen de paiement de son compte App Store ou Google Play.',
+      'C’est fait. La semaine gratuite commence et la première séance s’ouvre en un geste.',
+    ],
+    cancelH: 'Comment annuler',
+    cancel: 'Annulez avant le 7e jour et rien n’est débité. L’annulation se fait sur le compte où l’abonnement a été pris, en général celui de votre enfant :',
+    cancelIos: 'iOS : Réglages → nom du compte → Abonnements → Elite Hockey Drills',
+    cancelAndroid: 'Android : Google Play → photo de profil → Paiements et abonnements → Abonnements',
+    cancelAfter: 'Après la semaine gratuite, l’accès reste ouvert jusqu’à la fin de la période payée.',
+    privacyH: 'Confidentialité',
+    privacy: 'Aucune publicité. Les données personnelles ne sont jamais vendues. Avant 13 ans, il faut l’accord d’un parent pour configurer l’app.',
+    privacyLink: 'Politique de confidentialité (en anglais)',
+    contactH: 'Des questions ?',
+    contact: 'Écrivez au coach David : {email}',
+    cta: 'Télécharger l’app',
+    langs: 'Langues',
+    payH: 'Payez depuis votre propre téléphone',
+    pay: 'Votre enfant vous a envoyé ce lien depuis l’app : vous pouvez donc payer ici même, par carte, sans son téléphone. La formule annuelle commence par 7 jours gratuits, puis coûte 99,90 $ US par an. La formule mensuelle coûte 17,99 $ US par mois. Le paiement se fait en dollars américains.',
+    payAfter: 'Son app se débloque toute seule, en général à la prochaine ouverture. Le reçu arrive par e-mail, avec un lien pour annuler à tout moment. Annulez la formule annuelle avant le 7e jour et rien n’est débité.',
+    payBtn: 'Payer pour mon enfant',
+    payNote: 'Le paiement par carte est géré par Stripe. Nous ne voyons jamais votre carte.',
+    orStore: 'Ou commencez sur son téléphone',
+  },
 };
+
+// French puts a no-break space before : ; ! ? %, inside « » and before a currency sign.
+const frSpaces = (v) => (Array.isArray(v) ? v.map(frSpaces) : v
+  .replace(/ ([:;!?%»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) \$ US/g, '$1\u00a0$\u00a0US'));
+for (const k of Object.keys(T.fr)) T.fr[k] = frSpaces(T.fr[k]);
 
 const PRICES = {
   en: { year: '$99.90', perMonth: '$8.33', month: '$17.99' },
@@ -364,6 +422,7 @@ const PRICES = {
   fi: { year: '99,90&nbsp;€', perMonth: '8,33&nbsp;€', month: '19,99&nbsp;€' },
   ru: { year: '$99.90', perMonth: '$8.33', month: '$17.99' },
   es: { year: '$99.90', perMonth: '$8.33', month: '$17.99' },
+  fr: { year: '99,90&nbsp;$&nbsp;US', perMonth: '8,33&nbsp;$&nbsp;US', month: '17,99&nbsp;$&nbsp;US' },
 };
 
 const esc = (s) => String(s).replace(/&(?!(nbsp|amp|lt|gt|quot|#\d+);)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -524,7 +583,7 @@ ${t.start.map(s => `    <li>${esc(s)}</li>`).join('\n')}
 }
 
 for (const lang of LANGS) {
-  const file = lang === 'en' ? 'parents.html' : path.join(lang, 'parents.html');
+  const file = path.join(HERE, lang === 'en' ? 'parents.html' : path.join(lang, 'parents.html'));
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, page(lang));
   console.log('wrote', file);
