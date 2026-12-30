@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  // Instagram saved the second bio link as /%2523tiers (it mangles a "#"), and it can only be
+  // changed in the phone app. Send those taps to the programs section they were meant for.
+  (function () {
+    var p = location.pathname;
+    for (var i = 0; i < 3; i++) { try { p = decodeURIComponent(p); } catch (e) { break; } }
+    if (/#tiers\/?$/i.test(p)) location.replace('/?src=ig_bio_programs#tiers');
+  })();
+</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="/assets/visits.js"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JH623WRMN8');
+  </script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#070708" />
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<title>Page not found — Elite Hockey Drills</title>
+<style>
+  :root { --bg:#070708; --fg:#f2f5f9; --mut:#a6acb4; --gold:#eeb158; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif; }
+  main { max-width:520px; margin:0 auto; padding:72px 16px 40px; text-align:center; }
+  .brand { font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--mut); }
+  h1 { font-size:32px; line-height:1.08; text-transform:uppercase; margin:26px 0 12px; font-weight:900; }
+  .rule { width:120px; height:5px; background:var(--gold); margin:0 auto 18px; }
+  p { color:var(--mut); font-size:17px; line-height:1.5; margin:0 0 28px; }
+  .btn { display:block; width:100%; padding:17px 18px; margin:0 0 12px; border-radius:12px;
+    font-size:17px; font-weight:700; text-decoration:none; }
+  .app { background:var(--gold); color:#111; }
+  .home { background:transparent; color:var(--fg); border:2px solid var(--fg); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">Elite Hockey Drills · Coach David Ciboch</div>
+  <h1 id="t">This page has moved</h1>
+  <div class="rule"></div>
+  <p id="p">The link is old, but the training is still here. Your own off-ice hockey program is in the app.</p>
+  <a class="btn app" id="a" href="/app?src=404">Get the app</a>
+  <a class="btn home" id="h" href="/">Go to the homepage</a>
+</main>
+<script>
+(function () {
+  var T = {
+    cs: ['Tato stránka se přesunula', 'Odkaz je starý, ale trénink tu pořád je. Tvůj vlastní program suché přípravy najdeš v aplikaci.', 'Stáhnout aplikaci', 'Na hlavní stránku'],
+    sv: ['Sidan har flyttat', 'Länken är gammal, men träningen finns kvar. Ditt eget program för off-ice-träning finns i appen.', 'Hämta appen', 'Till startsidan'],
+    de: ['Diese Seite ist umgezogen', 'Der Link ist alt, das Training ist noch da. Dein eigenes Off-Ice-Programm findest du in der App.', 'App laden', 'Zur Startseite'],
+    fi: ['Sivu on siirtynyt', 'Linkki on vanha, mutta harjoittelu on yhä täällä. Oma oheisharjoitteluohjelmasi löytyy sovelluksesta.', 'Lataa sovellus', 'Etusivulle'],
+    ru: ['Страница переехала', 'Ссылка устарела, но тренировки на месте. Твоя программа тренировок вне льда — в приложении.', 'Скачать приложение', 'На главную'],
+    fr: ['Cette page a changé d’adresse', 'Le lien est ancien, mais l’entraînement est toujours là. Ton programme hors glace t’attend dans l’app.', 'Télécharger l’app', 'Aller à l’accueil']
+  };
+  var m = /^\/(cs|sv|de|fi|ru|fr)(\/|$)/.exec(location.pathname);
+  var l = m ? m[1] : (navigator.language || 'en').slice(0, 2).toLowerCase();
+  var x = T[l];
+  if (!x) return;
+  document.documentElement.lang = l;
+  document.title = x[0] + ' — Elite Hockey Drills';
+  ['t', 'p', 'a', 'h'].forEach(function (id, i) { document.getElementById(id).textContent = x[i]; });
+  if (l !== 'fr') {
+    document.getElementById('h').href = '/' + l + '/';
+    document.getElementById('a').href = '/' + l + '/app?src=404';
+  }
+})();
+</script>
+</body>
+</html>
