@@ -1227,5 +1227,14 @@ document.addEventListener('DOMContentLoaded', function(){
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && box.classList.contains('open')) close(); });
 })();
 </script>
+<script>
+/* A link like /#tiers: pictures above the section settle after the first jump, so go there again until the visitor moves. */
+addEventListener('load', function () {
+  var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), moved = false;
+  if (!el) return;
+  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (n) { addEventListener(n, function () { moved = true; }, { once: true, passive: true }); });
+  [200, 900, 2000].forEach(function (ms) { setTimeout(function () { if (!moved) el.scrollIntoView({ behavior: 'instant' }); }, ms); });
+});
+</script>
 </body>
 </html>
